@@ -920,10 +920,12 @@ export interface DepositUpdateParams {
    * 3. If you do not wish to modify any deposit lines, omit this field entirely to
    *    keep them unchanged.
    *
-   * 4. You cannot add a payment to a deposit while keeping its existing lines: a new
-   *    line with `paymentTransactionId` (`id` set to `-1`) beside lines kept by `id`
-   *    is refused. Instead, delete the deposit and create it again with all of its
-   *    lines.
+   * 4. QuickBooks Desktop cannot add a payment (a new line with
+   *    `paymentTransactionId`) to a deposit in an update that keeps lines by `id`,
+   *    so the request is refused. Do not send the new line without the existing
+   *    lines, because that removes them. Instead, add the payment in QuickBooks
+   *    Desktop itself, or delete the deposit and create it again with every line,
+   *    including the new payment; it gets a new id, and the delete cannot be undone.
    */
   lines?: Array<DepositUpdateParams.Line>;
 
