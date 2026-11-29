@@ -919,6 +919,11 @@ export interface DepositUpdateParams {
    *
    * 3. If you do not wish to modify any deposit lines, omit this field entirely to
    *    keep them unchanged.
+   *
+   * 4. You cannot add a payment to a deposit while keeping its existing lines: a new
+   *    line with `paymentTransactionId` (`id` set to `-1`) beside lines kept by `id`
+   *    is refused. Instead, delete the deposit and create it again with all of its
+   *    lines.
    */
   lines?: Array<DepositUpdateParams.Line>;
 
