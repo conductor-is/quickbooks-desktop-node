@@ -1,5 +1,21 @@
 # Changelog
 
+## [16.3.4](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.3...v16.3.4) (2026-11-29)
+
+
+### Bug Fixes
+
+* **api:** give the deposit payment refusal its own code and safer advice ([d86c84a](https://github.com/conductor-is/quickbooks-desktop-node/commit/d86c84a4bd738cdee6eb1c890d761d2321e729b9))
+* **api:** refuse a deposit update that adds a payment beside kept lines ([86f967f](https://github.com/conductor-is/quickbooks-desktop-node/commit/86f967f4ed896fe6d5149fa28f3761131d231e40))
+* **api:** stop refusing a deposit update that adds a payment line ([99431a9](https://github.com/conductor-is/quickbooks-desktop-node/commit/99431a9357a0c4390fc17a7273cce4839199b9ae))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([9a59799](https://github.com/conductor-is/quickbooks-desktop-node/commit/9a597991acdcde53297085e7678175c3f421a2d1))
+* **api:** update documented OpenAPI spec for download ([aa25e18](https://github.com/conductor-is/quickbooks-desktop-node/commit/aa25e18ae0d80cf6a67da6127e92db29fab0e7d6))
+* **api:** update documented OpenAPI spec for download ([201dda7](https://github.com/conductor-is/quickbooks-desktop-node/commit/201dda7818abf9ca50b402170e5e791decb1fbda))
+
 ## [16.3.3](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.2...v16.3.3) (2026-11-28)
 
 
