@@ -170,7 +170,7 @@ export interface DiscountItem {
    * The posting account to which transactions involving this discount item are
    * posted for tracking discounts.
    */
-  account: DiscountItem.Account;
+  account: DiscountItem.Account | null;
 
   /**
    * The discount item's barcode.
