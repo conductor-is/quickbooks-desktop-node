@@ -1,5 +1,17 @@
 # Changelog
 
+## [16.3.5](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.4...v16.3.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* **qbd:** handle discount items without accounts ([5700ad2](https://github.com/conductor-is/quickbooks-desktop-node/commit/5700ad2131730ff524af5797bcb5c0ffdd4a5a4e))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([318f19a](https://github.com/conductor-is/quickbooks-desktop-node/commit/318f19a684c0f22f73a7fb8edb33a211d0db6415))
+
 ## [16.3.4](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.3...v16.3.4) (2026-11-29)
 
 
