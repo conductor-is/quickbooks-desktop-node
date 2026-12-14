@@ -259,7 +259,7 @@ export interface Employee {
    * Mode and go to
    * `Edit > Preferences > Integrated Applications > Company Preferences`, select the
    * app, click `Properties`, then check "Allow this application to access personal
-   * data such as Social Security Numbers and customer credit card information".
+   * data such as Social Security Number and customer Credit Card information".
    */
   employeePayroll: Employee.EmployeePayroll | null;
 
@@ -703,7 +703,7 @@ export namespace Employee {
    * Mode and go to
    * `Edit > Preferences > Integrated Applications > Company Preferences`, select the
    * app, click `Properties`, then check "Allow this application to access personal
-   * data such as Social Security Numbers and customer credit card information".
+   * data such as Social Security Number and customer Credit Card information".
    */
   export interface EmployeePayroll {
     /**
@@ -1814,7 +1814,7 @@ export interface EmployeeUpdateParams {
    * Desktop: sign in as Admin in Single-User Mode and go to
    * `Edit > Preferences > Integrated Applications > Company Preferences`, select the
    * app, click `Properties`, then check "Allow this application to access personal
-   * data such as Social Security Numbers and customer credit card information".
+   * data such as Social Security Number and customer Credit Card information".
    */
   employeePayroll?: EmployeeUpdateParams.EmployeePayroll;
 
@@ -2261,7 +2261,7 @@ export namespace EmployeeUpdateParams {
    * Desktop: sign in as Admin in Single-User Mode and go to
    * `Edit > Preferences > Integrated Applications > Company Preferences`, select the
    * app, click `Properties`, then check "Allow this application to access personal
-   * data such as Social Security Numbers and customer credit card information".
+   * data such as Social Security Number and customer Credit Card information".
    */
   export interface EmployeePayroll {
     /**
