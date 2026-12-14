@@ -29983,7 +29983,7 @@ paths:
                     `Edit > Preferences > Integrated Applications > Company
                     Preferences`, select the app, click `Properties`, then check
                     "Allow this application to access personal data such as
-                    Social Security Numbers and customer credit card
+                    Social Security Number and customer Credit Card
                     information".
                   type: object
                   properties:
@@ -82208,6 +82208,9 @@ components:
           type: string
           description: Describes what went wrong. For a QuickBooks Desktop connection error, it is written for the end-user and says how to fix it.
           example: "Invalid API key provided: 'sk_live_...1234'"
+        messageMarkdown:
+          description: "The same message as `message`, in Markdown limited to paragraphs, numbered and bulleted lists, bold, inline code, and links; a message without formatting is escaped to render literally, with line breaks as spaces. Returned only when the request sends the header `Conductor-Include-Error-Markdown: true`."
+          type: string
         userFacingMessage:
           type: string
           deprecated: true
@@ -90289,8 +90292,8 @@ components:
             Desktop: sign in as Admin in Single-User Mode and go to `Edit >
             Preferences > Integrated Applications > Company Preferences`, select
             the app, click `Properties`, then check "Allow this application to
-            access personal data such as Social Security Numbers and customer
-            credit card information".
+            access personal data such as Social Security Number and customer
+            Credit Card information".
         externalId:
           anyOf:
             - type: string
