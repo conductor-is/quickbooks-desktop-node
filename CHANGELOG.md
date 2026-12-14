@@ -1,5 +1,17 @@
 # Changelog
 
+## [16.4.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.5...v16.4.0) (2026-12-14)
+
+
+### Features
+
+* **api:** return Markdown error messages when a request asks ([26c39d0](https://github.com/conductor-is/quickbooks-desktop-node/commit/26c39d054b1dcee375fd54df9514a7132407c26e))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([3f7f0b0](https://github.com/conductor-is/quickbooks-desktop-node/commit/3f7f0b0278068117d0a0572993d0bb87f3ce1569))
+
 ## [16.3.5](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.4...v16.3.5) (2026-12-03)
 
 
