@@ -1,5 +1,17 @@
 # Changelog
 
+## [16.4.1](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.4.0...v16.4.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** name balance in the vendor total-balance filter docs ([6246d3f](https://github.com/conductor-is/quickbooks-desktop-node/commit/6246d3f8fc374b6d8fc0ee202db62aeeb9f7cb50))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([4c169e1](https://github.com/conductor-is/quickbooks-desktop-node/commit/4c169e17fd0eb9bc0a10441f111e4d9d16e70954))
+
 ## [16.4.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.5...v16.4.0) (2026-12-14)
 
 
