@@ -81014,38 +81014,38 @@ paths:
         - in: query
           name: totalBalance
           schema:
-            description: Filter for vendors whose `totalBalance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+            description: Filter for vendors whose `balance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.
             example: "123.45"
             type: string
-          description: Filter for vendors whose `totalBalance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+          description: Filter for vendors whose `balance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.
         - in: query
           name: totalBalanceGreaterThan
           schema:
-            description: Filter for vendors whose `totalBalance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+            description: Filter for vendors whose `balance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
             example: "123.45"
             type: string
-          description: Filter for vendors whose `totalBalance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+          description: Filter for vendors whose `balance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
         - in: query
           name: totalBalanceGreaterThanOrEqualTo
           schema:
-            description: Filter for vendors whose `totalBalance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+            description: Filter for vendors whose `balance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
             example: "123.45"
             type: string
-          description: Filter for vendors whose `totalBalance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+          description: Filter for vendors whose `balance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
         - in: query
           name: totalBalanceLessThan
           schema:
-            description: Filter for vendors whose `totalBalance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+            description: Filter for vendors whose `balance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
             example: "123.45"
             type: string
-          description: Filter for vendors whose `totalBalance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+          description: Filter for vendors whose `balance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.
         - in: query
           name: totalBalanceLessThanOrEqualTo
           schema:
-            description: Filter for vendors whose `totalBalance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+            description: Filter for vendors whose `balance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
             example: "123.45"
             type: string
-          description: Filter for vendors whose `totalBalance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
+          description: Filter for vendors whose `balance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.
         - in: query
           name: currencyIds
           schema:
