@@ -2220,36 +2220,35 @@ export interface VendorListParams extends CursorPageParams {
   status?: 'active' | 'all' | 'inactive';
 
   /**
-   * Query param: Filter for vendors whose `totalBalance` equals this amount,
-   * represented as a decimal string. You can only use one total-balance filter at a
-   * time.
+   * Query param: Filter for vendors whose `balance` equals this amount, represented
+   * as a decimal string. You can only use one total-balance filter at a time.
    */
   totalBalance?: string;
 
   /**
-   * Query param: Filter for vendors whose `totalBalance` is greater than this
-   * amount, represented as a decimal string. You can only use one total-balance
-   * filter at a time.
+   * Query param: Filter for vendors whose `balance` is greater than this amount,
+   * represented as a decimal string. You can only use one total-balance filter at a
+   * time.
    */
   totalBalanceGreaterThan?: string;
 
   /**
-   * Query param: Filter for vendors whose `totalBalance` is greater than or equal to
-   * this amount, represented as a decimal string. You can only use one total-balance
+   * Query param: Filter for vendors whose `balance` is greater than or equal to this
+   * amount, represented as a decimal string. You can only use one total-balance
    * filter at a time.
    */
   totalBalanceGreaterThanOrEqualTo?: string;
 
   /**
-   * Query param: Filter for vendors whose `totalBalance` is less than this amount,
+   * Query param: Filter for vendors whose `balance` is less than this amount,
    * represented as a decimal string. You can only use one total-balance filter at a
    * time.
    */
   totalBalanceLessThan?: string;
 
   /**
-   * Query param: Filter for vendors whose `totalBalance` is less than or equal to
-   * this amount, represented as a decimal string. You can only use one total-balance
+   * Query param: Filter for vendors whose `balance` is less than or equal to this
+   * amount, represented as a decimal string. You can only use one total-balance
    * filter at a time.
    */
   totalBalanceLessThanOrEqualTo?: string;
