@@ -9,8 +9,9 @@
 # Parity probes send a dummy Bearer (PARITY; initialize/tools/list are never probed); TEST_KEY gates 5a too.
 # Probes 4b and 6b cover the read-only connector URL ($NEW/read-only, both spellings on the wire); 6b needs TEST_KEY.
 # Probe 4c covers the /mcp alias of the root ($NEW/mcp, both spellings), the URL Copilot Studio tools call.
-# Run with TEST_KEY to prove containment too: probes 11 (no secrets in the worker env) and 11b (the worker reads
-# its own folder, not the root folder or a system file) need a credential.
+# Run with TEST_KEY to prove containment too: probes 11 (no secrets in the worker env), 11b (the worker reads
+# its own folder, not the root folder or a system file), 11c (each run starts with empty web storage), and
+# 11d (modules load from disk only) need a credential.
 #
 # OLD defaults to the retired Stainless host, which now answers HTTP 525, so set
 # OLD=https://mcp.conductor.is to self-diff against production (serverInfo.version
@@ -213,13 +214,33 @@ if [ -n "${TEST_KEY:-}" ]; then
     fail "containment probe: worker read list wrong; got: $(echo "$B" | head -c 400)"
   fi
 
+  # --- 11c. Containment probe: each run starts with empty web storage.
+  BODY=$(jq -n '{jsonrpc:"2.0",id:112,method:"tools/call",params:{name:"execute",arguments:{code:"async function run() { const g = globalThis as any; g.localStorage.setItem(\"verify\", \"kept\"); const c = await g.caches.open(\"verify\"); await c.put(new Request(\"https://example.com/verify\"), new Response(\"kept\")); return \"stored\"; }"}}}')
+  curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" -d "$BODY" > /dev/null
+  BODY=$(jq -n '{jsonrpc:"2.0",id:113,method:"tools/call",params:{name:"execute",arguments:{code:"async function run() { const g = globalThis as any; const c = await g.caches.open(\"verify\"); return { localStorage: g.localStorage.getItem(\"verify\"), cache: (await c.match(new Request(\"https://example.com/verify\"))) ? \"kept\" : null }; }"}}}')
+  B=$(curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" -d "$BODY")
+  if echo "$B" | tr -d '\\' | grep -q '{"localStorage":null,"cache":null}'; then
+    pass "containment probe: each run starts with empty web storage"
+  else
+    fail "containment probe: web storage was not empty at the start of a run; got: $(echo "$B" | head -c 400)"
+  fi
+
+  # --- 11d. Containment probe: a module from the network is refused, and a Node built-in loads.
+  BODY=$(jq -n '{jsonrpc:"2.0",id:114,method:"tools/call",params:{name:"execute",arguments:{code:"async function run() { const remote: string = \"https://deno.land/std@0.224.0/version.ts\"; return { remote: await import(remote).then(() => \"loaded\", () => \"refused\"), builtin: await import(\"node:zlib\").then(() => \"loaded\", () => \"refused\") }; }"}}}')
+  B=$(curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" -d "$BODY")
+  if echo "$B" | tr -d '\\' | grep -q '{"remote":"refused","builtin":"loaded"}'; then
+    pass "containment probe: modules load from disk only"
+  else
+    fail "containment probe: a network import loaded or a Node built-in failed; got: $(echo "$B" | head -c 400)"
+  fi
+
   # --- 12. Concurrency cap is invisible to well-behaved callers
   N=$(seq 1 6 | xargs -P 6 -I{} curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" \
     -d '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"execute","arguments":{"code":"async function run(conductor) { return \"c-ok\"; }"}}}' \
     | grep -c 'c-ok')
   [ "$N" = "6" ] && pass "6 concurrent executes all succeed through the 4-slot cap" || fail "concurrency: expected 6 c-ok, got $N"
 else
-  echo "SKIP: probes 5a, 6, 6b, 7, 11, 11b, 12 (set TEST_KEY to run authenticated probes)"
+  echo "SKIP: probes 5a, 6, 6b, 7, 11, 11b, 11c, 11d, 12 (set TEST_KEY to run authenticated probes)"
 fi
 
 if [ -n "${TEST_KEY:-}" ] && [ -n "${RUN_SLOW:-}" ]; then
