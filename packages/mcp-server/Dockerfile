@@ -46,14 +46,17 @@ RUN yarn install --frozen-lockfile && \
 # this version.
 FROM denoland/deno:alpine-2.9.8
 
-# Install node and npm. Node.js 24.22.1 and later carry the 2026-10-21 security
-# fixes (Brotli decoder out-of-bounds write, TLS hostname-check bypasses, DNS
-# NUL truncation) and drop the eMudhra roots. The pin is a minimum, not an exact
+# Install node and npm. Node.js 24.24.0, the security release of 2026-12-09,
+# includes the fixes of 2026-10-21 and 2026-11-11 and still distrusts the
+# compromised eMudhra CA certificates. The pin is a minimum, not an exact
 # version, because Alpine removes superseded package versions and an exact pin
 # would break the next build. apk fails the build when the release offers
 # nothing at or above the minimum, and the node check after it fails the build
-# if the installed version is below it.
-ARG NODE_MIN_VERSION=24.22.1
+# if the installed version is below it. Docker reuses this layer from its build
+# cache until the step changes, so a newer Node.js in Alpine's repository does
+# not reach the image by itself. Raise NODE_MIN_VERSION to each new Node.js
+# security release: the changed value is what makes the next build install it.
+ARG NODE_MIN_VERSION=24.24.0
 RUN apk add --no-cache "nodejs>=${NODE_MIN_VERSION}-r0" npm && \
     node -e 'const [min, cur] = [process.argv[1], process.versions.node].map((v) => v.split(".").map(Number)); for (let i = 0; i < 3; i++) { if (cur[i] === min[i]) continue; if (cur[i] < min[i]) { console.error(`Node.js ${process.versions.node} is below the minimum ${process.argv[1]}`); process.exit(1); } break; } console.log(`Node.js ${process.versions.node} satisfies the minimum ${process.argv[1]}`);' "${NODE_MIN_VERSION}"
 
