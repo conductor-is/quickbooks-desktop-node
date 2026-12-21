@@ -245,7 +245,11 @@ const localDenoHandlerInner = async ({
   const allowReadPaths = [
     'code-tool-worker.mjs',
     `${workerPath.replace(/([\/\\]node_modules)[\/\\].+$/, '$1')}/`,
-    packageRoot,
+    // Conductor patch: the worker reads its own folder, which in the Docker image also holds node_modules.
+    path.dirname(workerPath),
+    // The type-checker reads TypeScript's library files and the SDK's type declarations from node_modules,
+    // which in a checkout is beside that folder. In the Docker image this path does not exist.
+    packageNodeModulesPath,
   ];
 
   // Follow symlinks in node_modules to allow read access to workspace-linked packages

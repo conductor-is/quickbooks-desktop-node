@@ -21,6 +21,25 @@ describe('conductor self-hosting patches', () => {
     expect(src).toContain('DEFAULT_MAX_CONCURRENT_LOCAL_EXECUTIONS');
   });
 
+  test('code-tool.ts keeps the worker read list: its own folder and node_modules', () => {
+    const src = fs.readFileSync(path.join(pkgRoot, 'src', 'code-tool.ts'), 'utf-8');
+    const start = src.indexOf('const allowReadPaths = [');
+    expect(start).toBeGreaterThan(-1);
+    const entries = src
+      .slice(src.indexOf('[', start) + 1, src.indexOf('];', start))
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('//'));
+    expect(entries).toEqual([
+      "'code-tool-worker.mjs',",
+      "`${workerPath.replace(/([\\/\\\\]node_modules)[\\/\\\\].+$/, '$1')}/`,",
+      'path.dirname(workerPath),',
+      'packageNodeModulesPath,',
+    ]);
+    // The only entry added later is the SDK's real folder, for a checkout where node_modules links to it.
+    expect(src.match(/allowReadPaths\.push\([^)]*\)/g)).toEqual(['allowReadPaths.push(realSdkDir)']);
+  });
+
   test('the execute tool description carries the rules every client must see', () => {
     // The 2026-10-27 pacing rule in instructions.md changed behavior only in clients that surface server
     // instructions; the tool description is the one text every client shows the model (audit of 10-28).
