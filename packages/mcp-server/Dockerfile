@@ -56,8 +56,13 @@ FROM denoland/deno:alpine-2.9.8
 # cache until the step changes, so a newer Node.js in Alpine's repository does
 # not reach the image by itself. Raise NODE_MIN_VERSION to each new Node.js
 # security release: the changed value is what makes the next build install it.
+# Alpine's Node.js loads the system's OpenSSL, zlib, and musl. The base image
+# already has them, and a plain apk add leaves an installed package at its
+# version even when the repository has a newer one. --upgrade moves them (the
+# packages nodejs and npm depend on) to the repository's versions whenever this
+# step runs, so they follow each raise of the minimum.
 ARG NODE_MIN_VERSION=24.24.0
-RUN apk add --no-cache "nodejs>=${NODE_MIN_VERSION}-r0" npm && \
+RUN apk add --no-cache --upgrade "nodejs>=${NODE_MIN_VERSION}-r0" npm && \
     node -e 'const [min, cur] = [process.argv[1], process.versions.node].map((v) => v.split(".").map(Number)); for (let i = 0; i < 3; i++) { if (cur[i] === min[i]) continue; if (cur[i] < min[i]) { console.error(`Node.js ${process.versions.node} is below the minimum ${process.argv[1]}`); process.exit(1); } break; } console.log(`Node.js ${process.versions.node} satisfies the minimum ${process.argv[1]}`);' "${NODE_MIN_VERSION}"
 
 ENV LD_LIBRARY_PATH=/usr/lib:/usr/local/lib
