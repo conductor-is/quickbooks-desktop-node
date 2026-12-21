@@ -279,6 +279,11 @@ const localDenoHandlerInner = async ({
       // Bound each worker's V8 heap so a runaway allocation dies as an
       // in-band worker error instead of OOM-killing the whole container.
       '--v8-flags=--max-old-space-size=384',
+      // Conductor patch: a new web storage origin per run, so localStorage and the Cache API start empty.
+      // Stored data stays in DENO_DIR, per origin, until the container is replaced; no later run reads it.
+      `--location=https://${randomUUID()}.invalid/`,
+      // Conductor patch: modules load from disk only, never from the network.
+      '--no-remote',
     ],
     printOutput: true,
     spawnOptions: {

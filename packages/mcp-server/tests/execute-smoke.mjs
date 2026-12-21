@@ -133,6 +133,45 @@ const readsText = reads.result?.content?.[0]?.text ?? '';
 if (readsText !== '{"own":true,"parent":false,"system":false}')
   fail('the worker must read its own folder and be refused the folder above it and a system file');
 
+// Each run starts with empty web storage, and modules load from disk only.
+await rpc(
+  'tools/call',
+  {
+    name: 'execute',
+    arguments: {
+      code: `async function run() {
+  (globalThis as any).localStorage.setItem('smoke', 'kept');
+  const cache = await (globalThis as any).caches.open('smoke');
+  await cache.put(new Request('https://example.com/smoke'), new Response('kept'));
+  return 'stored';
+}`,
+    },
+  },
+  5,
+);
+const later = await rpc(
+  'tools/call',
+  {
+    name: 'execute',
+    arguments: {
+      code: `async function run() {
+  const cache = await (globalThis as any).caches.open('smoke');
+  const remote: string = 'https://deno.land/std@0.224.0/version.ts';
+  return {
+    localStorage: (globalThis as any).localStorage.getItem('smoke'),
+    cache: (await cache.match(new Request('https://example.com/smoke'))) ? 'kept' : null,
+    remoteImport: await import(remote).then(() => 'loaded', () => 'refused'),
+  };
+}`,
+    },
+  },
+  6,
+);
+console.log('web storage and import result:', JSON.stringify(later.result ?? later.error));
+const laterText = later.result?.content?.[0]?.text ?? '';
+if (laterText !== '{"localStorage":null,"cache":null,"remoteImport":"refused"}')
+  fail('each run must start with empty web storage, and a module from the network must be refused');
+
 done = true;
 bridge.stdin.end();
 const exitTimer = setTimeout(() => fail('bridge did not exit within 5 s after stdin closed'), 5000);
@@ -141,6 +180,6 @@ clearTimeout(exitTimer);
 upstream.kill();
 if (bridgeExit !== 0) fail(`bridge exited with code ${bridgeExit} after stdin closed`);
 console.log(
-  'SMOKE OK: initialize, tools/list, execute, and the read list check succeeded through the bridge',
+  'SMOKE OK: initialize, tools/list, execute, and the worker checks (read list, web storage, and network imports) succeeded through the bridge',
 );
 process.exit(0);

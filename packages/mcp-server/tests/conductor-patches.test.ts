@@ -40,6 +40,26 @@ describe('conductor self-hosting patches', () => {
     expect(src.match(/allowReadPaths\.push\([^)]*\)/g)).toEqual(['allowReadPaths.push(realSdkDir)']);
   });
 
+  test('code-tool.ts starts the worker with exactly the expected flags, including --location and --no-remote', () => {
+    const src = fs.readFileSync(path.join(pkgRoot, 'src', 'code-tool.ts'), 'utf-8');
+    const start = src.indexOf('runFlags: [');
+    expect(start).toBeGreaterThan(-1);
+    const flags = src
+      .slice(src.indexOf('[', start) + 1, src.indexOf('],', start))
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('//'));
+    expect(flags).toEqual([
+      '`--node-modules-dir=manual`,',
+      '`--allow-read=${allowRead}`,',
+      '`--allow-net=${baseURLHostname}`,',
+      "'--allow-env',",
+      "'--v8-flags=--max-old-space-size=384',",
+      '`--location=https://${randomUUID()}.invalid/`,',
+      "'--no-remote',",
+    ]);
+  });
+
   test('the execute tool description carries the rules every client must see', () => {
     // The 2026-10-27 pacing rule in instructions.md changed behavior only in clients that surface server
     // instructions; the tool description is the one text every client shows the model (audit of 10-28).
