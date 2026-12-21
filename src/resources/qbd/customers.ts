@@ -404,9 +404,11 @@ export interface Customer {
 
   /**
    * The preferred method for delivering invoices and other documents to this
-   * customer.
+   * customer. The value `mail` is returned for a customer set to "Mail" in
+   * QuickBooks Desktop, but it cannot be set through the API, because QuickBooks
+   * refuses it on a create or update (tested on QuickBooks Enterprise 24.0).
    */
-  preferredDeliveryMethod: 'email' | 'mail' | 'none' | null;
+  preferredDeliveryMethod: 'email' | 'none' | 'mail' | null;
 
   /**
    * The customer's preferred payment method (e.g., cash, check, credit card).
@@ -1390,9 +1392,12 @@ export interface CustomerCreateParams {
 
   /**
    * Body param: The preferred method for delivering invoices and other documents to
-   * this customer.
+   * this customer: `email` or `none`. The value `mail` is returned for a customer
+   * set to "Mail" in QuickBooks Desktop but cannot be set through the API, because
+   * QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+   * 24.0).
    */
-  preferredDeliveryMethod?: 'email' | 'mail' | 'none';
+  preferredDeliveryMethod?: 'email' | 'none';
 
   /**
    * Body param: The customer's preferred payment method (e.g., cash, check, credit
@@ -2134,9 +2139,12 @@ export interface CustomerUpdateParams {
 
   /**
    * Body param: The preferred method for delivering invoices and other documents to
-   * this customer.
+   * this customer: `email` or `none`. The value `mail` is returned for a customer
+   * set to "Mail" in QuickBooks Desktop but cannot be set through the API, because
+   * QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+   * 24.0).
    */
-  preferredDeliveryMethod?: 'email' | 'mail' | 'none';
+  preferredDeliveryMethod?: 'email' | 'none';
 
   /**
    * Body param: The customer's preferred payment method (e.g., cash, check, credit
