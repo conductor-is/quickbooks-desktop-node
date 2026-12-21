@@ -114,6 +114,25 @@ console.log('execute result:', JSON.stringify(call.result ?? call.error));
 const text = call.result?.content?.[0]?.text ?? '';
 if (!text.includes('42')) fail('execute did not return 42');
 
+// The worker reads a file in its own folder and is refused the folder above it and a system file.
+const reads = await rpc(
+  'tools/call',
+  {
+    name: 'execute',
+    arguments: {
+      code: `async function run() {
+  const can = async (p: string) => (globalThis as any).Deno.stat(p).then(() => true, () => false);
+  return { own: await can('./package.json'), parent: await can('../package.json'), system: await can('/etc/hosts') };
+}`,
+    },
+  },
+  4,
+);
+console.log('read list result:', JSON.stringify(reads.result ?? reads.error));
+const readsText = reads.result?.content?.[0]?.text ?? '';
+if (readsText !== '{"own":true,"parent":false,"system":false}')
+  fail('the worker must read its own folder and be refused the folder above it and a system file');
+
 done = true;
 bridge.stdin.end();
 const exitTimer = setTimeout(() => fail('bridge did not exit within 5 s after stdin closed'), 5000);
@@ -121,5 +140,7 @@ const bridgeExit = await new Promise((resolve) => bridge.on('exit', resolve));
 clearTimeout(exitTimer);
 upstream.kill();
 if (bridgeExit !== 0) fail(`bridge exited with code ${bridgeExit} after stdin closed`);
-console.log('SMOKE OK: initialize, tools/list and execute succeeded through the bridge');
+console.log(
+  'SMOKE OK: initialize, tools/list, execute, and the read list check succeeded through the bridge',
+);
 process.exit(0);

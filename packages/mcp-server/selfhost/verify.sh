@@ -9,7 +9,8 @@
 # Parity probes send a dummy Bearer (PARITY; initialize/tools/list are never probed); TEST_KEY gates 5a too.
 # Probes 4b and 6b cover the read-only connector URL ($NEW/read-only, both spellings on the wire); 6b needs TEST_KEY.
 # Probe 4c covers the /mcp alias of the root ($NEW/mcp, both spellings), the URL Copilot Studio tools call.
-# Run with TEST_KEY to prove env containment too: probe 11 (no secrets in the worker env) needs a credential.
+# Run with TEST_KEY to prove containment too: probes 11 (no secrets in the worker env) and 11b (the worker reads
+# its own folder, not the root folder or a system file) need a credential.
 #
 # OLD defaults to the retired Stainless host, which now answers HTTP 525, so set
 # OLD=https://mcp.conductor.is to self-diff against production (serverInfo.version
@@ -203,13 +204,22 @@ if [ -n "${TEST_KEY:-}" ]; then
   fi
   echo "worker env keys: $(echo "$B" | head -c 600)"
 
+  # --- 11b. Containment probe: the worker reads its own folder, not the root folder or a system file.
+  BODY=$(jq -n '{jsonrpc:"2.0",id:111,method:"tools/call",params:{name:"execute",arguments:{code:"async function run() { const can = async (p: string) => (globalThis as any).Deno.stat(p).then(() => true, () => false); return { own: await can(\"./package.json\"), root: await can(\"/\"), system: await can(\"/etc/hosts\") }; }"}}}')
+  B=$(curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" -d "$BODY")
+  if echo "$B" | tr -d '\\' | grep -q '{"own":true,"root":false,"system":false}'; then
+    pass "containment probe: worker reads its folder, not the root folder or a system file"
+  else
+    fail "containment probe: worker read list wrong; got: $(echo "$B" | head -c 400)"
+  fi
+
   # --- 12. Concurrency cap is invisible to well-behaved callers
   N=$(seq 1 6 | xargs -P 6 -I{} curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" \
     -d '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"execute","arguments":{"code":"async function run(conductor) { return \"c-ok\"; }"}}}' \
     | grep -c 'c-ok')
   [ "$N" = "6" ] && pass "6 concurrent executes all succeed through the 4-slot cap" || fail "concurrency: expected 6 c-ok, got $N"
 else
-  echo "SKIP: probes 5a, 6, 6b, 7, 11, 12 (set TEST_KEY to run authenticated probes)"
+  echo "SKIP: probes 5a, 6, 6b, 7, 11, 11b, 12 (set TEST_KEY to run authenticated probes)"
 fi
 
 if [ -n "${TEST_KEY:-}" ] && [ -n "${RUN_SLOW:-}" ]; then
