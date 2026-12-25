@@ -23070,7 +23070,6 @@ paths:
                   type: string
                   enum:
                     - email
-                    - mail
                     - none
                   default: none
                 priceLevelId:
@@ -24512,7 +24511,6 @@ paths:
                   type: string
                   enum:
                     - email
-                    - mail
                     - none
                 priceLevelId:
                   description: The customer's custom price level that QuickBooks automatically applies to calculate item rates in new transactions (e.g., invoices, sales receipts, sales orders, and credit memos) for this customer. While applied automatically, this can be overridden when creating individual transactions. Note that transactions will not show the price level itself, only the final `rate` calculated from it.
@@ -88579,8 +88577,8 @@ components:
             - type: string
               enum:
                 - email
-                - mail
                 - none
+                - mail
             - type: "null"
           description: The preferred method for delivering invoices and other documents to this customer.
           example: email
