@@ -1,5 +1,24 @@
 # Changelog
 
+## [16.4.1](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.4.0...v16.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **api:** name balance in the vendor total-balance filter docs ([6246d3f](https://github.com/conductor-is/quickbooks-desktop-node/commit/6246d3f8fc374b6d8fc0ee202db62aeeb9f7cb50))
+* **api:** remove mail from customer preferredDeliveryMethod inputs ([b24c5a7](https://github.com/conductor-is/quickbooks-desktop-node/commit/b24c5a75d62ab47d17436174f52168f6c303f50d))
+* **mcp-server:** install patched Node.js 24.24.0 in the Docker image ([b82a12e](https://github.com/conductor-is/quickbooks-desktop-node/commit/b82a12e7bbcc9e4b72a12dc502498436b99fea9d))
+* **mcp-server:** leave npm out of the Docker image ([6a735cf](https://github.com/conductor-is/quickbooks-desktop-node/commit/6a735cfc7caa07b4b7b21a39765fd4db1f61f9a7))
+* **mcp-server:** limit code worker reads to its folder and node_modules ([f109b1b](https://github.com/conductor-is/quickbooks-desktop-node/commit/f109b1b1641ef26ece19ad892754444a88fe0698))
+* **mcp-server:** run code with empty web storage and disk-only modules ([414ec3f](https://github.com/conductor-is/quickbooks-desktop-node/commit/414ec3f86979b46403afcb6f4f1b7e666b081051))
+* **mcp-server:** upgrade OpenSSL, zlib, and musl in the Docker image ([a0230a1](https://github.com/conductor-is/quickbooks-desktop-node/commit/a0230a18db8d9b516093a22e3e3fb8ac7f5d38ba))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([53eb2d0](https://github.com/conductor-is/quickbooks-desktop-node/commit/53eb2d0782861e2fa4031ab01335e9309875e6d2))
+* **api:** update documented OpenAPI spec for download ([4c169e1](https://github.com/conductor-is/quickbooks-desktop-node/commit/4c169e17fd0eb9bc0a10441f111e4d9d16e70954))
+
 ## [16.4.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.3.5...v16.4.0) (2026-12-14)
 
 
