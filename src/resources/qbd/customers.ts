@@ -406,7 +406,7 @@ export interface Customer {
    * The preferred method for delivering invoices and other documents to this
    * customer.
    */
-  preferredDeliveryMethod: 'email' | 'mail' | 'none' | null;
+  preferredDeliveryMethod: 'email' | 'none' | 'mail' | null;
 
   /**
    * The customer's preferred payment method (e.g., cash, check, credit card).
@@ -1392,7 +1392,7 @@ export interface CustomerCreateParams {
    * Body param: The preferred method for delivering invoices and other documents to
    * this customer.
    */
-  preferredDeliveryMethod?: 'email' | 'mail' | 'none';
+  preferredDeliveryMethod?: 'email' | 'none';
 
   /**
    * Body param: The customer's preferred payment method (e.g., cash, check, credit
@@ -2136,7 +2136,7 @@ export interface CustomerUpdateParams {
    * Body param: The preferred method for delivering invoices and other documents to
    * this customer.
    */
-  preferredDeliveryMethod?: 'email' | 'mail' | 'none';
+  preferredDeliveryMethod?: 'email' | 'none';
 
   /**
    * Body param: The customer's preferred payment method (e.g., cash, check, credit
