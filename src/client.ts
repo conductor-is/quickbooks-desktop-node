@@ -807,4 +807,6 @@ export declare namespace Conductor {
     type QbdHealthCheckResponse as QbdHealthCheckResponse,
     type QbdHealthCheckParams as QbdHealthCheckParams,
   };
+
+  export type Count = API.Count;
 }

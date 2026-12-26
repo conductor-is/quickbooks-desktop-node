@@ -31,4 +31,28 @@ describe('resource billsToPay', () => {
       payablesAccountId: '80000001-1234567890',
     });
   });
+
+  test('count: only required params', async () => {
+    const responsePromise = conductor.qbd.billsToPay.count({
+      vendorId: '80000001-1234567890',
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('count: required and optional params', async () => {
+    const response = await conductor.qbd.billsToPay.count({
+      vendorId: '80000001-1234567890',
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+      currencyIds: ['80000001-1234567890'],
+      dueDate: '2025-02-01',
+      payablesAccountId: '80000001-1234567890',
+    });
+  });
 });

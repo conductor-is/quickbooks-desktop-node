@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -32,6 +33,31 @@ export class DeletedTransactions extends APIResource {
   ): APIPromise<DeletedTransactionListResponse> {
     const { conductorEndUserId, ...query } = params;
     return this._client.get('/quickbooks-desktop/deleted-transactions', {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of deleted transactions that match your filters,
+   * without fetching the records themselves. It accepts only the list operation's
+   * filter parameters. Only paginated lists return `remainingCount`, the number of
+   * records left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.deletedTransactions.count(
+   *   {
+   *     transactionTypes: ['invoice'],
+   *     conductorEndUserId: 'end_usr_1234567abcdefg',
+   *   },
+   * );
+   * ```
+   */
+  count(params: DeletedTransactionCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/deleted-transactions/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -188,10 +214,79 @@ export interface DeletedTransactionListParams {
   deletedBefore?: string;
 }
 
+export interface DeletedTransactionCountParams {
+  /**
+   * Query param: Filter for deleted transactions by their transaction type(s).
+   */
+  transactionTypes: Array<
+    | 'ar_refund_credit_card'
+    | 'bill'
+    | 'bill_payment_check'
+    | 'bill_payment_credit_card'
+    | 'build_assembly'
+    | 'charge'
+    | 'check'
+    | 'credit_card_charge'
+    | 'credit_card_credit'
+    | 'credit_memo'
+    | 'deposit'
+    | 'estimate'
+    | 'inventory_adjustment'
+    | 'invoice'
+    | 'item_receipt'
+    | 'journal_entry'
+    | 'purchase_order'
+    | 'receive_payment'
+    | 'sales_order'
+    | 'sales_receipt'
+    | 'sales_tax_payment_check'
+    | 'time_tracking'
+    | 'transfer_inventory'
+    | 'vehicle_mileage'
+    | 'vendor_credit'
+  >;
+
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for deleted transactions deleted on or after this date/time,
+   * within the last 90 days (QuickBooks limit). Accepts the following ISO 8601
+   * formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  deletedAfter?: string;
+
+  /**
+   * Query param: Filter for deleted transactions deleted on or before this
+   * date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO
+   * 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  deletedBefore?: string;
+}
+
 export declare namespace DeletedTransactions {
   export {
     type DeletedTransaction as DeletedTransaction,
     type DeletedTransactionListResponse as DeletedTransactionListResponse,
     type DeletedTransactionListParams as DeletedTransactionListParams,
+    type DeletedTransactionCountParams as DeletedTransactionCountParams,
   };
 }
