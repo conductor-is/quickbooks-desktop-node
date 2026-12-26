@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -137,6 +138,28 @@ export class VendorCredits extends APIResource {
   ): APIPromise<VendorCreditDeleteResponse> {
     const { conductorEndUserId } = params;
     return this._client.delete(path`/quickbooks-desktop/vendor-credits/${id}`, {
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of vendor credits that match your filters, without
+   * fetching the records themselves. It accepts only the list operation's filter
+   * parameters. Only paginated lists return `remainingCount`, the number of records
+   * left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.vendorCredits.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: VendorCreditCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/vendor-credits/count', {
+      query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -3062,6 +3085,132 @@ export interface VendorCreditDeleteParams {
   conductorEndUserId: string;
 }
 
+export interface VendorCreditCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for vendor credits associated with these accounts.
+   */
+  accountIds?: Array<string>;
+
+  /**
+   * Query param: Filter for vendor credits in these currencies.
+   */
+  currencyIds?: Array<string>;
+
+  /**
+   * Query param: Filter for vendor credits whose `refNumber` contains this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+   * or `refNumberEndsWith`.
+   */
+  refNumberContains?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `refNumber` ends with this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberStartsWith`.
+   */
+  refNumberEndsWith?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `refNumber` is greater than or
+   * equal to this value. If omitted, the range will begin with the first number of
+   * the list. Uses a numerical comparison for values that contain only digits;
+   * otherwise, uses a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberFrom?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `refNumber` starts with this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberEndsWith`.
+   */
+  refNumberStartsWith?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `refNumber` is less than or equal
+   * to this value. If omitted, the range will end with the last number of the list.
+   * Uses a numerical comparison for values that contain only digits; otherwise, uses
+   * a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberTo?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `date` field is on or after this
+   * date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+   * specified day** in the local timezone of the end-user's computer (e.g.,
+   * `2025-01-01` → `2025-01-01T00:00:00`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateFrom?: string;
+
+  /**
+   * Query param: Filter for vendor credits whose `date` field is on or before this
+   * date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+   * day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+   * `2025-01-01T23:59:59`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateTo?: string;
+
+  /**
+   * Query param: Filter for vendor credits updated on or after this date/time.
+   * Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for vendor credits updated on or before this date/time.
+   * Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+
+  /**
+   * Query param: Filter for vendor credits received from these vendors. These are
+   * the vendors who owe the QuickBooks user money.
+   */
+  vendorIds?: Array<string>;
+}
+
 export interface VendorCreditSetCustomFieldsParams {
   /**
    * Header param: The ID of the End-User to receive this request.
@@ -3175,6 +3324,7 @@ export declare namespace VendorCredits {
     type VendorCreditUpdateParams as VendorCreditUpdateParams,
     type VendorCreditListParams as VendorCreditListParams,
     type VendorCreditDeleteParams as VendorCreditDeleteParams,
+    type VendorCreditCountParams as VendorCreditCountParams,
     type VendorCreditSetCustomFieldsParams as VendorCreditSetCustomFieldsParams,
     type VendorCreditVoidParams as VendorCreditVoidParams,
   };

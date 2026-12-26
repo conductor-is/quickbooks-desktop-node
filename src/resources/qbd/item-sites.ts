@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -48,6 +49,28 @@ export class ItemSites extends APIResource {
   list(params: ItemSiteListParams, options?: RequestOptions): PagePromise<ItemSitesCursorPage, ItemSite> {
     const { conductorEndUserId, ...query } = params;
     return this._client.getAPIList('/quickbooks-desktop/item-sites', CursorPage<ItemSite>, {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of item sites that match your filters, without fetching
+   * the records themselves. It accepts only the list operation's filter parameters.
+   * Only paginated lists return `remainingCount`, the number of records left after
+   * the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.itemSites.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: ItemSiteCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/item-sites/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -309,11 +332,58 @@ export interface ItemSiteListParams extends CursorPageParams {
   status?: 'active' | 'all' | 'inactive';
 }
 
+export interface ItemSiteCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for item sites for these items.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `itemType`.
+   */
+  itemIds?: Array<string>;
+
+  /**
+   * Query param: Filter for item sites that match this item type.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `itemIds` or `siteIds`.
+   */
+  itemType?:
+    | 'all_except_fixed_asset'
+    | 'assembly'
+    | 'discount'
+    | 'fixed_asset'
+    | 'inventory'
+    | 'inventory_and_assembly'
+    | 'non_inventory'
+    | 'other_charge'
+    | 'payment'
+    | 'sales'
+    | 'sales_tax'
+    | 'service';
+
+  /**
+   * Query param: Filter for item sites at these sites. A site represents a physical
+   * location, such as a warehouse or store.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `itemType`.
+   */
+  siteIds?: Array<string>;
+
+  /**
+   * Query param: Filter for item sites that are active, inactive, or both.
+   */
+  status?: 'active' | 'all' | 'inactive';
+}
+
 export declare namespace ItemSites {
   export {
     type ItemSite as ItemSite,
     type ItemSitesCursorPage as ItemSitesCursorPage,
     type ItemSiteRetrieveParams as ItemSiteRetrieveParams,
     type ItemSiteListParams as ItemSiteListParams,
+    type ItemSiteCountParams as ItemSiteCountParams,
   };
 }
