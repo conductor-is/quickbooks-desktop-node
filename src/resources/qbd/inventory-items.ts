@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -107,6 +108,28 @@ export class InventoryItems extends APIResource {
   ): PagePromise<InventoryItemsCursorPage, InventoryItem> {
     const { conductorEndUserId, ...query } = params;
     return this._client.getAPIList('/quickbooks-desktop/inventory-items', CursorPage<InventoryItem>, {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of inventory items that match your filters, without
+   * fetching the records themselves. It accepts only the list operation's filter
+   * parameters. Only paginated lists return `remainingCount`, the number of records
+   * left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.inventoryItems.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: InventoryItemCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/inventory-items/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -1196,6 +1219,102 @@ export interface InventoryItemListParams extends CursorPageParams {
   updatedBefore?: string;
 }
 
+export interface InventoryItemCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for inventory items of these classes. A class is a way
+   * end-users can categorize inventory items in QuickBooks.
+   */
+  classIds?: Array<string>;
+
+  /**
+   * Query param: Filter for inventory items whose `fullName` contains this
+   * substring, case-insensitive.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+   * `nameEndsWith`.
+   */
+  nameContains?: string;
+
+  /**
+   * Query param: Filter for inventory items whose `fullName` ends with this
+   * substring, case-insensitive.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+   * `nameStartsWith`.
+   */
+  nameEndsWith?: string;
+
+  /**
+   * Query param: Filter for inventory items whose `fullName` sorts at or after this
+   * value (inclusive), compared case-insensitively in QuickBooks' sort order:
+   * punctuation first, then digits, then letters.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+   * `nameStartsWith`, or `nameEndsWith`.
+   */
+  nameFrom?: string;
+
+  /**
+   * Query param: Filter for inventory items whose `fullName` starts with this
+   * substring, case-insensitive. To get everything under a parent, pass the parent's
+   * `fullName` followed by a colon, such as "ABC:". Records under a parent are not
+   * matched by the start of their own `name`; use `nameContains`.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+   * `nameEndsWith`.
+   */
+  nameStartsWith?: string;
+
+  /**
+   * Query param: Filter for inventory items whose `fullName` sorts at or before this
+   * value (inclusive), compared case-insensitively in QuickBooks' sort order:
+   * punctuation first, then digits, then letters. If you also set `nameFrom`, it
+   * must not sort after this value, or QuickBooks returns an error.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+   * `nameStartsWith`, or `nameEndsWith`.
+   */
+  nameTo?: string;
+
+  /**
+   * Query param: Filter for inventory items that are active, inactive, or both.
+   */
+  status?: 'active' | 'all' | 'inactive';
+
+  /**
+   * Query param: Filter for inventory items updated on or after this date/time.
+   * Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for inventory items updated on or before this date/time.
+   * Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export interface InventoryItemSetCustomFieldsParams {
   /**
    * Body param: The custom field values to set or clear on the inventory item.
@@ -1245,6 +1364,7 @@ export declare namespace InventoryItems {
     type InventoryItemRetrieveParams as InventoryItemRetrieveParams,
     type InventoryItemUpdateParams as InventoryItemUpdateParams,
     type InventoryItemListParams as InventoryItemListParams,
+    type InventoryItemCountParams as InventoryItemCountParams,
     type InventoryItemSetCustomFieldsParams as InventoryItemSetCustomFieldsParams,
   };
 }

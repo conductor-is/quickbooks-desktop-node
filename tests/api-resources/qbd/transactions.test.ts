@@ -65,4 +65,41 @@ describe('resource transactions', () => {
       updatedBefore: '2025-02-01T12:34:56+00:00',
     });
   });
+
+  test('count: only required params', async () => {
+    const responsePromise = conductor.qbd.transactions.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('count: required and optional params', async () => {
+    const response = await conductor.qbd.transactions.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+      accountIds: ['80000001-1234567890'],
+      classIds: ['80000001-1234567890'],
+      currencyIds: ['80000001-1234567890'],
+      detailLevel: 'transactions_without_lines',
+      entityIds: ['80000001-1234567890'],
+      itemIds: ['80000001-1234567890'],
+      paymentStatus: 'open',
+      postingStatus: 'posting',
+      refNumberContains: 'INV-1234',
+      refNumberEndsWith: '1234',
+      refNumberFrom: 'INV-0001',
+      refNumberStartsWith: 'INV',
+      refNumberTo: 'INV-9999',
+      transactionDateFrom: '2025-01-01',
+      transactionDateTo: '2025-02-01',
+      transactionTypes: ['invoice'],
+      updatedAfter: '2025-01-01T12:34:56+00:00',
+      updatedBefore: '2025-02-01T12:34:56+00:00',
+    });
+  });
 });
