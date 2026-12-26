@@ -11,6 +11,7 @@ import {
 import * as AccountsAPI from './accounts';
 import {
   Account,
+  AccountCountParams,
   AccountCreateParams,
   AccountListParams,
   AccountListResponse,
@@ -22,6 +23,7 @@ import {
 import * as BillCheckPaymentsAPI from './bill-check-payments';
 import {
   BillCheckPayment,
+  BillCheckPaymentCountParams,
   BillCheckPaymentCreateParams,
   BillCheckPaymentDeleteParams,
   BillCheckPaymentDeleteResponse,
@@ -37,6 +39,7 @@ import {
 import * as BillCreditCardPaymentsAPI from './bill-credit-card-payments';
 import {
   BillCreditCardPayment,
+  BillCreditCardPaymentCountParams,
   BillCreditCardPaymentCreateParams,
   BillCreditCardPaymentDeleteParams,
   BillCreditCardPaymentDeleteResponse,
@@ -51,6 +54,7 @@ import {
 import * as BillsAPI from './bills';
 import {
   Bill,
+  BillCountParams,
   BillCreateParams,
   BillDeleteParams,
   BillDeleteResponse,
@@ -64,12 +68,19 @@ import {
   BillsCursorPage,
 } from './bills';
 import * as BillsToPayAPI from './bills-to-pay';
-import { BillToPay, BillsToPay, BillsToPayListParams, BillsToPayListResponse } from './bills-to-pay';
+import {
+  BillToPay,
+  BillsToPay,
+  BillsToPayCountParams,
+  BillsToPayListParams,
+  BillsToPayListResponse,
+} from './bills-to-pay';
 import * as BuildAssembliesAPI from './build-assemblies';
 import {
   BuildAssemblies,
   BuildAssembliesCursorPage,
   BuildAssembly,
+  BuildAssemblyCountParams,
   BuildAssemblyCreateParams,
   BuildAssemblyDeleteParams,
   BuildAssemblyDeleteResponse,
@@ -81,6 +92,7 @@ import {
 import * as ChecksAPI from './checks';
 import {
   Check,
+  CheckCountParams,
   CheckCreateParams,
   CheckDeleteParams,
   CheckDeleteResponse,
@@ -96,6 +108,7 @@ import {
 import * as ClassesAPI from './classes';
 import {
   Class,
+  ClassCountParams,
   ClassCreateParams,
   ClassListParams,
   ClassListResponse,
@@ -108,6 +121,7 @@ import { Company, CompanyResource, CompanyRetrieveParams } from './company';
 import * as CreditCardChargesAPI from './credit-card-charges';
 import {
   CreditCardCharge,
+  CreditCardChargeCountParams,
   CreditCardChargeCreateParams,
   CreditCardChargeDeleteParams,
   CreditCardChargeDeleteResponse,
@@ -123,6 +137,7 @@ import {
 import * as CreditCardCreditsAPI from './credit-card-credits';
 import {
   CreditCardCredit,
+  CreditCardCreditCountParams,
   CreditCardCreditCreateParams,
   CreditCardCreditDeleteParams,
   CreditCardCreditDeleteResponse,
@@ -138,6 +153,7 @@ import {
 import * as CreditCardRefundsAPI from './credit-card-refunds';
 import {
   CreditCardRefund,
+  CreditCardRefundCountParams,
   CreditCardRefundCreateParams,
   CreditCardRefundDeleteParams,
   CreditCardRefundDeleteResponse,
@@ -152,6 +168,7 @@ import {
 import * as CreditMemosAPI from './credit-memos';
 import {
   CreditMemo,
+  CreditMemoCountParams,
   CreditMemoCreateParams,
   CreditMemoDeleteParams,
   CreditMemoDeleteResponse,
@@ -168,6 +185,7 @@ import * as CurrenciesAPI from './currencies';
 import {
   Currencies,
   Currency,
+  CurrencyCountParams,
   CurrencyCreateParams,
   CurrencyListParams,
   CurrencyListResponse,
@@ -177,6 +195,7 @@ import {
 import * as CustomFieldDefinitionsAPI from './custom-field-definitions';
 import {
   CustomFieldDefinition,
+  CustomFieldDefinitionCountParams,
   CustomFieldDefinitionCreateParams,
   CustomFieldDefinitionDeleteParams,
   CustomFieldDefinitionDeleteResponse,
@@ -188,6 +207,7 @@ import {
 import * as CustomerTypesAPI from './customer-types';
 import {
   CustomerType,
+  CustomerTypeCountParams,
   CustomerTypeCreateParams,
   CustomerTypeListParams,
   CustomerTypeListResponse,
@@ -197,6 +217,7 @@ import {
 import * as CustomersAPI from './customers';
 import {
   Customer,
+  CustomerCountParams,
   CustomerCreateParams,
   CustomerListParams,
   CustomerRetrieveParams,
@@ -208,6 +229,7 @@ import {
 import * as DateDrivenTermsAPI from './date-driven-terms';
 import {
   DateDrivenTerm,
+  DateDrivenTermCountParams,
   DateDrivenTermCreateParams,
   DateDrivenTermListParams,
   DateDrivenTermListResponse,
@@ -217,6 +239,7 @@ import {
 import * as DeletedListObjectsAPI from './deleted-list-objects';
 import {
   DeletedListObject,
+  DeletedListObjectCountParams,
   DeletedListObjectListParams,
   DeletedListObjectListResponse,
   DeletedListObjects,
@@ -224,6 +247,7 @@ import {
 import * as DeletedTransactionsAPI from './deleted-transactions';
 import {
   DeletedTransaction,
+  DeletedTransactionCountParams,
   DeletedTransactionListParams,
   DeletedTransactionListResponse,
   DeletedTransactions,
@@ -231,6 +255,7 @@ import {
 import * as DepositsAPI from './deposits';
 import {
   Deposit,
+  DepositCountParams,
   DepositCreateParams,
   DepositDeleteParams,
   DepositDeleteResponse,
@@ -246,6 +271,7 @@ import {
 import * as DiscountItemsAPI from './discount-items';
 import {
   DiscountItem,
+  DiscountItemCountParams,
   DiscountItemCreateParams,
   DiscountItemListParams,
   DiscountItemRetrieveParams,
@@ -257,6 +283,7 @@ import {
 import * as EmployeesAPI from './employees';
 import {
   Employee,
+  EmployeeCountParams,
   EmployeeCreateParams,
   EmployeeListParams,
   EmployeeListResponse,
@@ -268,6 +295,7 @@ import {
 import * as EstimatesAPI from './estimates';
 import {
   Estimate,
+  EstimateCountParams,
   EstimateCreateParams,
   EstimateDeleteParams,
   EstimateDeleteResponse,
@@ -281,6 +309,7 @@ import {
 import * as InventoryAdjustmentsAPI from './inventory-adjustments';
 import {
   InventoryAdjustment,
+  InventoryAdjustmentCountParams,
   InventoryAdjustmentCreateParams,
   InventoryAdjustmentDeleteParams,
   InventoryAdjustmentDeleteResponse,
@@ -296,6 +325,7 @@ import {
 import * as InventoryAssemblyItemsAPI from './inventory-assembly-items';
 import {
   InventoryAssemblyItem,
+  InventoryAssemblyItemCountParams,
   InventoryAssemblyItemCreateParams,
   InventoryAssemblyItemListParams,
   InventoryAssemblyItemRetrieveParams,
@@ -307,6 +337,7 @@ import {
 import * as InventoryItemsAPI from './inventory-items';
 import {
   InventoryItem,
+  InventoryItemCountParams,
   InventoryItemCreateParams,
   InventoryItemListParams,
   InventoryItemRetrieveParams,
@@ -318,6 +349,7 @@ import {
 import * as InventorySitesAPI from './inventory-sites';
 import {
   InventorySite,
+  InventorySiteCountParams,
   InventorySiteCreateParams,
   InventorySiteListParams,
   InventorySiteListResponse,
@@ -328,6 +360,7 @@ import {
 import * as InvoicesAPI from './invoices';
 import {
   Invoice,
+  InvoiceCountParams,
   InvoiceCreateParams,
   InvoiceDeleteParams,
   InvoiceDeleteResponse,
@@ -343,6 +376,7 @@ import {
 import * as ItemGroupsAPI from './item-groups';
 import {
   ItemGroup,
+  ItemGroupCountParams,
   ItemGroupCreateParams,
   ItemGroupListParams,
   ItemGroupRetrieveParams,
@@ -354,6 +388,7 @@ import {
 import * as ItemReceiptsAPI from './item-receipts';
 import {
   ItemReceipt,
+  ItemReceiptCountParams,
   ItemReceiptCreateParams,
   ItemReceiptDeleteParams,
   ItemReceiptDeleteResponse,
@@ -369,6 +404,7 @@ import {
 import * as ItemSitesAPI from './item-sites';
 import {
   ItemSite,
+  ItemSiteCountParams,
   ItemSiteListParams,
   ItemSiteRetrieveParams,
   ItemSites,
@@ -379,6 +415,7 @@ import {
   JournalEntries,
   JournalEntriesCursorPage,
   JournalEntry,
+  JournalEntryCountParams,
   JournalEntryCreateParams,
   JournalEntryDeleteParams,
   JournalEntryDeleteResponse,
@@ -392,6 +429,7 @@ import {
 import * as NonInventoryItemsAPI from './non-inventory-items';
 import {
   NonInventoryItem,
+  NonInventoryItemCountParams,
   NonInventoryItemCreateParams,
   NonInventoryItemListParams,
   NonInventoryItemRetrieveParams,
@@ -403,6 +441,7 @@ import {
 import * as OtherChargeItemsAPI from './other-charge-items';
 import {
   OtherChargeItem,
+  OtherChargeItemCountParams,
   OtherChargeItemCreateParams,
   OtherChargeItemListParams,
   OtherChargeItemRetrieveParams,
@@ -414,6 +453,7 @@ import {
 import * as OtherNamesAPI from './other-names';
 import {
   OtherName,
+  OtherNameCountParams,
   OtherNameCreateParams,
   OtherNameListParams,
   OtherNameListResponse,
@@ -425,6 +465,7 @@ import {
 import * as PaymentMethodsAPI from './payment-methods';
 import {
   PaymentMethod,
+  PaymentMethodCountParams,
   PaymentMethodCreateParams,
   PaymentMethodListParams,
   PaymentMethodListResponse,
@@ -435,12 +476,14 @@ import * as PaymentsToDepositAPI from './payments-to-deposit';
 import {
   PaymentToDeposit,
   PaymentsToDeposit,
+  PaymentsToDepositCountParams,
   PaymentsToDepositListParams,
   PaymentsToDepositListResponse,
 } from './payments-to-deposit';
 import * as PayrollWageItemsAPI from './payroll-wage-items';
 import {
   PayrollWageItem,
+  PayrollWageItemCountParams,
   PayrollWageItemCreateParams,
   PayrollWageItemListParams,
   PayrollWageItemListResponse,
@@ -452,6 +495,7 @@ import { PreferenceRetrieveParams, Preferences } from './preferences';
 import * as PriceLevelsAPI from './price-levels';
 import {
   PriceLevel,
+  PriceLevelCountParams,
   PriceLevelCreateParams,
   PriceLevelListParams,
   PriceLevelListResponse,
@@ -462,6 +506,7 @@ import {
 import * as PurchaseOrdersAPI from './purchase-orders';
 import {
   PurchaseOrder,
+  PurchaseOrderCountParams,
   PurchaseOrderCreateParams,
   PurchaseOrderDeleteParams,
   PurchaseOrderDeleteResponse,
@@ -475,6 +520,7 @@ import {
 import * as ReceivePaymentsAPI from './receive-payments';
 import {
   ReceivePayment,
+  ReceivePaymentCountParams,
   ReceivePaymentCreateParams,
   ReceivePaymentDeleteParams,
   ReceivePaymentDeleteResponse,
@@ -503,6 +549,7 @@ import {
 import * as SalesOrdersAPI from './sales-orders';
 import {
   SalesOrder,
+  SalesOrderCountParams,
   SalesOrderCreateParams,
   SalesOrderDeleteParams,
   SalesOrderDeleteResponse,
@@ -516,6 +563,7 @@ import {
 import * as SalesReceiptsAPI from './sales-receipts';
 import {
   SalesReceipt,
+  SalesReceiptCountParams,
   SalesReceiptCreateParams,
   SalesReceiptDeleteParams,
   SalesReceiptDeleteResponse,
@@ -531,6 +579,7 @@ import {
 import * as SalesRepresentativesAPI from './sales-representatives';
 import {
   SalesRepresentative,
+  SalesRepresentativeCountParams,
   SalesRepresentativeCreateParams,
   SalesRepresentativeListParams,
   SalesRepresentativeListResponse,
@@ -541,6 +590,7 @@ import {
 import * as SalesTaxCodesAPI from './sales-tax-codes';
 import {
   SalesTaxCode,
+  SalesTaxCodeCountParams,
   SalesTaxCodeCreateParams,
   SalesTaxCodeListParams,
   SalesTaxCodeListResponse,
@@ -551,6 +601,7 @@ import {
 import * as SalesTaxGroupItemsAPI from './sales-tax-group-items';
 import {
   SalesTaxGroupItem,
+  SalesTaxGroupItemCountParams,
   SalesTaxGroupItemCreateParams,
   SalesTaxGroupItemListParams,
   SalesTaxGroupItemRetrieveParams,
@@ -562,6 +613,7 @@ import {
 import * as SalesTaxItemsAPI from './sales-tax-items';
 import {
   SalesTaxItem,
+  SalesTaxItemCountParams,
   SalesTaxItemCreateParams,
   SalesTaxItemListParams,
   SalesTaxItemRetrieveParams,
@@ -573,6 +625,7 @@ import {
 import * as SalesTaxPaymentChecksAPI from './sales-tax-payment-checks';
 import {
   SalesTaxPaymentCheck,
+  SalesTaxPaymentCheckCountParams,
   SalesTaxPaymentCheckCreateParams,
   SalesTaxPaymentCheckDeleteParams,
   SalesTaxPaymentCheckDeleteResponse,
@@ -586,6 +639,7 @@ import {
 import * as ServiceItemsAPI from './service-items';
 import {
   ServiceItem,
+  ServiceItemCountParams,
   ServiceItemCreateParams,
   ServiceItemListParams,
   ServiceItemRetrieveParams,
@@ -597,6 +651,7 @@ import {
 import * as ShippingMethodsAPI from './shipping-methods';
 import {
   ShippingMethod,
+  ShippingMethodCountParams,
   ShippingMethodCreateParams,
   ShippingMethodListParams,
   ShippingMethodListResponse,
@@ -606,6 +661,7 @@ import {
 import * as StandardTermsAPI from './standard-terms';
 import {
   StandardTerm,
+  StandardTermCountParams,
   StandardTermCreateParams,
   StandardTermListParams,
   StandardTermListResponse,
@@ -615,6 +671,7 @@ import {
 import * as SubtotalItemsAPI from './subtotal-items';
 import {
   SubtotalItem,
+  SubtotalItemCountParams,
   SubtotalItemCreateParams,
   SubtotalItemListParams,
   SubtotalItemRetrieveParams,
@@ -624,12 +681,19 @@ import {
   SubtotalItemsCursorPage,
 } from './subtotal-items';
 import * as TemplatesAPI from './templates';
-import { Template, TemplateListParams, TemplateListResponse, Templates } from './templates';
+import {
+  Template,
+  TemplateCountParams,
+  TemplateListParams,
+  TemplateListResponse,
+  Templates,
+} from './templates';
 import * as TimeTrackingActivitiesAPI from './time-tracking-activities';
 import {
   TimeTrackingActivities,
   TimeTrackingActivitiesCursorPage,
   TimeTrackingActivity,
+  TimeTrackingActivityCountParams,
   TimeTrackingActivityCreateParams,
   TimeTrackingActivityDeleteParams,
   TimeTrackingActivityDeleteResponse,
@@ -640,6 +704,7 @@ import {
 import * as TransactionsAPI from './transactions';
 import {
   Transaction,
+  TransactionCountParams,
   TransactionListParams,
   TransactionRetrieveParams,
   Transactions,
@@ -648,6 +713,7 @@ import {
 import * as TransfersAPI from './transfers';
 import {
   Transfer,
+  TransferCountParams,
   TransferCreateParams,
   TransferListParams,
   TransferRetrieveParams,
@@ -658,6 +724,7 @@ import {
 import * as UnitOfMeasureSetsAPI from './unit-of-measure-sets';
 import {
   UnitOfMeasureSet,
+  UnitOfMeasureSetCountParams,
   UnitOfMeasureSetCreateParams,
   UnitOfMeasureSetListParams,
   UnitOfMeasureSetListResponse,
@@ -667,6 +734,7 @@ import {
 import * as VendorCreditsAPI from './vendor-credits';
 import {
   VendorCredit,
+  VendorCreditCountParams,
   VendorCreditCreateParams,
   VendorCreditDeleteParams,
   VendorCreditDeleteResponse,
@@ -682,6 +750,7 @@ import {
 import * as VendorsAPI from './vendors';
 import {
   Vendor,
+  VendorCountParams,
   VendorCreateParams,
   VendorListParams,
   VendorRetrieveParams,
@@ -916,6 +985,7 @@ export declare namespace Qbd {
     type AccountRetrieveParams as AccountRetrieveParams,
     type AccountUpdateParams as AccountUpdateParams,
     type AccountListParams as AccountListParams,
+    type AccountCountParams as AccountCountParams,
     type AccountSetCustomFieldsParams as AccountSetCustomFieldsParams,
   };
 
@@ -930,6 +1000,7 @@ export declare namespace Qbd {
     type BillCheckPaymentUpdateParams as BillCheckPaymentUpdateParams,
     type BillCheckPaymentListParams as BillCheckPaymentListParams,
     type BillCheckPaymentDeleteParams as BillCheckPaymentDeleteParams,
+    type BillCheckPaymentCountParams as BillCheckPaymentCountParams,
     type BillCheckPaymentSetCustomFieldsParams as BillCheckPaymentSetCustomFieldsParams,
     type BillCheckPaymentVoidParams as BillCheckPaymentVoidParams,
   };
@@ -944,6 +1015,7 @@ export declare namespace Qbd {
     type BillCreditCardPaymentRetrieveParams as BillCreditCardPaymentRetrieveParams,
     type BillCreditCardPaymentListParams as BillCreditCardPaymentListParams,
     type BillCreditCardPaymentDeleteParams as BillCreditCardPaymentDeleteParams,
+    type BillCreditCardPaymentCountParams as BillCreditCardPaymentCountParams,
     type BillCreditCardPaymentSetCustomFieldsParams as BillCreditCardPaymentSetCustomFieldsParams,
     type BillCreditCardPaymentVoidParams as BillCreditCardPaymentVoidParams,
   };
@@ -959,6 +1031,7 @@ export declare namespace Qbd {
     type BillUpdateParams as BillUpdateParams,
     type BillListParams as BillListParams,
     type BillDeleteParams as BillDeleteParams,
+    type BillCountParams as BillCountParams,
     type BillSetCustomFieldsParams as BillSetCustomFieldsParams,
     type BillVoidParams as BillVoidParams,
   };
@@ -968,6 +1041,7 @@ export declare namespace Qbd {
     type BillToPay as BillToPay,
     type BillsToPayListResponse as BillsToPayListResponse,
     type BillsToPayListParams as BillsToPayListParams,
+    type BillsToPayCountParams as BillsToPayCountParams,
   };
 
   export {
@@ -980,6 +1054,7 @@ export declare namespace Qbd {
     type BuildAssemblyUpdateParams as BuildAssemblyUpdateParams,
     type BuildAssemblyListParams as BuildAssemblyListParams,
     type BuildAssemblyDeleteParams as BuildAssemblyDeleteParams,
+    type BuildAssemblyCountParams as BuildAssemblyCountParams,
     type BuildAssemblySetCustomFieldsParams as BuildAssemblySetCustomFieldsParams,
   };
 
@@ -994,6 +1069,7 @@ export declare namespace Qbd {
     type CheckUpdateParams as CheckUpdateParams,
     type CheckListParams as CheckListParams,
     type CheckDeleteParams as CheckDeleteParams,
+    type CheckCountParams as CheckCountParams,
     type CheckSetCustomFieldsParams as CheckSetCustomFieldsParams,
     type CheckVoidParams as CheckVoidParams,
   };
@@ -1006,6 +1082,7 @@ export declare namespace Qbd {
     type ClassRetrieveParams as ClassRetrieveParams,
     type ClassUpdateParams as ClassUpdateParams,
     type ClassListParams as ClassListParams,
+    type ClassCountParams as ClassCountParams,
   };
 
   export {
@@ -1025,6 +1102,7 @@ export declare namespace Qbd {
     type CreditCardChargeUpdateParams as CreditCardChargeUpdateParams,
     type CreditCardChargeListParams as CreditCardChargeListParams,
     type CreditCardChargeDeleteParams as CreditCardChargeDeleteParams,
+    type CreditCardChargeCountParams as CreditCardChargeCountParams,
     type CreditCardChargeSetCustomFieldsParams as CreditCardChargeSetCustomFieldsParams,
     type CreditCardChargeVoidParams as CreditCardChargeVoidParams,
   };
@@ -1040,6 +1118,7 @@ export declare namespace Qbd {
     type CreditCardCreditUpdateParams as CreditCardCreditUpdateParams,
     type CreditCardCreditListParams as CreditCardCreditListParams,
     type CreditCardCreditDeleteParams as CreditCardCreditDeleteParams,
+    type CreditCardCreditCountParams as CreditCardCreditCountParams,
     type CreditCardCreditSetCustomFieldsParams as CreditCardCreditSetCustomFieldsParams,
     type CreditCardCreditVoidParams as CreditCardCreditVoidParams,
   };
@@ -1054,6 +1133,7 @@ export declare namespace Qbd {
     type CreditCardRefundRetrieveParams as CreditCardRefundRetrieveParams,
     type CreditCardRefundListParams as CreditCardRefundListParams,
     type CreditCardRefundDeleteParams as CreditCardRefundDeleteParams,
+    type CreditCardRefundCountParams as CreditCardRefundCountParams,
     type CreditCardRefundSetCustomFieldsParams as CreditCardRefundSetCustomFieldsParams,
     type CreditCardRefundVoidParams as CreditCardRefundVoidParams,
   };
@@ -1069,6 +1149,7 @@ export declare namespace Qbd {
     type CreditMemoUpdateParams as CreditMemoUpdateParams,
     type CreditMemoListParams as CreditMemoListParams,
     type CreditMemoDeleteParams as CreditMemoDeleteParams,
+    type CreditMemoCountParams as CreditMemoCountParams,
     type CreditMemoSetCustomFieldsParams as CreditMemoSetCustomFieldsParams,
     type CreditMemoVoidParams as CreditMemoVoidParams,
   };
@@ -1081,6 +1162,7 @@ export declare namespace Qbd {
     type CurrencyRetrieveParams as CurrencyRetrieveParams,
     type CurrencyUpdateParams as CurrencyUpdateParams,
     type CurrencyListParams as CurrencyListParams,
+    type CurrencyCountParams as CurrencyCountParams,
   };
 
   export {
@@ -1092,6 +1174,7 @@ export declare namespace Qbd {
     type CustomFieldDefinitionUpdateParams as CustomFieldDefinitionUpdateParams,
     type CustomFieldDefinitionListParams as CustomFieldDefinitionListParams,
     type CustomFieldDefinitionDeleteParams as CustomFieldDefinitionDeleteParams,
+    type CustomFieldDefinitionCountParams as CustomFieldDefinitionCountParams,
   };
 
   export {
@@ -1101,6 +1184,7 @@ export declare namespace Qbd {
     type CustomerTypeCreateParams as CustomerTypeCreateParams,
     type CustomerTypeRetrieveParams as CustomerTypeRetrieveParams,
     type CustomerTypeListParams as CustomerTypeListParams,
+    type CustomerTypeCountParams as CustomerTypeCountParams,
   };
 
   export {
@@ -1111,6 +1195,7 @@ export declare namespace Qbd {
     type CustomerRetrieveParams as CustomerRetrieveParams,
     type CustomerUpdateParams as CustomerUpdateParams,
     type CustomerListParams as CustomerListParams,
+    type CustomerCountParams as CustomerCountParams,
     type CustomerSetCustomFieldsParams as CustomerSetCustomFieldsParams,
   };
 
@@ -1121,6 +1206,7 @@ export declare namespace Qbd {
     type DateDrivenTermCreateParams as DateDrivenTermCreateParams,
     type DateDrivenTermRetrieveParams as DateDrivenTermRetrieveParams,
     type DateDrivenTermListParams as DateDrivenTermListParams,
+    type DateDrivenTermCountParams as DateDrivenTermCountParams,
   };
 
   export {
@@ -1128,6 +1214,7 @@ export declare namespace Qbd {
     type DeletedListObject as DeletedListObject,
     type DeletedListObjectListResponse as DeletedListObjectListResponse,
     type DeletedListObjectListParams as DeletedListObjectListParams,
+    type DeletedListObjectCountParams as DeletedListObjectCountParams,
   };
 
   export {
@@ -1135,6 +1222,7 @@ export declare namespace Qbd {
     type DeletedTransaction as DeletedTransaction,
     type DeletedTransactionListResponse as DeletedTransactionListResponse,
     type DeletedTransactionListParams as DeletedTransactionListParams,
+    type DeletedTransactionCountParams as DeletedTransactionCountParams,
   };
 
   export {
@@ -1148,6 +1236,7 @@ export declare namespace Qbd {
     type DepositUpdateParams as DepositUpdateParams,
     type DepositListParams as DepositListParams,
     type DepositDeleteParams as DepositDeleteParams,
+    type DepositCountParams as DepositCountParams,
     type DepositSetCustomFieldsParams as DepositSetCustomFieldsParams,
     type DepositVoidParams as DepositVoidParams,
   };
@@ -1160,6 +1249,7 @@ export declare namespace Qbd {
     type DiscountItemRetrieveParams as DiscountItemRetrieveParams,
     type DiscountItemUpdateParams as DiscountItemUpdateParams,
     type DiscountItemListParams as DiscountItemListParams,
+    type DiscountItemCountParams as DiscountItemCountParams,
     type DiscountItemSetCustomFieldsParams as DiscountItemSetCustomFieldsParams,
   };
 
@@ -1171,6 +1261,7 @@ export declare namespace Qbd {
     type EmployeeRetrieveParams as EmployeeRetrieveParams,
     type EmployeeUpdateParams as EmployeeUpdateParams,
     type EmployeeListParams as EmployeeListParams,
+    type EmployeeCountParams as EmployeeCountParams,
     type EmployeeSetCustomFieldsParams as EmployeeSetCustomFieldsParams,
   };
 
@@ -1184,6 +1275,7 @@ export declare namespace Qbd {
     type EstimateUpdateParams as EstimateUpdateParams,
     type EstimateListParams as EstimateListParams,
     type EstimateDeleteParams as EstimateDeleteParams,
+    type EstimateCountParams as EstimateCountParams,
     type EstimateSetCustomFieldsParams as EstimateSetCustomFieldsParams,
   };
 
@@ -1198,6 +1290,7 @@ export declare namespace Qbd {
     type InventoryAdjustmentUpdateParams as InventoryAdjustmentUpdateParams,
     type InventoryAdjustmentListParams as InventoryAdjustmentListParams,
     type InventoryAdjustmentDeleteParams as InventoryAdjustmentDeleteParams,
+    type InventoryAdjustmentCountParams as InventoryAdjustmentCountParams,
     type InventoryAdjustmentSetCustomFieldsParams as InventoryAdjustmentSetCustomFieldsParams,
     type InventoryAdjustmentVoidParams as InventoryAdjustmentVoidParams,
   };
@@ -1210,6 +1303,7 @@ export declare namespace Qbd {
     type InventoryAssemblyItemRetrieveParams as InventoryAssemblyItemRetrieveParams,
     type InventoryAssemblyItemUpdateParams as InventoryAssemblyItemUpdateParams,
     type InventoryAssemblyItemListParams as InventoryAssemblyItemListParams,
+    type InventoryAssemblyItemCountParams as InventoryAssemblyItemCountParams,
     type InventoryAssemblyItemSetCustomFieldsParams as InventoryAssemblyItemSetCustomFieldsParams,
   };
 
@@ -1221,6 +1315,7 @@ export declare namespace Qbd {
     type InventoryItemRetrieveParams as InventoryItemRetrieveParams,
     type InventoryItemUpdateParams as InventoryItemUpdateParams,
     type InventoryItemListParams as InventoryItemListParams,
+    type InventoryItemCountParams as InventoryItemCountParams,
     type InventoryItemSetCustomFieldsParams as InventoryItemSetCustomFieldsParams,
   };
 
@@ -1232,6 +1327,7 @@ export declare namespace Qbd {
     type InventorySiteRetrieveParams as InventorySiteRetrieveParams,
     type InventorySiteUpdateParams as InventorySiteUpdateParams,
     type InventorySiteListParams as InventorySiteListParams,
+    type InventorySiteCountParams as InventorySiteCountParams,
   };
 
   export {
@@ -1245,6 +1341,7 @@ export declare namespace Qbd {
     type InvoiceUpdateParams as InvoiceUpdateParams,
     type InvoiceListParams as InvoiceListParams,
     type InvoiceDeleteParams as InvoiceDeleteParams,
+    type InvoiceCountParams as InvoiceCountParams,
     type InvoiceSetCustomFieldsParams as InvoiceSetCustomFieldsParams,
     type InvoiceVoidParams as InvoiceVoidParams,
   };
@@ -1257,6 +1354,7 @@ export declare namespace Qbd {
     type ItemGroupRetrieveParams as ItemGroupRetrieveParams,
     type ItemGroupUpdateParams as ItemGroupUpdateParams,
     type ItemGroupListParams as ItemGroupListParams,
+    type ItemGroupCountParams as ItemGroupCountParams,
     type ItemGroupSetCustomFieldsParams as ItemGroupSetCustomFieldsParams,
   };
 
@@ -1271,6 +1369,7 @@ export declare namespace Qbd {
     type ItemReceiptUpdateParams as ItemReceiptUpdateParams,
     type ItemReceiptListParams as ItemReceiptListParams,
     type ItemReceiptDeleteParams as ItemReceiptDeleteParams,
+    type ItemReceiptCountParams as ItemReceiptCountParams,
     type ItemReceiptSetCustomFieldsParams as ItemReceiptSetCustomFieldsParams,
     type ItemReceiptVoidParams as ItemReceiptVoidParams,
   };
@@ -1281,6 +1380,7 @@ export declare namespace Qbd {
     type ItemSitesCursorPage as ItemSitesCursorPage,
     type ItemSiteRetrieveParams as ItemSiteRetrieveParams,
     type ItemSiteListParams as ItemSiteListParams,
+    type ItemSiteCountParams as ItemSiteCountParams,
   };
 
   export {
@@ -1294,6 +1394,7 @@ export declare namespace Qbd {
     type JournalEntryUpdateParams as JournalEntryUpdateParams,
     type JournalEntryListParams as JournalEntryListParams,
     type JournalEntryDeleteParams as JournalEntryDeleteParams,
+    type JournalEntryCountParams as JournalEntryCountParams,
     type JournalEntrySetCustomFieldsParams as JournalEntrySetCustomFieldsParams,
     type JournalEntryVoidParams as JournalEntryVoidParams,
   };
@@ -1306,6 +1407,7 @@ export declare namespace Qbd {
     type NonInventoryItemRetrieveParams as NonInventoryItemRetrieveParams,
     type NonInventoryItemUpdateParams as NonInventoryItemUpdateParams,
     type NonInventoryItemListParams as NonInventoryItemListParams,
+    type NonInventoryItemCountParams as NonInventoryItemCountParams,
     type NonInventoryItemSetCustomFieldsParams as NonInventoryItemSetCustomFieldsParams,
   };
 
@@ -1317,6 +1419,7 @@ export declare namespace Qbd {
     type OtherChargeItemRetrieveParams as OtherChargeItemRetrieveParams,
     type OtherChargeItemUpdateParams as OtherChargeItemUpdateParams,
     type OtherChargeItemListParams as OtherChargeItemListParams,
+    type OtherChargeItemCountParams as OtherChargeItemCountParams,
     type OtherChargeItemSetCustomFieldsParams as OtherChargeItemSetCustomFieldsParams,
   };
 
@@ -1328,6 +1431,7 @@ export declare namespace Qbd {
     type OtherNameRetrieveParams as OtherNameRetrieveParams,
     type OtherNameUpdateParams as OtherNameUpdateParams,
     type OtherNameListParams as OtherNameListParams,
+    type OtherNameCountParams as OtherNameCountParams,
     type OtherNameSetCustomFieldsParams as OtherNameSetCustomFieldsParams,
   };
 
@@ -1338,6 +1442,7 @@ export declare namespace Qbd {
     type PaymentMethodCreateParams as PaymentMethodCreateParams,
     type PaymentMethodRetrieveParams as PaymentMethodRetrieveParams,
     type PaymentMethodListParams as PaymentMethodListParams,
+    type PaymentMethodCountParams as PaymentMethodCountParams,
   };
 
   export {
@@ -1345,6 +1450,7 @@ export declare namespace Qbd {
     type PaymentToDeposit as PaymentToDeposit,
     type PaymentsToDepositListResponse as PaymentsToDepositListResponse,
     type PaymentsToDepositListParams as PaymentsToDepositListParams,
+    type PaymentsToDepositCountParams as PaymentsToDepositCountParams,
   };
 
   export {
@@ -1354,6 +1460,7 @@ export declare namespace Qbd {
     type PayrollWageItemCreateParams as PayrollWageItemCreateParams,
     type PayrollWageItemRetrieveParams as PayrollWageItemRetrieveParams,
     type PayrollWageItemListParams as PayrollWageItemListParams,
+    type PayrollWageItemCountParams as PayrollWageItemCountParams,
   };
 
   export { type Preferences as Preferences, type PreferenceRetrieveParams as PreferenceRetrieveParams };
@@ -1366,6 +1473,7 @@ export declare namespace Qbd {
     type PriceLevelRetrieveParams as PriceLevelRetrieveParams,
     type PriceLevelUpdateParams as PriceLevelUpdateParams,
     type PriceLevelListParams as PriceLevelListParams,
+    type PriceLevelCountParams as PriceLevelCountParams,
   };
 
   export {
@@ -1378,6 +1486,7 @@ export declare namespace Qbd {
     type PurchaseOrderUpdateParams as PurchaseOrderUpdateParams,
     type PurchaseOrderListParams as PurchaseOrderListParams,
     type PurchaseOrderDeleteParams as PurchaseOrderDeleteParams,
+    type PurchaseOrderCountParams as PurchaseOrderCountParams,
     type PurchaseOrderSetCustomFieldsParams as PurchaseOrderSetCustomFieldsParams,
   };
 
@@ -1391,6 +1500,7 @@ export declare namespace Qbd {
     type ReceivePaymentUpdateParams as ReceivePaymentUpdateParams,
     type ReceivePaymentListParams as ReceivePaymentListParams,
     type ReceivePaymentDeleteParams as ReceivePaymentDeleteParams,
+    type ReceivePaymentCountParams as ReceivePaymentCountParams,
     type ReceivePaymentSetCustomFieldsParams as ReceivePaymentSetCustomFieldsParams,
   };
 
@@ -1419,6 +1529,7 @@ export declare namespace Qbd {
     type SalesOrderUpdateParams as SalesOrderUpdateParams,
     type SalesOrderListParams as SalesOrderListParams,
     type SalesOrderDeleteParams as SalesOrderDeleteParams,
+    type SalesOrderCountParams as SalesOrderCountParams,
     type SalesOrderSetCustomFieldsParams as SalesOrderSetCustomFieldsParams,
   };
 
@@ -1433,6 +1544,7 @@ export declare namespace Qbd {
     type SalesReceiptUpdateParams as SalesReceiptUpdateParams,
     type SalesReceiptListParams as SalesReceiptListParams,
     type SalesReceiptDeleteParams as SalesReceiptDeleteParams,
+    type SalesReceiptCountParams as SalesReceiptCountParams,
     type SalesReceiptSetCustomFieldsParams as SalesReceiptSetCustomFieldsParams,
     type SalesReceiptVoidParams as SalesReceiptVoidParams,
   };
@@ -1445,6 +1557,7 @@ export declare namespace Qbd {
     type SalesRepresentativeRetrieveParams as SalesRepresentativeRetrieveParams,
     type SalesRepresentativeUpdateParams as SalesRepresentativeUpdateParams,
     type SalesRepresentativeListParams as SalesRepresentativeListParams,
+    type SalesRepresentativeCountParams as SalesRepresentativeCountParams,
   };
 
   export {
@@ -1455,6 +1568,7 @@ export declare namespace Qbd {
     type SalesTaxCodeRetrieveParams as SalesTaxCodeRetrieveParams,
     type SalesTaxCodeUpdateParams as SalesTaxCodeUpdateParams,
     type SalesTaxCodeListParams as SalesTaxCodeListParams,
+    type SalesTaxCodeCountParams as SalesTaxCodeCountParams,
   };
 
   export {
@@ -1465,6 +1579,7 @@ export declare namespace Qbd {
     type SalesTaxGroupItemRetrieveParams as SalesTaxGroupItemRetrieveParams,
     type SalesTaxGroupItemUpdateParams as SalesTaxGroupItemUpdateParams,
     type SalesTaxGroupItemListParams as SalesTaxGroupItemListParams,
+    type SalesTaxGroupItemCountParams as SalesTaxGroupItemCountParams,
     type SalesTaxGroupItemSetCustomFieldsParams as SalesTaxGroupItemSetCustomFieldsParams,
   };
 
@@ -1476,6 +1591,7 @@ export declare namespace Qbd {
     type SalesTaxItemRetrieveParams as SalesTaxItemRetrieveParams,
     type SalesTaxItemUpdateParams as SalesTaxItemUpdateParams,
     type SalesTaxItemListParams as SalesTaxItemListParams,
+    type SalesTaxItemCountParams as SalesTaxItemCountParams,
     type SalesTaxItemSetCustomFieldsParams as SalesTaxItemSetCustomFieldsParams,
   };
 
@@ -1489,6 +1605,7 @@ export declare namespace Qbd {
     type SalesTaxPaymentCheckUpdateParams as SalesTaxPaymentCheckUpdateParams,
     type SalesTaxPaymentCheckListParams as SalesTaxPaymentCheckListParams,
     type SalesTaxPaymentCheckDeleteParams as SalesTaxPaymentCheckDeleteParams,
+    type SalesTaxPaymentCheckCountParams as SalesTaxPaymentCheckCountParams,
     type SalesTaxPaymentCheckSetCustomFieldsParams as SalesTaxPaymentCheckSetCustomFieldsParams,
   };
 
@@ -1500,6 +1617,7 @@ export declare namespace Qbd {
     type ServiceItemRetrieveParams as ServiceItemRetrieveParams,
     type ServiceItemUpdateParams as ServiceItemUpdateParams,
     type ServiceItemListParams as ServiceItemListParams,
+    type ServiceItemCountParams as ServiceItemCountParams,
     type ServiceItemSetCustomFieldsParams as ServiceItemSetCustomFieldsParams,
   };
 
@@ -1510,6 +1628,7 @@ export declare namespace Qbd {
     type ShippingMethodCreateParams as ShippingMethodCreateParams,
     type ShippingMethodRetrieveParams as ShippingMethodRetrieveParams,
     type ShippingMethodListParams as ShippingMethodListParams,
+    type ShippingMethodCountParams as ShippingMethodCountParams,
   };
 
   export {
@@ -1519,6 +1638,7 @@ export declare namespace Qbd {
     type StandardTermCreateParams as StandardTermCreateParams,
     type StandardTermRetrieveParams as StandardTermRetrieveParams,
     type StandardTermListParams as StandardTermListParams,
+    type StandardTermCountParams as StandardTermCountParams,
   };
 
   export {
@@ -1529,6 +1649,7 @@ export declare namespace Qbd {
     type SubtotalItemRetrieveParams as SubtotalItemRetrieveParams,
     type SubtotalItemUpdateParams as SubtotalItemUpdateParams,
     type SubtotalItemListParams as SubtotalItemListParams,
+    type SubtotalItemCountParams as SubtotalItemCountParams,
     type SubtotalItemSetCustomFieldsParams as SubtotalItemSetCustomFieldsParams,
   };
 
@@ -1537,6 +1658,7 @@ export declare namespace Qbd {
     type Template as Template,
     type TemplateListResponse as TemplateListResponse,
     type TemplateListParams as TemplateListParams,
+    type TemplateCountParams as TemplateCountParams,
   };
 
   export {
@@ -1549,6 +1671,7 @@ export declare namespace Qbd {
     type TimeTrackingActivityUpdateParams as TimeTrackingActivityUpdateParams,
     type TimeTrackingActivityListParams as TimeTrackingActivityListParams,
     type TimeTrackingActivityDeleteParams as TimeTrackingActivityDeleteParams,
+    type TimeTrackingActivityCountParams as TimeTrackingActivityCountParams,
   };
 
   export {
@@ -1557,6 +1680,7 @@ export declare namespace Qbd {
     type TransactionsCursorPage as TransactionsCursorPage,
     type TransactionRetrieveParams as TransactionRetrieveParams,
     type TransactionListParams as TransactionListParams,
+    type TransactionCountParams as TransactionCountParams,
   };
 
   export {
@@ -1567,6 +1691,7 @@ export declare namespace Qbd {
     type TransferRetrieveParams as TransferRetrieveParams,
     type TransferUpdateParams as TransferUpdateParams,
     type TransferListParams as TransferListParams,
+    type TransferCountParams as TransferCountParams,
   };
 
   export {
@@ -1576,6 +1701,7 @@ export declare namespace Qbd {
     type UnitOfMeasureSetCreateParams as UnitOfMeasureSetCreateParams,
     type UnitOfMeasureSetRetrieveParams as UnitOfMeasureSetRetrieveParams,
     type UnitOfMeasureSetListParams as UnitOfMeasureSetListParams,
+    type UnitOfMeasureSetCountParams as UnitOfMeasureSetCountParams,
   };
 
   export {
@@ -1589,6 +1715,7 @@ export declare namespace Qbd {
     type VendorCreditUpdateParams as VendorCreditUpdateParams,
     type VendorCreditListParams as VendorCreditListParams,
     type VendorCreditDeleteParams as VendorCreditDeleteParams,
+    type VendorCreditCountParams as VendorCreditCountParams,
     type VendorCreditSetCustomFieldsParams as VendorCreditSetCustomFieldsParams,
     type VendorCreditVoidParams as VendorCreditVoidParams,
   };
@@ -1601,6 +1728,7 @@ export declare namespace Qbd {
     type VendorRetrieveParams as VendorRetrieveParams,
     type VendorUpdateParams as VendorUpdateParams,
     type VendorListParams as VendorListParams,
+    type VendorCountParams as VendorCountParams,
     type VendorSetCustomFieldsParams as VendorSetCustomFieldsParams,
   };
 }

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -22,6 +23,27 @@ export class Templates extends APIResource {
   list(params: TemplateListParams, options?: RequestOptions): APIPromise<TemplateListResponse> {
     const { conductorEndUserId } = params;
     return this._client.get('/quickbooks-desktop/templates', {
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of templates that match your filters, without fetching
+   * the records themselves. It accepts only the list operation's filter parameters.
+   * Only paginated lists return `remainingCount`, the number of records left after
+   * the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.templates.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: TemplateCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId } = params;
+    return this._client.get('/quickbooks-desktop/templates/count', {
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -116,10 +138,18 @@ export interface TemplateListParams {
   conductorEndUserId: string;
 }
 
+export interface TemplateCountParams {
+  /**
+   * The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+}
+
 export declare namespace Templates {
   export {
     type Template as Template,
     type TemplateListResponse as TemplateListResponse,
     type TemplateListParams as TemplateListParams,
+    type TemplateCountParams as TemplateCountParams,
   };
 }

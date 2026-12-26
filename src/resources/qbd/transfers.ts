@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -94,6 +95,28 @@ export class Transfers extends APIResource {
   list(params: TransferListParams, options?: RequestOptions): PagePromise<TransfersCursorPage, Transfer> {
     const { conductorEndUserId, ...query } = params;
     return this._client.getAPIList('/quickbooks-desktop/transfers', CursorPage<Transfer>, {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of transfers that match your filters, without fetching
+   * the records themselves. It accepts only the list operation's filter parameters.
+   * Only paginated lists return `remainingCount`, the number of records left after
+   * the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.transfers.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: TransferCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/transfers/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -419,6 +442,67 @@ export interface TransferListParams extends CursorPageParams {
   updatedBefore?: string;
 }
 
+export interface TransferCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for transfers whose `date` field is on or after this date,
+   * in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+   * specified day** in the local timezone of the end-user's computer (e.g.,
+   * `2025-01-01` → `2025-01-01T00:00:00`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateFrom?: string;
+
+  /**
+   * Query param: Filter for transfers whose `date` field is on or before this date,
+   * in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+   * day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+   * `2025-01-01T23:59:59`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateTo?: string;
+
+  /**
+   * Query param: Filter for transfers updated on or after this date/time. Accepts
+   * the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for transfers updated on or before this date/time. Accepts
+   * the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export declare namespace Transfers {
   export {
     type Transfer as Transfer,
@@ -427,5 +511,6 @@ export declare namespace Transfers {
     type TransferRetrieveParams as TransferRetrieveParams,
     type TransferUpdateParams as TransferUpdateParams,
     type TransferListParams as TransferListParams,
+    type TransferCountParams as TransferCountParams,
   };
 }
