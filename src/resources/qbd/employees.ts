@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -93,6 +94,28 @@ export class Employees extends APIResource {
   list(params: EmployeeListParams, options?: RequestOptions): APIPromise<EmployeeListResponse> {
     const { conductorEndUserId, ...query } = params;
     return this._client.get('/quickbooks-desktop/employees', {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of employees that match your filters, without fetching
+   * the records themselves. It accepts only the list operation's filter parameters.
+   * Only paginated lists return `remainingCount`, the number of records left after
+   * the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.employees.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: EmployeeCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/employees/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -2581,6 +2604,94 @@ export interface EmployeeListParams {
   updatedBefore?: string;
 }
 
+export interface EmployeeCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for employees whose `name` contains this substring,
+   * case-insensitive.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+   * `nameEndsWith`.
+   */
+  nameContains?: string;
+
+  /**
+   * Query param: Filter for employees whose `name` ends with this substring,
+   * case-insensitive.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+   * `nameStartsWith`.
+   */
+  nameEndsWith?: string;
+
+  /**
+   * Query param: Filter for employees whose `name` sorts at or after this value
+   * (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+   * first, then digits, then letters.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+   * `nameStartsWith`, or `nameEndsWith`.
+   */
+  nameFrom?: string;
+
+  /**
+   * Query param: Filter for employees whose `name` starts with this substring,
+   * case-insensitive.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+   * `nameEndsWith`.
+   */
+  nameStartsWith?: string;
+
+  /**
+   * Query param: Filter for employees whose `name` sorts at or before this value
+   * (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+   * first, then digits, then letters. If you also set `nameFrom`, it must not sort
+   * after this value, or QuickBooks returns an error.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+   * `nameStartsWith`, or `nameEndsWith`.
+   */
+  nameTo?: string;
+
+  /**
+   * Query param: Filter for employees that are active, inactive, or both.
+   */
+  status?: 'active' | 'all' | 'inactive';
+
+  /**
+   * Query param: Filter for employees updated on or after this date/time. Accepts
+   * the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for employees updated on or before this date/time. Accepts
+   * the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export interface EmployeeSetCustomFieldsParams {
   /**
    * Body param: The custom field values to set or clear on the employee. Custom
@@ -2630,6 +2741,7 @@ export declare namespace Employees {
     type EmployeeRetrieveParams as EmployeeRetrieveParams,
     type EmployeeUpdateParams as EmployeeUpdateParams,
     type EmployeeListParams as EmployeeListParams,
+    type EmployeeCountParams as EmployeeCountParams,
     type EmployeeSetCustomFieldsParams as EmployeeSetCustomFieldsParams,
   };
 }

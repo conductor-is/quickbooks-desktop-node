@@ -83,6 +83,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/accounts',
   },
   {
+    clientCallName: 'conductor.qbd.accounts.count',
+    fullyQualifiedName: 'qbd.accounts.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/accounts/count',
+  },
+  {
     clientCallName: 'conductor.qbd.accounts.setCustomFields',
     fullyQualifiedName: 'qbd.accounts.setCustomFields',
     httpMethod: 'post',
@@ -119,6 +125,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/bill-check-payments/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.billCheckPayments.count',
+    fullyQualifiedName: 'qbd.billCheckPayments.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/bill-check-payments/count',
+  },
+  {
     clientCallName: 'conductor.qbd.billCheckPayments.setCustomFields',
     fullyQualifiedName: 'qbd.billCheckPayments.setCustomFields',
     httpMethod: 'post',
@@ -153,6 +165,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.billCreditCardPayments.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/bill-credit-card-payments/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.billCreditCardPayments.count',
+    fullyQualifiedName: 'qbd.billCreditCardPayments.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/bill-credit-card-payments/count',
   },
   {
     clientCallName: 'conductor.qbd.billCreditCardPayments.setCustomFields',
@@ -197,6 +215,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/bills/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.bills.count',
+    fullyQualifiedName: 'qbd.bills.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/bills/count',
+  },
+  {
     clientCallName: 'conductor.qbd.bills.setCustomFields',
     fullyQualifiedName: 'qbd.bills.setCustomFields',
     httpMethod: 'post',
@@ -213,6 +237,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.billsToPay.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/bills-to-pay',
+  },
+  {
+    clientCallName: 'conductor.qbd.billsToPay.count',
+    fullyQualifiedName: 'qbd.billsToPay.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/bills-to-pay/count',
   },
   {
     clientCallName: 'conductor.qbd.buildAssemblies.create',
@@ -243,6 +273,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.buildAssemblies.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/build-assemblies/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.buildAssemblies.count',
+    fullyQualifiedName: 'qbd.buildAssemblies.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/build-assemblies/count',
   },
   {
     clientCallName: 'conductor.qbd.buildAssemblies.setCustomFields',
@@ -281,6 +317,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/checks/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.checks.count',
+    fullyQualifiedName: 'qbd.checks.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/checks/count',
+  },
+  {
     clientCallName: 'conductor.qbd.checks.setCustomFields',
     fullyQualifiedName: 'qbd.checks.setCustomFields',
     httpMethod: 'post',
@@ -317,6 +359,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/classes',
   },
   {
+    clientCallName: 'conductor.qbd.classes.count',
+    fullyQualifiedName: 'qbd.classes.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/classes/count',
+  },
+  {
     clientCallName: 'conductor.qbd.company.retrieve',
     fullyQualifiedName: 'qbd.company.retrieve',
     httpMethod: 'get',
@@ -351,6 +399,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.creditCardCharges.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/credit-card-charges/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.creditCardCharges.count',
+    fullyQualifiedName: 'qbd.creditCardCharges.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/credit-card-charges/count',
   },
   {
     clientCallName: 'conductor.qbd.creditCardCharges.setCustomFields',
@@ -395,6 +449,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/credit-card-credits/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.creditCardCredits.count',
+    fullyQualifiedName: 'qbd.creditCardCredits.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/credit-card-credits/count',
+  },
+  {
     clientCallName: 'conductor.qbd.creditCardCredits.setCustomFields',
     fullyQualifiedName: 'qbd.creditCardCredits.setCustomFields',
     httpMethod: 'post',
@@ -429,6 +489,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.creditCardRefunds.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/credit-card-refunds/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.creditCardRefunds.count',
+    fullyQualifiedName: 'qbd.creditCardRefunds.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/credit-card-refunds/count',
   },
   {
     clientCallName: 'conductor.qbd.creditCardRefunds.setCustomFields',
@@ -473,6 +539,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/credit-memos/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.creditMemos.count',
+    fullyQualifiedName: 'qbd.creditMemos.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/credit-memos/count',
+  },
+  {
     clientCallName: 'conductor.qbd.creditMemos.setCustomFields',
     fullyQualifiedName: 'qbd.creditMemos.setCustomFields',
     httpMethod: 'post',
@@ -509,6 +581,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/currencies',
   },
   {
+    clientCallName: 'conductor.qbd.currencies.count',
+    fullyQualifiedName: 'qbd.currencies.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/currencies/count',
+  },
+  {
     clientCallName: 'conductor.qbd.customFieldDefinitions.create',
     fullyQualifiedName: 'qbd.customFieldDefinitions.create',
     httpMethod: 'post',
@@ -533,6 +611,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/custom-field-definitions/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.customFieldDefinitions.count',
+    fullyQualifiedName: 'qbd.customFieldDefinitions.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/custom-field-definitions/count',
+  },
+  {
     clientCallName: 'conductor.qbd.customerTypes.create',
     fullyQualifiedName: 'qbd.customerTypes.create',
     httpMethod: 'post',
@@ -549,6 +633,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.customerTypes.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/customer-types',
+  },
+  {
+    clientCallName: 'conductor.qbd.customerTypes.count',
+    fullyQualifiedName: 'qbd.customerTypes.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/customer-types/count',
   },
   {
     clientCallName: 'conductor.qbd.customers.create',
@@ -575,6 +665,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/customers',
   },
   {
+    clientCallName: 'conductor.qbd.customers.count',
+    fullyQualifiedName: 'qbd.customers.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/customers/count',
+  },
+  {
     clientCallName: 'conductor.qbd.customers.setCustomFields',
     fullyQualifiedName: 'qbd.customers.setCustomFields',
     httpMethod: 'post',
@@ -599,16 +695,34 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/date-driven-terms',
   },
   {
+    clientCallName: 'conductor.qbd.dateDrivenTerms.count',
+    fullyQualifiedName: 'qbd.dateDrivenTerms.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/date-driven-terms/count',
+  },
+  {
     clientCallName: 'conductor.qbd.deletedListObjects.list',
     fullyQualifiedName: 'qbd.deletedListObjects.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/deleted-list-objects',
   },
   {
+    clientCallName: 'conductor.qbd.deletedListObjects.count',
+    fullyQualifiedName: 'qbd.deletedListObjects.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/deleted-list-objects/count',
+  },
+  {
     clientCallName: 'conductor.qbd.deletedTransactions.list',
     fullyQualifiedName: 'qbd.deletedTransactions.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/deleted-transactions',
+  },
+  {
+    clientCallName: 'conductor.qbd.deletedTransactions.count',
+    fullyQualifiedName: 'qbd.deletedTransactions.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/deleted-transactions/count',
   },
   {
     clientCallName: 'conductor.qbd.deposits.create',
@@ -639,6 +753,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.deposits.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/deposits/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.deposits.count',
+    fullyQualifiedName: 'qbd.deposits.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/deposits/count',
   },
   {
     clientCallName: 'conductor.qbd.deposits.setCustomFields',
@@ -677,6 +797,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/discount-items',
   },
   {
+    clientCallName: 'conductor.qbd.discountItems.count',
+    fullyQualifiedName: 'qbd.discountItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/discount-items/count',
+  },
+  {
     clientCallName: 'conductor.qbd.discountItems.setCustomFields',
     fullyQualifiedName: 'qbd.discountItems.setCustomFields',
     httpMethod: 'post',
@@ -705,6 +831,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.employees.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/employees',
+  },
+  {
+    clientCallName: 'conductor.qbd.employees.count',
+    fullyQualifiedName: 'qbd.employees.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/employees/count',
   },
   {
     clientCallName: 'conductor.qbd.employees.setCustomFields',
@@ -743,6 +875,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/estimates/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.estimates.count',
+    fullyQualifiedName: 'qbd.estimates.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/estimates/count',
+  },
+  {
     clientCallName: 'conductor.qbd.estimates.setCustomFields',
     fullyQualifiedName: 'qbd.estimates.setCustomFields',
     httpMethod: 'post',
@@ -777,6 +915,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.inventoryAdjustments.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/inventory-adjustments/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.inventoryAdjustments.count',
+    fullyQualifiedName: 'qbd.inventoryAdjustments.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/inventory-adjustments/count',
   },
   {
     clientCallName: 'conductor.qbd.inventoryAdjustments.setCustomFields',
@@ -815,6 +959,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/inventory-assembly-items',
   },
   {
+    clientCallName: 'conductor.qbd.inventoryAssemblyItems.count',
+    fullyQualifiedName: 'qbd.inventoryAssemblyItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/inventory-assembly-items/count',
+  },
+  {
     clientCallName: 'conductor.qbd.inventoryAssemblyItems.setCustomFields',
     fullyQualifiedName: 'qbd.inventoryAssemblyItems.setCustomFields',
     httpMethod: 'post',
@@ -843,6 +993,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.inventoryItems.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/inventory-items',
+  },
+  {
+    clientCallName: 'conductor.qbd.inventoryItems.count',
+    fullyQualifiedName: 'qbd.inventoryItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/inventory-items/count',
   },
   {
     clientCallName: 'conductor.qbd.inventoryItems.setCustomFields',
@@ -875,6 +1031,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/inventory-sites',
   },
   {
+    clientCallName: 'conductor.qbd.inventorySites.count',
+    fullyQualifiedName: 'qbd.inventorySites.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/inventory-sites/count',
+  },
+  {
     clientCallName: 'conductor.qbd.invoices.create',
     fullyQualifiedName: 'qbd.invoices.create',
     httpMethod: 'post',
@@ -903,6 +1065,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.invoices.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/invoices/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.invoices.count',
+    fullyQualifiedName: 'qbd.invoices.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/invoices/count',
   },
   {
     clientCallName: 'conductor.qbd.invoices.setCustomFields',
@@ -941,6 +1109,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/item-groups',
   },
   {
+    clientCallName: 'conductor.qbd.itemGroups.count',
+    fullyQualifiedName: 'qbd.itemGroups.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/item-groups/count',
+  },
+  {
     clientCallName: 'conductor.qbd.itemGroups.setCustomFields',
     fullyQualifiedName: 'qbd.itemGroups.setCustomFields',
     httpMethod: 'post',
@@ -977,6 +1151,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/item-receipts/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.itemReceipts.count',
+    fullyQualifiedName: 'qbd.itemReceipts.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/item-receipts/count',
+  },
+  {
     clientCallName: 'conductor.qbd.itemReceipts.setCustomFields',
     fullyQualifiedName: 'qbd.itemReceipts.setCustomFields',
     httpMethod: 'post',
@@ -999,6 +1179,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.itemSites.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/item-sites',
+  },
+  {
+    clientCallName: 'conductor.qbd.itemSites.count',
+    fullyQualifiedName: 'qbd.itemSites.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/item-sites/count',
   },
   {
     clientCallName: 'conductor.qbd.journalEntries.create',
@@ -1029,6 +1215,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.journalEntries.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/journal-entries/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.journalEntries.count',
+    fullyQualifiedName: 'qbd.journalEntries.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/journal-entries/count',
   },
   {
     clientCallName: 'conductor.qbd.journalEntries.setCustomFields',
@@ -1067,6 +1259,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/non-inventory-items',
   },
   {
+    clientCallName: 'conductor.qbd.nonInventoryItems.count',
+    fullyQualifiedName: 'qbd.nonInventoryItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/non-inventory-items/count',
+  },
+  {
     clientCallName: 'conductor.qbd.nonInventoryItems.setCustomFields',
     fullyQualifiedName: 'qbd.nonInventoryItems.setCustomFields',
     httpMethod: 'post',
@@ -1095,6 +1293,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.otherChargeItems.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/other-charge-items',
+  },
+  {
+    clientCallName: 'conductor.qbd.otherChargeItems.count',
+    fullyQualifiedName: 'qbd.otherChargeItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/other-charge-items/count',
   },
   {
     clientCallName: 'conductor.qbd.otherChargeItems.setCustomFields',
@@ -1127,6 +1331,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/other-names',
   },
   {
+    clientCallName: 'conductor.qbd.otherNames.count',
+    fullyQualifiedName: 'qbd.otherNames.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/other-names/count',
+  },
+  {
     clientCallName: 'conductor.qbd.otherNames.setCustomFields',
     fullyQualifiedName: 'qbd.otherNames.setCustomFields',
     httpMethod: 'post',
@@ -1151,10 +1361,22 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/payment-methods',
   },
   {
+    clientCallName: 'conductor.qbd.paymentMethods.count',
+    fullyQualifiedName: 'qbd.paymentMethods.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/payment-methods/count',
+  },
+  {
     clientCallName: 'conductor.qbd.paymentsToDeposit.list',
     fullyQualifiedName: 'qbd.paymentsToDeposit.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/payments-to-deposit',
+  },
+  {
+    clientCallName: 'conductor.qbd.paymentsToDeposit.count',
+    fullyQualifiedName: 'qbd.paymentsToDeposit.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/payments-to-deposit/count',
   },
   {
     clientCallName: 'conductor.qbd.payrollWageItems.create',
@@ -1173,6 +1395,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.payrollWageItems.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/payroll-wage-items',
+  },
+  {
+    clientCallName: 'conductor.qbd.payrollWageItems.count',
+    fullyQualifiedName: 'qbd.payrollWageItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/payroll-wage-items/count',
   },
   {
     clientCallName: 'conductor.qbd.preferences.retrieve',
@@ -1205,6 +1433,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/price-levels',
   },
   {
+    clientCallName: 'conductor.qbd.priceLevels.count',
+    fullyQualifiedName: 'qbd.priceLevels.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/price-levels/count',
+  },
+  {
     clientCallName: 'conductor.qbd.purchaseOrders.create',
     fullyQualifiedName: 'qbd.purchaseOrders.create',
     httpMethod: 'post',
@@ -1233,6 +1467,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.purchaseOrders.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/purchase-orders/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.purchaseOrders.count',
+    fullyQualifiedName: 'qbd.purchaseOrders.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/purchase-orders/count',
   },
   {
     clientCallName: 'conductor.qbd.purchaseOrders.setCustomFields',
@@ -1269,6 +1509,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.receivePayments.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/receive-payments/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.receivePayments.count',
+    fullyQualifiedName: 'qbd.receivePayments.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/receive-payments/count',
   },
   {
     clientCallName: 'conductor.qbd.receivePayments.setCustomFields',
@@ -1367,6 +1613,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/sales-orders/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.salesOrders.count',
+    fullyQualifiedName: 'qbd.salesOrders.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-orders/count',
+  },
+  {
     clientCallName: 'conductor.qbd.salesOrders.setCustomFields',
     fullyQualifiedName: 'qbd.salesOrders.setCustomFields',
     httpMethod: 'post',
@@ -1401,6 +1653,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.salesReceipts.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/sales-receipts/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.salesReceipts.count',
+    fullyQualifiedName: 'qbd.salesReceipts.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-receipts/count',
   },
   {
     clientCallName: 'conductor.qbd.salesReceipts.setCustomFields',
@@ -1439,6 +1697,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/sales-representatives',
   },
   {
+    clientCallName: 'conductor.qbd.salesRepresentatives.count',
+    fullyQualifiedName: 'qbd.salesRepresentatives.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-representatives/count',
+  },
+  {
     clientCallName: 'conductor.qbd.salesTaxCodes.create',
     fullyQualifiedName: 'qbd.salesTaxCodes.create',
     httpMethod: 'post',
@@ -1463,6 +1727,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/sales-tax-codes',
   },
   {
+    clientCallName: 'conductor.qbd.salesTaxCodes.count',
+    fullyQualifiedName: 'qbd.salesTaxCodes.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-tax-codes/count',
+  },
+  {
     clientCallName: 'conductor.qbd.salesTaxGroupItems.create',
     fullyQualifiedName: 'qbd.salesTaxGroupItems.create',
     httpMethod: 'post',
@@ -1485,6 +1755,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.salesTaxGroupItems.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/sales-tax-group-items',
+  },
+  {
+    clientCallName: 'conductor.qbd.salesTaxGroupItems.count',
+    fullyQualifiedName: 'qbd.salesTaxGroupItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-tax-group-items/count',
   },
   {
     clientCallName: 'conductor.qbd.salesTaxGroupItems.setCustomFields',
@@ -1515,6 +1791,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.salesTaxItems.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/sales-tax-items',
+  },
+  {
+    clientCallName: 'conductor.qbd.salesTaxItems.count',
+    fullyQualifiedName: 'qbd.salesTaxItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-tax-items/count',
   },
   {
     clientCallName: 'conductor.qbd.salesTaxItems.setCustomFields',
@@ -1553,6 +1835,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/sales-tax-payment-checks/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.salesTaxPaymentChecks.count',
+    fullyQualifiedName: 'qbd.salesTaxPaymentChecks.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/sales-tax-payment-checks/count',
+  },
+  {
     clientCallName: 'conductor.qbd.salesTaxPaymentChecks.setCustomFields',
     fullyQualifiedName: 'qbd.salesTaxPaymentChecks.setCustomFields',
     httpMethod: 'post',
@@ -1583,6 +1871,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/service-items',
   },
   {
+    clientCallName: 'conductor.qbd.serviceItems.count',
+    fullyQualifiedName: 'qbd.serviceItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/service-items/count',
+  },
+  {
     clientCallName: 'conductor.qbd.serviceItems.setCustomFields',
     fullyQualifiedName: 'qbd.serviceItems.setCustomFields',
     httpMethod: 'post',
@@ -1607,6 +1901,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/shipping-methods',
   },
   {
+    clientCallName: 'conductor.qbd.shippingMethods.count',
+    fullyQualifiedName: 'qbd.shippingMethods.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/shipping-methods/count',
+  },
+  {
     clientCallName: 'conductor.qbd.standardTerms.create',
     fullyQualifiedName: 'qbd.standardTerms.create',
     httpMethod: 'post',
@@ -1623,6 +1923,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.standardTerms.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/standard-terms',
+  },
+  {
+    clientCallName: 'conductor.qbd.standardTerms.count',
+    fullyQualifiedName: 'qbd.standardTerms.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/standard-terms/count',
   },
   {
     clientCallName: 'conductor.qbd.subtotalItems.create',
@@ -1649,6 +1955,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/subtotal-items',
   },
   {
+    clientCallName: 'conductor.qbd.subtotalItems.count',
+    fullyQualifiedName: 'qbd.subtotalItems.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/subtotal-items/count',
+  },
+  {
     clientCallName: 'conductor.qbd.subtotalItems.setCustomFields',
     fullyQualifiedName: 'qbd.subtotalItems.setCustomFields',
     httpMethod: 'post',
@@ -1659,6 +1971,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.templates.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/templates',
+  },
+  {
+    clientCallName: 'conductor.qbd.templates.count',
+    fullyQualifiedName: 'qbd.templates.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/templates/count',
   },
   {
     clientCallName: 'conductor.qbd.timeTrackingActivities.create',
@@ -1691,6 +2009,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/time-tracking-activities/{id}',
   },
   {
+    clientCallName: 'conductor.qbd.timeTrackingActivities.count',
+    fullyQualifiedName: 'qbd.timeTrackingActivities.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/time-tracking-activities/count',
+  },
+  {
     clientCallName: 'conductor.qbd.transactions.retrieve',
     fullyQualifiedName: 'qbd.transactions.retrieve',
     httpMethod: 'get',
@@ -1701,6 +2025,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.transactions.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/transactions',
+  },
+  {
+    clientCallName: 'conductor.qbd.transactions.count',
+    fullyQualifiedName: 'qbd.transactions.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/transactions/count',
   },
   {
     clientCallName: 'conductor.qbd.transfers.create',
@@ -1727,6 +2057,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/quickbooks-desktop/transfers',
   },
   {
+    clientCallName: 'conductor.qbd.transfers.count',
+    fullyQualifiedName: 'qbd.transfers.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/transfers/count',
+  },
+  {
     clientCallName: 'conductor.qbd.unitOfMeasureSets.create',
     fullyQualifiedName: 'qbd.unitOfMeasureSets.create',
     httpMethod: 'post',
@@ -1743,6 +2079,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.unitOfMeasureSets.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/unit-of-measure-sets',
+  },
+  {
+    clientCallName: 'conductor.qbd.unitOfMeasureSets.count',
+    fullyQualifiedName: 'qbd.unitOfMeasureSets.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/unit-of-measure-sets/count',
   },
   {
     clientCallName: 'conductor.qbd.vendorCredits.create',
@@ -1773,6 +2115,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.vendorCredits.delete',
     httpMethod: 'delete',
     httpPath: '/quickbooks-desktop/vendor-credits/{id}',
+  },
+  {
+    clientCallName: 'conductor.qbd.vendorCredits.count',
+    fullyQualifiedName: 'qbd.vendorCredits.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/vendor-credits/count',
   },
   {
     clientCallName: 'conductor.qbd.vendorCredits.setCustomFields',
@@ -1809,6 +2157,12 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'qbd.vendors.list',
     httpMethod: 'get',
     httpPath: '/quickbooks-desktop/vendors',
+  },
+  {
+    clientCallName: 'conductor.qbd.vendors.count',
+    fullyQualifiedName: 'qbd.vendors.count',
+    httpMethod: 'get',
+    httpPath: '/quickbooks-desktop/vendors/count',
   },
   {
     clientCallName: 'conductor.qbd.vendors.setCustomFields',

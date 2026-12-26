@@ -14,6 +14,7 @@ export {
   type AccountRetrieveParams,
   type AccountUpdateParams,
   type AccountListParams,
+  type AccountCountParams,
   type AccountSetCustomFieldsParams,
 } from './accounts';
 export {
@@ -26,6 +27,7 @@ export {
   type BillCheckPaymentUpdateParams,
   type BillCheckPaymentListParams,
   type BillCheckPaymentDeleteParams,
+  type BillCheckPaymentCountParams,
   type BillCheckPaymentSetCustomFieldsParams,
   type BillCheckPaymentVoidParams,
   type BillCheckPaymentsCursorPage,
@@ -39,6 +41,7 @@ export {
   type BillCreditCardPaymentRetrieveParams,
   type BillCreditCardPaymentListParams,
   type BillCreditCardPaymentDeleteParams,
+  type BillCreditCardPaymentCountParams,
   type BillCreditCardPaymentSetCustomFieldsParams,
   type BillCreditCardPaymentVoidParams,
   type BillCreditCardPaymentsCursorPage,
@@ -53,6 +56,7 @@ export {
   type BillUpdateParams,
   type BillListParams,
   type BillDeleteParams,
+  type BillCountParams,
   type BillSetCustomFieldsParams,
   type BillVoidParams,
   type BillsCursorPage,
@@ -62,6 +66,7 @@ export {
   type BillToPay,
   type BillsToPayListResponse,
   type BillsToPayListParams,
+  type BillsToPayCountParams,
 } from './bills-to-pay';
 export {
   BuildAssemblies,
@@ -72,6 +77,7 @@ export {
   type BuildAssemblyUpdateParams,
   type BuildAssemblyListParams,
   type BuildAssemblyDeleteParams,
+  type BuildAssemblyCountParams,
   type BuildAssemblySetCustomFieldsParams,
   type BuildAssembliesCursorPage,
 } from './build-assemblies';
@@ -85,6 +91,7 @@ export {
   type CheckUpdateParams,
   type CheckListParams,
   type CheckDeleteParams,
+  type CheckCountParams,
   type CheckSetCustomFieldsParams,
   type CheckVoidParams,
   type ChecksCursorPage,
@@ -97,6 +104,7 @@ export {
   type ClassRetrieveParams,
   type ClassUpdateParams,
   type ClassListParams,
+  type ClassCountParams,
 } from './classes';
 export { CompanyResource, type Company, type CompanyRetrieveParams } from './company';
 export {
@@ -109,6 +117,7 @@ export {
   type CreditCardChargeUpdateParams,
   type CreditCardChargeListParams,
   type CreditCardChargeDeleteParams,
+  type CreditCardChargeCountParams,
   type CreditCardChargeSetCustomFieldsParams,
   type CreditCardChargeVoidParams,
   type CreditCardChargesCursorPage,
@@ -123,6 +132,7 @@ export {
   type CreditCardCreditUpdateParams,
   type CreditCardCreditListParams,
   type CreditCardCreditDeleteParams,
+  type CreditCardCreditCountParams,
   type CreditCardCreditSetCustomFieldsParams,
   type CreditCardCreditVoidParams,
   type CreditCardCreditsCursorPage,
@@ -136,6 +146,7 @@ export {
   type CreditCardRefundRetrieveParams,
   type CreditCardRefundListParams,
   type CreditCardRefundDeleteParams,
+  type CreditCardRefundCountParams,
   type CreditCardRefundSetCustomFieldsParams,
   type CreditCardRefundVoidParams,
   type CreditCardRefundsCursorPage,
@@ -150,6 +161,7 @@ export {
   type CreditMemoUpdateParams,
   type CreditMemoListParams,
   type CreditMemoDeleteParams,
+  type CreditMemoCountParams,
   type CreditMemoSetCustomFieldsParams,
   type CreditMemoVoidParams,
   type CreditMemosCursorPage,
@@ -162,6 +174,7 @@ export {
   type CurrencyRetrieveParams,
   type CurrencyUpdateParams,
   type CurrencyListParams,
+  type CurrencyCountParams,
 } from './currencies';
 export {
   CustomFieldDefinitions,
@@ -172,6 +185,7 @@ export {
   type CustomFieldDefinitionUpdateParams,
   type CustomFieldDefinitionListParams,
   type CustomFieldDefinitionDeleteParams,
+  type CustomFieldDefinitionCountParams,
 } from './custom-field-definitions';
 export {
   CustomerTypes,
@@ -180,6 +194,7 @@ export {
   type CustomerTypeCreateParams,
   type CustomerTypeRetrieveParams,
   type CustomerTypeListParams,
+  type CustomerTypeCountParams,
 } from './customer-types';
 export {
   Customers,
@@ -188,6 +203,7 @@ export {
   type CustomerRetrieveParams,
   type CustomerUpdateParams,
   type CustomerListParams,
+  type CustomerCountParams,
   type CustomerSetCustomFieldsParams,
   type CustomersCursorPage,
 } from './customers';
@@ -198,18 +214,21 @@ export {
   type DateDrivenTermCreateParams,
   type DateDrivenTermRetrieveParams,
   type DateDrivenTermListParams,
+  type DateDrivenTermCountParams,
 } from './date-driven-terms';
 export {
   DeletedListObjects,
   type DeletedListObject,
   type DeletedListObjectListResponse,
   type DeletedListObjectListParams,
+  type DeletedListObjectCountParams,
 } from './deleted-list-objects';
 export {
   DeletedTransactions,
   type DeletedTransaction,
   type DeletedTransactionListResponse,
   type DeletedTransactionListParams,
+  type DeletedTransactionCountParams,
 } from './deleted-transactions';
 export {
   Deposits,
@@ -221,6 +240,7 @@ export {
   type DepositUpdateParams,
   type DepositListParams,
   type DepositDeleteParams,
+  type DepositCountParams,
   type DepositSetCustomFieldsParams,
   type DepositVoidParams,
   type DepositsCursorPage,
@@ -232,6 +252,7 @@ export {
   type DiscountItemRetrieveParams,
   type DiscountItemUpdateParams,
   type DiscountItemListParams,
+  type DiscountItemCountParams,
   type DiscountItemSetCustomFieldsParams,
   type DiscountItemsCursorPage,
 } from './discount-items';
@@ -243,6 +264,7 @@ export {
   type EmployeeRetrieveParams,
   type EmployeeUpdateParams,
   type EmployeeListParams,
+  type EmployeeCountParams,
   type EmployeeSetCustomFieldsParams,
 } from './employees';
 export {
@@ -254,6 +276,7 @@ export {
   type EstimateUpdateParams,
   type EstimateListParams,
   type EstimateDeleteParams,
+  type EstimateCountParams,
   type EstimateSetCustomFieldsParams,
   type EstimatesCursorPage,
 } from './estimates';
@@ -268,6 +291,7 @@ export {
   type InventoryAdjustmentUpdateParams,
   type InventoryAdjustmentListParams,
   type InventoryAdjustmentDeleteParams,
+  type InventoryAdjustmentCountParams,
   type InventoryAdjustmentSetCustomFieldsParams,
   type InventoryAdjustmentVoidParams,
 } from './inventory-adjustments';
@@ -278,6 +302,7 @@ export {
   type InventoryAssemblyItemRetrieveParams,
   type InventoryAssemblyItemUpdateParams,
   type InventoryAssemblyItemListParams,
+  type InventoryAssemblyItemCountParams,
   type InventoryAssemblyItemSetCustomFieldsParams,
   type InventoryAssemblyItemsCursorPage,
 } from './inventory-assembly-items';
@@ -288,6 +313,7 @@ export {
   type InventoryItemRetrieveParams,
   type InventoryItemUpdateParams,
   type InventoryItemListParams,
+  type InventoryItemCountParams,
   type InventoryItemSetCustomFieldsParams,
   type InventoryItemsCursorPage,
 } from './inventory-items';
@@ -299,6 +325,7 @@ export {
   type InventorySiteRetrieveParams,
   type InventorySiteUpdateParams,
   type InventorySiteListParams,
+  type InventorySiteCountParams,
 } from './inventory-sites';
 export {
   Invoices,
@@ -310,6 +337,7 @@ export {
   type InvoiceUpdateParams,
   type InvoiceListParams,
   type InvoiceDeleteParams,
+  type InvoiceCountParams,
   type InvoiceSetCustomFieldsParams,
   type InvoiceVoidParams,
   type InvoicesCursorPage,
@@ -321,6 +349,7 @@ export {
   type ItemGroupRetrieveParams,
   type ItemGroupUpdateParams,
   type ItemGroupListParams,
+  type ItemGroupCountParams,
   type ItemGroupSetCustomFieldsParams,
   type ItemGroupsCursorPage,
 } from './item-groups';
@@ -334,6 +363,7 @@ export {
   type ItemReceiptUpdateParams,
   type ItemReceiptListParams,
   type ItemReceiptDeleteParams,
+  type ItemReceiptCountParams,
   type ItemReceiptSetCustomFieldsParams,
   type ItemReceiptVoidParams,
   type ItemReceiptsCursorPage,
@@ -343,6 +373,7 @@ export {
   type ItemSite,
   type ItemSiteRetrieveParams,
   type ItemSiteListParams,
+  type ItemSiteCountParams,
   type ItemSitesCursorPage,
 } from './item-sites';
 export {
@@ -355,6 +386,7 @@ export {
   type JournalEntryUpdateParams,
   type JournalEntryListParams,
   type JournalEntryDeleteParams,
+  type JournalEntryCountParams,
   type JournalEntrySetCustomFieldsParams,
   type JournalEntryVoidParams,
   type JournalEntriesCursorPage,
@@ -366,6 +398,7 @@ export {
   type NonInventoryItemRetrieveParams,
   type NonInventoryItemUpdateParams,
   type NonInventoryItemListParams,
+  type NonInventoryItemCountParams,
   type NonInventoryItemSetCustomFieldsParams,
   type NonInventoryItemsCursorPage,
 } from './non-inventory-items';
@@ -376,6 +409,7 @@ export {
   type OtherChargeItemRetrieveParams,
   type OtherChargeItemUpdateParams,
   type OtherChargeItemListParams,
+  type OtherChargeItemCountParams,
   type OtherChargeItemSetCustomFieldsParams,
   type OtherChargeItemsCursorPage,
 } from './other-charge-items';
@@ -387,6 +421,7 @@ export {
   type OtherNameRetrieveParams,
   type OtherNameUpdateParams,
   type OtherNameListParams,
+  type OtherNameCountParams,
   type OtherNameSetCustomFieldsParams,
 } from './other-names';
 export {
@@ -396,12 +431,14 @@ export {
   type PaymentMethodCreateParams,
   type PaymentMethodRetrieveParams,
   type PaymentMethodListParams,
+  type PaymentMethodCountParams,
 } from './payment-methods';
 export {
   PaymentsToDeposit,
   type PaymentToDeposit,
   type PaymentsToDepositListResponse,
   type PaymentsToDepositListParams,
+  type PaymentsToDepositCountParams,
 } from './payments-to-deposit';
 export {
   PayrollWageItems,
@@ -410,6 +447,7 @@ export {
   type PayrollWageItemCreateParams,
   type PayrollWageItemRetrieveParams,
   type PayrollWageItemListParams,
+  type PayrollWageItemCountParams,
 } from './payroll-wage-items';
 export { Preferences, type PreferenceRetrieveParams } from './preferences';
 export {
@@ -420,6 +458,7 @@ export {
   type PriceLevelRetrieveParams,
   type PriceLevelUpdateParams,
   type PriceLevelListParams,
+  type PriceLevelCountParams,
 } from './price-levels';
 export {
   PurchaseOrders,
@@ -430,6 +469,7 @@ export {
   type PurchaseOrderUpdateParams,
   type PurchaseOrderListParams,
   type PurchaseOrderDeleteParams,
+  type PurchaseOrderCountParams,
   type PurchaseOrderSetCustomFieldsParams,
   type PurchaseOrdersCursorPage,
 } from './purchase-orders';
@@ -443,6 +483,7 @@ export {
   type ReceivePaymentUpdateParams,
   type ReceivePaymentListParams,
   type ReceivePaymentDeleteParams,
+  type ReceivePaymentCountParams,
   type ReceivePaymentSetCustomFieldsParams,
   type ReceivePaymentsCursorPage,
 } from './receive-payments';
@@ -469,6 +510,7 @@ export {
   type SalesOrderUpdateParams,
   type SalesOrderListParams,
   type SalesOrderDeleteParams,
+  type SalesOrderCountParams,
   type SalesOrderSetCustomFieldsParams,
   type SalesOrdersCursorPage,
 } from './sales-orders';
@@ -482,6 +524,7 @@ export {
   type SalesReceiptUpdateParams,
   type SalesReceiptListParams,
   type SalesReceiptDeleteParams,
+  type SalesReceiptCountParams,
   type SalesReceiptSetCustomFieldsParams,
   type SalesReceiptVoidParams,
   type SalesReceiptsCursorPage,
@@ -494,6 +537,7 @@ export {
   type SalesRepresentativeRetrieveParams,
   type SalesRepresentativeUpdateParams,
   type SalesRepresentativeListParams,
+  type SalesRepresentativeCountParams,
 } from './sales-representatives';
 export {
   SalesTaxCodes,
@@ -503,6 +547,7 @@ export {
   type SalesTaxCodeRetrieveParams,
   type SalesTaxCodeUpdateParams,
   type SalesTaxCodeListParams,
+  type SalesTaxCodeCountParams,
 } from './sales-tax-codes';
 export {
   SalesTaxGroupItems,
@@ -511,6 +556,7 @@ export {
   type SalesTaxGroupItemRetrieveParams,
   type SalesTaxGroupItemUpdateParams,
   type SalesTaxGroupItemListParams,
+  type SalesTaxGroupItemCountParams,
   type SalesTaxGroupItemSetCustomFieldsParams,
   type SalesTaxGroupItemsCursorPage,
 } from './sales-tax-group-items';
@@ -521,6 +567,7 @@ export {
   type SalesTaxItemRetrieveParams,
   type SalesTaxItemUpdateParams,
   type SalesTaxItemListParams,
+  type SalesTaxItemCountParams,
   type SalesTaxItemSetCustomFieldsParams,
   type SalesTaxItemsCursorPage,
 } from './sales-tax-items';
@@ -533,6 +580,7 @@ export {
   type SalesTaxPaymentCheckUpdateParams,
   type SalesTaxPaymentCheckListParams,
   type SalesTaxPaymentCheckDeleteParams,
+  type SalesTaxPaymentCheckCountParams,
   type SalesTaxPaymentCheckSetCustomFieldsParams,
   type SalesTaxPaymentChecksCursorPage,
 } from './sales-tax-payment-checks';
@@ -543,6 +591,7 @@ export {
   type ServiceItemRetrieveParams,
   type ServiceItemUpdateParams,
   type ServiceItemListParams,
+  type ServiceItemCountParams,
   type ServiceItemSetCustomFieldsParams,
   type ServiceItemsCursorPage,
 } from './service-items';
@@ -553,6 +602,7 @@ export {
   type ShippingMethodCreateParams,
   type ShippingMethodRetrieveParams,
   type ShippingMethodListParams,
+  type ShippingMethodCountParams,
 } from './shipping-methods';
 export {
   StandardTerms,
@@ -561,6 +611,7 @@ export {
   type StandardTermCreateParams,
   type StandardTermRetrieveParams,
   type StandardTermListParams,
+  type StandardTermCountParams,
 } from './standard-terms';
 export {
   SubtotalItems,
@@ -569,10 +620,17 @@ export {
   type SubtotalItemRetrieveParams,
   type SubtotalItemUpdateParams,
   type SubtotalItemListParams,
+  type SubtotalItemCountParams,
   type SubtotalItemSetCustomFieldsParams,
   type SubtotalItemsCursorPage,
 } from './subtotal-items';
-export { Templates, type Template, type TemplateListResponse, type TemplateListParams } from './templates';
+export {
+  Templates,
+  type Template,
+  type TemplateListResponse,
+  type TemplateListParams,
+  type TemplateCountParams,
+} from './templates';
 export {
   TimeTrackingActivities,
   type TimeTrackingActivity,
@@ -582,6 +640,7 @@ export {
   type TimeTrackingActivityUpdateParams,
   type TimeTrackingActivityListParams,
   type TimeTrackingActivityDeleteParams,
+  type TimeTrackingActivityCountParams,
   type TimeTrackingActivitiesCursorPage,
 } from './time-tracking-activities';
 export {
@@ -589,6 +648,7 @@ export {
   type Transaction,
   type TransactionRetrieveParams,
   type TransactionListParams,
+  type TransactionCountParams,
   type TransactionsCursorPage,
 } from './transactions';
 export {
@@ -598,6 +658,7 @@ export {
   type TransferRetrieveParams,
   type TransferUpdateParams,
   type TransferListParams,
+  type TransferCountParams,
   type TransfersCursorPage,
 } from './transfers';
 export {
@@ -607,6 +668,7 @@ export {
   type UnitOfMeasureSetCreateParams,
   type UnitOfMeasureSetRetrieveParams,
   type UnitOfMeasureSetListParams,
+  type UnitOfMeasureSetCountParams,
 } from './unit-of-measure-sets';
 export {
   VendorCredits,
@@ -618,6 +680,7 @@ export {
   type VendorCreditUpdateParams,
   type VendorCreditListParams,
   type VendorCreditDeleteParams,
+  type VendorCreditCountParams,
   type VendorCreditSetCustomFieldsParams,
   type VendorCreditVoidParams,
   type VendorCreditsCursorPage,
@@ -629,6 +692,7 @@ export {
   type VendorRetrieveParams,
   type VendorUpdateParams,
   type VendorListParams,
+  type VendorCountParams,
   type VendorSetCustomFieldsParams,
   type VendorsCursorPage,
 } from './vendors';

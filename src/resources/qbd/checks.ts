@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -124,6 +125,28 @@ export class Checks extends APIResource {
   delete(id: string, params: CheckDeleteParams, options?: RequestOptions): APIPromise<CheckDeleteResponse> {
     const { conductorEndUserId } = params;
     return this._client.delete(path`/quickbooks-desktop/checks/${id}`, {
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of checks that match your filters, without fetching the
+   * records themselves. It accepts only the list operation's filter parameters. Only
+   * paginated lists return `remainingCount`, the number of records left after the
+   * current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.checks.count({
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: CheckCountParams, options?: RequestOptions): APIPromise<Shared.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/checks/count', {
+      query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -3332,6 +3355,132 @@ export interface CheckDeleteParams {
   conductorEndUserId: string;
 }
 
+export interface CheckCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for checks associated with these accounts.
+   */
+  accountIds?: Array<string>;
+
+  /**
+   * Query param: Filter for checks in these currencies.
+   */
+  currencyIds?: Array<string>;
+
+  /**
+   * Query param: Filter for checks addressed to these payees. These are the people
+   * or companies who will receive these checks.
+   */
+  payeeIds?: Array<string>;
+
+  /**
+   * Query param: Filter for checks whose `refNumber` contains this substring. (For
+   * checks, this field is the check number.)
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+   * or `refNumberEndsWith`.
+   */
+  refNumberContains?: string;
+
+  /**
+   * Query param: Filter for checks whose `refNumber` ends with this substring. (For
+   * checks, this field is the check number.)
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberStartsWith`.
+   */
+  refNumberEndsWith?: string;
+
+  /**
+   * Query param: Filter for checks whose `refNumber` is greater than or equal to
+   * this value. (For checks, this field is the check number.) If omitted, the range
+   * will begin with the first number of the list. Uses a numerical comparison for
+   * values that contain only digits; otherwise, uses a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberFrom?: string;
+
+  /**
+   * Query param: Filter for checks whose `refNumber` starts with this substring.
+   * (For checks, this field is the check number.)
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberEndsWith`.
+   */
+  refNumberStartsWith?: string;
+
+  /**
+   * Query param: Filter for checks whose `refNumber` is less than or equal to this
+   * value. (For checks, this field is the check number.) If omitted, the range will
+   * end with the last number of the list. Uses a numerical comparison for values
+   * that contain only digits; otherwise, uses a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberTo?: string;
+
+  /**
+   * Query param: Filter for checks whose `date` field is on or after this date, in
+   * ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+   * specified day** in the local timezone of the end-user's computer (e.g.,
+   * `2025-01-01` → `2025-01-01T00:00:00`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateFrom?: string;
+
+  /**
+   * Query param: Filter for checks whose `date` field is on or before this date, in
+   * ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+   * day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+   * `2025-01-01T23:59:59`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateTo?: string;
+
+  /**
+   * Query param: Filter for checks updated on or after this date/time. Accepts the
+   * following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for checks updated on or before this date/time. Accepts the
+   * following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export interface CheckSetCustomFieldsParams {
   /**
    * Header param: The ID of the End-User to receive this request.
@@ -3445,6 +3594,7 @@ export declare namespace Checks {
     type CheckUpdateParams as CheckUpdateParams,
     type CheckListParams as CheckListParams,
     type CheckDeleteParams as CheckDeleteParams,
+    type CheckCountParams as CheckCountParams,
     type CheckSetCustomFieldsParams as CheckSetCustomFieldsParams,
     type CheckVoidParams as CheckVoidParams,
   };
