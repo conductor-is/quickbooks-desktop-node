@@ -3,6 +3,7 @@
 import { APIResource } from '../../core/resource';
 import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
+import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
@@ -95,30 +96,33 @@ export class InventoryAdjustments extends APIResource {
   }
 
   /**
-   * Returns a list of inventory adjustments.
-   *
-   * **NOTE:** QuickBooks Desktop does not support pagination for inventory
-   * adjustments; hence, there is no `cursor` parameter. Users typically have few
-   * inventory adjustments.
+   * Returns a list of inventory adjustments. Use the `cursor` parameter to paginate
+   * through the results.
    *
    * @example
    * ```ts
-   * const inventoryAdjustments =
-   *   await conductor.qbd.inventoryAdjustments.list({
-   *     conductorEndUserId: 'end_usr_1234567abcdefg',
-   *   });
+   * // Automatically fetches more pages as needed.
+   * for await (const inventoryAdjustment of conductor.qbd.inventoryAdjustments.list(
+   *   { conductorEndUserId: 'end_usr_1234567abcdefg' },
+   * )) {
+   *   // ...
+   * }
    * ```
    */
   list(
     params: InventoryAdjustmentListParams,
     options?: RequestOptions,
-  ): APIPromise<InventoryAdjustmentListResponse> {
+  ): PagePromise<InventoryAdjustmentsCursorPage, InventoryAdjustment> {
     const { conductorEndUserId, ...query } = params;
-    return this._client.get('/quickbooks-desktop/inventory-adjustments', {
-      query,
-      ...options,
-      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
-    });
+    return this._client.getAPIList(
+      '/quickbooks-desktop/inventory-adjustments',
+      CursorPage<InventoryAdjustment>,
+      {
+        query,
+        ...options,
+        headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+      },
+    );
   }
 
   /**
@@ -237,6 +241,8 @@ export class InventoryAdjustments extends APIResource {
     });
   }
 }
+
+export type InventoryAdjustmentsCursorPage = CursorPage<InventoryAdjustment>;
 
 export interface InventoryAdjustment {
   /**
@@ -562,23 +568,6 @@ export namespace InventoryAdjustment {
       fullName: string | null;
     }
   }
-}
-
-export interface InventoryAdjustmentListResponse {
-  /**
-   * The array of inventory adjustments.
-   */
-  data: Array<InventoryAdjustment>;
-
-  /**
-   * The type of object. This value is always `"list"`.
-   */
-  objectType: 'list';
-
-  /**
-   * The endpoint URL where this list can be accessed.
-   */
-  url: string;
 }
 
 export interface InventoryAdjustmentDeleteResponse {
@@ -1084,7 +1073,7 @@ export namespace InventoryAdjustmentUpdateParams {
   }
 }
 
-export interface InventoryAdjustmentListParams {
+export interface InventoryAdjustmentListParams extends CursorPageParams {
   /**
    * Header param: The ID of the End-User to receive this request.
    */
@@ -1131,17 +1120,6 @@ export interface InventoryAdjustmentListParams {
    * Query param: Filter for inventory adjustments containing these inventory items.
    */
   itemIds?: Array<string>;
-
-  /**
-   * Query param: The maximum number of objects to return.
-   *
-   * **IMPORTANT**: QuickBooks Desktop does not support cursor-based pagination for
-   * inventory adjustments, so this parameter only limits the response size.
-   *
-   * When this parameter is omitted, the endpoint returns all inventory adjustments
-   * without limit, unlike paginated endpoints which default to 150 records.
-   */
-  limit?: number;
 
   /**
    * Query param: Filter for inventory adjustments whose `refNumber` contains this
@@ -1443,9 +1421,9 @@ export interface InventoryAdjustmentVoidParams {
 export declare namespace InventoryAdjustments {
   export {
     type InventoryAdjustment as InventoryAdjustment,
-    type InventoryAdjustmentListResponse as InventoryAdjustmentListResponse,
     type InventoryAdjustmentDeleteResponse as InventoryAdjustmentDeleteResponse,
     type InventoryAdjustmentVoidResponse as InventoryAdjustmentVoidResponse,
+    type InventoryAdjustmentsCursorPage as InventoryAdjustmentsCursorPage,
     type InventoryAdjustmentCreateParams as InventoryAdjustmentCreateParams,
     type InventoryAdjustmentRetrieveParams as InventoryAdjustmentRetrieveParams,
     type InventoryAdjustmentUpdateParams as InventoryAdjustmentUpdateParams,

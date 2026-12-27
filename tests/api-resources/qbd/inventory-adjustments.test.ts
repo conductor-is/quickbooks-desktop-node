@@ -146,6 +146,7 @@ describe('resource inventoryAdjustments', () => {
     const response = await conductor.qbd.inventoryAdjustments.list({
       conductorEndUserId: 'end_usr_1234567abcdefg',
       accountIds: ['80000001-1234567890'],
+      cursor: '12345678-abcd-abcd-example-1234567890ab',
       customerIds: ['80000001-1234567890'],
       customFieldOwnerIds: ['0'],
       ids: ['123ABC-1234567890'],
