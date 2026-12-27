@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -28,6 +29,29 @@ export class BillsToPay extends APIResource {
   list(params: BillsToPayListParams, options?: RequestOptions): APIPromise<BillsToPayListResponse> {
     const { conductorEndUserId, ...query } = params;
     return this._client.get('/quickbooks-desktop/bills-to-pay', {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of bills to pay that match your filters, without
+   * fetching the records themselves. It accepts only the list operation's filter
+   * parameters. Only paginated lists return `remainingCount`, the number of records
+   * left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.billsToPay.count({
+   *   vendorId: '80000001-1234567890',
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: BillsToPayCountParams, options?: RequestOptions): APIPromise<QbdAPI.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/bills-to-pay/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -396,10 +420,44 @@ export interface BillsToPayListParams {
   payablesAccountId?: string;
 }
 
+export interface BillsToPayCountParams {
+  /**
+   * Query param: The vendor whose open bills and available credits should be
+   * returned.
+   */
+  vendorId: string;
+
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for open bills and available credits in these currencies.
+   */
+  currencyIds?: Array<string>;
+
+  /**
+   * Query param: Filter the bill branch to open bills due on or before this date, in
+   * ISO 8601 format (YYYY-MM-DD). If omitted, QuickBooks Desktop returns open bills
+   * from all due dates. Available credits can still be returned because credits do
+   * not have a due date.
+   */
+  dueDate?: string;
+
+  /**
+   * Query param: Filter for open bills and available credits assigned to this
+   * Accounts-Payable account. If omitted, QuickBooks Desktop uses the default A/P
+   * account configured in the company file.
+   */
+  payablesAccountId?: string;
+}
+
 export declare namespace BillsToPay {
   export {
     type BillToPay as BillToPay,
     type BillsToPayListResponse as BillsToPayListResponse,
     type BillsToPayListParams as BillsToPayListParams,
+    type BillsToPayCountParams as BillsToPayCountParams,
   };
 }
