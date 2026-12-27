@@ -283,7 +283,6 @@ export {
 export {
   InventoryAdjustments,
   type InventoryAdjustment,
-  type InventoryAdjustmentListResponse,
   type InventoryAdjustmentDeleteResponse,
   type InventoryAdjustmentVoidResponse,
   type InventoryAdjustmentCreateParams,
@@ -294,6 +293,7 @@ export {
   type InventoryAdjustmentCountParams,
   type InventoryAdjustmentSetCustomFieldsParams,
   type InventoryAdjustmentVoidParams,
+  type InventoryAdjustmentsCursorPage,
 } from './inventory-adjustments';
 export {
   InventoryAssemblyItems,
