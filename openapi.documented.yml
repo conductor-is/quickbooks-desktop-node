@@ -440,7 +440,7 @@ paths:
         Returns a list of account tax lines.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for account tax
+        **NOTE**: QuickBooks Desktop does not support pagination for account tax
         lines; hence, there is no `cursor` parameter. Users typically have few
         account tax lines.
       security:
@@ -734,7 +734,7 @@ paths:
         Returns a list of accounts.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for accounts;
+        **NOTE**: QuickBooks Desktop does not support pagination for accounts;
         hence, there is no `cursor` parameter. Users typically have few
         accounts.
       security:
@@ -1396,7 +1396,7 @@ paths:
         Retrieves an account by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific accounts by ID,
+        **IMPORTANT**: If you need to fetch multiple specific accounts by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -2951,7 +2951,7 @@ paths:
         Retrieves a bill check payment by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific bill check
+        **IMPORTANT**: If you need to fetch multiple specific bill check
         payments by ID, use the list endpoint instead with the `ids` parameter.
         It accepts an array of IDs so you can batch the request into a single
         call, which is significantly faster.
@@ -4486,7 +4486,7 @@ paths:
         Retrieves a bill credit card payment by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific bill credit card
+        **IMPORTANT**: If you need to fetch multiple specific bill credit card
         payments by ID, use the list endpoint instead with the `ids` parameter.
         It accepts an array of IDs so you can batch the request into a single
         call, which is significantly faster.
@@ -6496,7 +6496,7 @@ paths:
         the bill.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -6951,9 +6951,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -7115,9 +7115,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -7248,7 +7248,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -7394,13 +7394,13 @@ paths:
         Retrieves a bill by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific bills by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific bills by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is
         significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -8208,7 +8208,7 @@ paths:
         amount due.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for bills to
+        **NOTE**: QuickBooks Desktop does not support pagination for bills to
         pay; hence, there is no `cursor` parameter. Users typically have few
         bills to pay.
       security:
@@ -9254,7 +9254,7 @@ paths:
         Retrieves a build assembly by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific build assemblies
+        **IMPORTANT**: If you need to fetch multiple specific build assemblies
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -11124,7 +11124,7 @@ paths:
         cannot modify checks created through the bill-payment workflow.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -11603,9 +11603,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -11767,9 +11767,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -11900,7 +11900,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -12046,13 +12046,13 @@ paths:
         Retrieves a check by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific checks by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific checks by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is
         significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -12947,7 +12947,7 @@ paths:
         Returns a list of classes.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for classes;
+        **NOTE**: QuickBooks Desktop does not support pagination for classes;
         hence, there is no `cursor` parameter. Users typically have few classes.
       security:
         - BearerAuth: []
@@ -13442,7 +13442,7 @@ paths:
         Retrieves a class by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific classes by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific classes by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -14921,7 +14921,7 @@ paths:
         total is recalculated from the line details.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -15255,9 +15255,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -15420,9 +15420,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -15553,7 +15553,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -15699,7 +15699,7 @@ paths:
         Retrieves a credit card charge by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card
+        **IMPORTANT**: If you need to fetch multiple specific credit card
         charges by ID, use the list endpoint instead with the `ids` parameter.
         It accepts an array of IDs so you can batch the request into a single
         call, which is significantly faster.
@@ -17586,7 +17586,7 @@ paths:
         Updates an existing credit card credit.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -17920,9 +17920,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -18085,9 +18085,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -18218,7 +18218,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -18364,7 +18364,7 @@ paths:
         Retrieves a credit card credit by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card
+        **IMPORTANT**: If you need to fetch multiple specific credit card
         credits by ID, use the list endpoint instead with the `ids` parameter.
         It accepts an array of IDs so you can batch the request into a single
         call, which is significantly faster.
@@ -20181,7 +20181,7 @@ paths:
         Retrieves a credit card refund by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card
+        **IMPORTANT**: If you need to fetch multiple specific credit card
         refunds by ID, use the list endpoint instead with the `ids` parameter.
         It accepts an array of IDs so you can batch the request into a single
         call, which is significantly faster.
@@ -22197,7 +22197,7 @@ paths:
         Updates an existing credit memo.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -22690,9 +22690,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -22919,9 +22919,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -23016,7 +23016,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -23228,13 +23228,13 @@ paths:
         Retrieves a credit memo by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific credit memos by
+        **IMPORTANT**: If you need to fetch multiple specific credit memos by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -24180,7 +24180,7 @@ paths:
         Returns a list of currencies.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for currencies;
+        **NOTE**: QuickBooks Desktop does not support pagination for currencies;
         hence, there is no `cursor` parameter. Users typically have few
         currencies.
       security:
@@ -24704,7 +24704,7 @@ paths:
         Retrieves a currency by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific currencies by ID,
+        **IMPORTANT**: If you need to fetch multiple specific currencies by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -25716,7 +25716,7 @@ paths:
         Returns a list of customer types.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for customer
+        **NOTE**: QuickBooks Desktop does not support pagination for customer
         types; hence, there is no `cursor` parameter. Users typically have few
         customer types.
       security:
@@ -26107,7 +26107,7 @@ paths:
         Retrieves a customer type by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific customer types by
+        **IMPORTANT**: If you need to fetch multiple specific customer types by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -28779,7 +28779,7 @@ paths:
         Retrieves a customer by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific customers by ID,
+        **IMPORTANT**: If you need to fetch multiple specific customers by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -29414,7 +29414,7 @@ paths:
         Returns a list of date-driven terms.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for date-driven
+        **NOTE**: QuickBooks Desktop does not support pagination for date-driven
         terms; hence, there is no `cursor` parameter. Users typically have few
         date-driven terms.
       security:
@@ -29793,7 +29793,7 @@ paths:
         Retrieves a date-driven term by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific date-driven terms
+        **IMPORTANT**: If you need to fetch multiple specific date-driven terms
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -30125,7 +30125,7 @@ paths:
         deleted-transactions endpoint.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for deleted
+        **NOTE**: QuickBooks Desktop does not support pagination for deleted
         list-objects; hence, there is no `cursor` parameter. Users typically
         have few deleted list-objects.
       security:
@@ -30532,12 +30532,12 @@ paths:
       description: >-
         Lists deleted transactions of the specified type(s) (e.g., invoice,
         bill, estimate) in the last 90 days. Results are grouped by transaction
-        type and ordered by actual delete time (ascending). NOTE: For deleted
-        non-transaction list-objects (e.g., customer, vendor, employee), see the
-        deleted-list-objects endpoint.
+        type and ordered by actual delete time (ascending). **NOTE**: For
+        deleted non-transaction list-objects (e.g., customer, vendor, employee),
+        see the deleted-list-objects endpoint.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for deleted
+        **NOTE**: QuickBooks Desktop does not support pagination for deleted
         transactions; hence, there is no `cursor` parameter. Users typically
         have few deleted transactions.
       security:
@@ -31524,7 +31524,7 @@ paths:
         Updates an existing deposit.
 
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line
         list with the array you send, so include unchanged lines you want to
         keep and use `id: "-1"` for new lines.
       security:
@@ -31801,7 +31801,7 @@ paths:
         Retrieves a deposit by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific deposits by ID,
+        **IMPORTANT**: If you need to fetch multiple specific deposits by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -33278,7 +33278,7 @@ paths:
         Retrieves a discount item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific discount items by
+        **IMPORTANT**: If you need to fetch multiple specific discount items by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -34577,7 +34577,7 @@ paths:
         Returns a list of employees.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for employees;
+        **NOTE**: QuickBooks Desktop does not support pagination for employees;
         hence, there is no `cursor` parameter. Users typically have few
         employees.
       security:
@@ -35796,7 +35796,7 @@ paths:
         Retrieves an employee by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific employees by ID,
+        **IMPORTANT**: If you need to fetch multiple specific employees by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -37484,7 +37484,7 @@ paths:
         Updates an existing estimate.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -37951,9 +37951,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -38176,9 +38176,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -38273,7 +38273,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -38480,13 +38480,13 @@ paths:
         Retrieves an estimate by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific estimates by ID,
+        **IMPORTANT**: If you need to fetch multiple specific estimates by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -39475,7 +39475,7 @@ paths:
         Returns a list of inventory adjustments.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory
         adjustments; hence, there is no `cursor` parameter. Users typically have
         few inventory adjustments.
       security:
@@ -39943,7 +39943,7 @@ paths:
         Updates an existing inventory adjustment.
 
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line
         list with the array you send, so include unchanged lines you want to
         keep and use `id: "-1"` for new lines.
       security:
@@ -40183,7 +40183,7 @@ paths:
         Retrieves an inventory adjustment by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory
+        **IMPORTANT**: If you need to fetch multiple specific inventory
         adjustments by ID, use the list endpoint instead with the `ids`
         parameter. It accepts an array of IDs so you can batch the request into
         a single call, which is significantly faster.
@@ -41019,10 +41019,10 @@ paths:
                     units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -41787,10 +41787,10 @@ paths:
                     units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -41805,7 +41805,7 @@ paths:
                     accepting the warning prompt in the QuickBooks UI.
 
 
-                    NOTE: Changing the base unit requires you to update the
+                    **NOTE**: Changing the base unit requires you to update the
                     item's quantities-on-hand and cost to reflect the new unit;
                     otherwise, these values will be inaccurate. Alternatively,
                     consider creating a new item with the desired
@@ -41988,7 +41988,7 @@ paths:
         Retrieves an inventory assembly item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory assembly
+        **IMPORTANT**: If you need to fetch multiple specific inventory assembly
         items by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -42562,10 +42562,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -43301,10 +43301,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -43319,7 +43319,7 @@ paths:
                     the warning prompt in the QuickBooks UI.
 
 
-                    NOTE: Changing the base unit requires you to update the
+                    **NOTE**: Changing the base unit requires you to update the
                     item's quantities-on-hand and cost to reflect the new unit;
                     otherwise, these values will be inaccurate. Alternatively,
                     consider creating a new item with the desired
@@ -43478,7 +43478,7 @@ paths:
         Retrieves an inventory item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory items by
+        **IMPORTANT**: If you need to fetch multiple specific inventory items by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -44157,7 +44157,7 @@ paths:
         Returns a list of inventory sites.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory
         sites; hence, there is no `cursor` parameter. Users typically have few
         inventory sites.
       security:
@@ -44733,7 +44733,7 @@ paths:
         Retrieves an inventory site by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory sites by
+        **IMPORTANT**: If you need to fetch multiple specific inventory sites by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -46499,7 +46499,7 @@ paths:
         Updates an existing invoice.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -47056,9 +47056,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -47291,9 +47291,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -47388,7 +47388,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -47607,13 +47607,13 @@ paths:
         Retrieves an invoice by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific invoices by ID,
+        **IMPORTANT**: If you need to fetch multiple specific invoices by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -48493,10 +48493,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -49115,10 +49115,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -49133,7 +49133,7 @@ paths:
                     the warning prompt in the QuickBooks UI.
 
 
-                    NOTE: Changing the base unit requires you to update the
+                    **NOTE**: Changing the base unit requires you to update the
                     item's quantities-on-hand and cost to reflect the new unit;
                     otherwise, these values will be inaccurate. Alternatively,
                     consider creating a new item with the desired
@@ -49235,7 +49235,7 @@ paths:
         Retrieves an item group by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific item groups by ID,
+        **IMPORTANT**: If you need to fetch multiple specific item groups by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -50832,7 +50832,7 @@ paths:
         Updates an existing item receipt.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -51174,9 +51174,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -51339,9 +51339,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -51472,7 +51472,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -51618,13 +51618,13 @@ paths:
         Retrieves an item receipt by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific item receipts by
+        **IMPORTANT**: If you need to fetch multiple specific item receipts by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -52420,7 +52420,7 @@ paths:
         Retrieves an item site by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific item sites by ID,
+        **IMPORTANT**: If you need to fetch multiple specific item sites by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -53667,7 +53667,7 @@ paths:
         line you submit in the update body.
 
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line
         list with the array you send, so include unchanged lines you want to
         keep and use `id: "-1"` for new lines.
       security:
@@ -53888,7 +53888,7 @@ paths:
         Retrieves a journal entry by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific journal entries by
+        **IMPORTANT**: If you need to fetch multiple specific journal entries by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -54729,10 +54729,10 @@ paths:
                     item, which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -55488,10 +55488,10 @@ paths:
                     item, which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -55506,7 +55506,7 @@ paths:
                     the warning prompt in the QuickBooks UI.
 
 
-                    NOTE: Changing the base unit requires you to update the
+                    **NOTE**: Changing the base unit requires you to update the
                     item's quantities-on-hand and cost to reflect the new unit;
                     otherwise, these values will be inaccurate. Alternatively,
                     consider creating a new item with the desired
@@ -55715,7 +55715,7 @@ paths:
         Retrieves a non-inventory item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific non-inventory
+        **IMPORTANT**: If you need to fetch multiple specific non-inventory
         items by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -57209,7 +57209,7 @@ paths:
         Retrieves an other charge item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific other charge items
+        **IMPORTANT**: If you need to fetch multiple specific other charge items
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -58009,7 +58009,7 @@ paths:
         Returns a list of other-names.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for
+        **NOTE**: QuickBooks Desktop does not support pagination for
         other-names; hence, there is no `cursor` parameter. Users typically have
         few other-names.
       security:
@@ -58712,7 +58712,7 @@ paths:
         Retrieves an other-name by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific other-names by ID,
+        **IMPORTANT**: If you need to fetch multiple specific other-names by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -59288,7 +59288,7 @@ paths:
         Returns a list of payment methods.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payment
+        **NOTE**: QuickBooks Desktop does not support pagination for payment
         methods; hence, there is no `cursor` parameter. Users typically have few
         payment methods.
       security:
@@ -59686,7 +59686,7 @@ paths:
         Retrieves a payment method by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific payment methods by
+        **IMPORTANT**: If you need to fetch multiple specific payment methods by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -60036,7 +60036,7 @@ paths:
         the corresponding fields on a deposit line.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payments to
+        **NOTE**: QuickBooks Desktop does not support pagination for payments to
         deposit; hence, there is no `cursor` parameter. Users typically have few
         payments to deposit.
       security:
@@ -60328,7 +60328,7 @@ paths:
         Returns a list of payroll wage items.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payroll
+        **NOTE**: QuickBooks Desktop does not support pagination for payroll
         wage items; hence, there is no `cursor` parameter. Users typically have
         few payroll wage items.
       security:
@@ -60707,7 +60707,7 @@ paths:
         Retrieves a payroll wage item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific payroll wage items
+        **IMPORTANT**: If you need to fetch multiple specific payroll wage items
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -61265,7 +61265,7 @@ paths:
         Returns a list of price levels.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for price
+        **NOTE**: QuickBooks Desktop does not support pagination for price
         levels; hence, there is no `cursor` parameter. Users typically have few
         price levels.
       security:
@@ -61860,7 +61860,7 @@ paths:
         Retrieves a price level by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific price levels by
+        **IMPORTANT**: If you need to fetch multiple specific price levels by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -63425,7 +63425,7 @@ paths:
         Updates an existing purchase order.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -63922,9 +63922,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -64126,9 +64126,9 @@ paths:
                           field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -64235,7 +64235,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -64420,13 +64420,13 @@ paths:
         Retrieves a purchase order by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific purchase orders by
+        **IMPORTANT**: If you need to fetch multiple specific purchase orders by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -66615,7 +66615,7 @@ paths:
         Retrieves a receive-payment by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific receive-payments
+        **IMPORTANT**: If you need to fetch multiple specific receive-payments
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -73092,7 +73092,7 @@ paths:
         Updates an existing sales order.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -73568,9 +73568,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -73798,9 +73798,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -73895,7 +73895,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -74123,13 +74123,13 @@ paths:
         Retrieves a sales order by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales orders by
+        **IMPORTANT**: If you need to fetch multiple specific sales orders by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -76515,7 +76515,7 @@ paths:
         Funds, so don’t switch the deposit account in those scenarios.
 
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
         replaces each included line list with the array you send, so include
         unchanged lines you want to keep and use `id: "-1"` for new lines.
       security:
@@ -77022,9 +77022,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -77260,9 +77260,9 @@ paths:
                           field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -77358,7 +77358,7 @@ paths:
                                 this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -77579,7 +77579,7 @@ paths:
         Retrieves a sales receipt by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales receipts by
+        **IMPORTANT**: If you need to fetch multiple specific sales receipts by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -78472,7 +78472,7 @@ paths:
         Returns a list of sales representatives.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for sales
+        **NOTE**: QuickBooks Desktop does not support pagination for sales
         representatives; hence, there is no `cursor` parameter. Users typically
         have few sales representatives.
       security:
@@ -78943,7 +78943,7 @@ paths:
         Retrieves a sales representative by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales
+        **IMPORTANT**: If you need to fetch multiple specific sales
         representatives by ID, use the list endpoint instead with the `ids`
         parameter. It accepts an array of IDs so you can batch the request into
         a single call, which is significantly faster.
@@ -79386,7 +79386,7 @@ paths:
         Returns a list of sales-tax codes.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for sales-tax
+        **NOTE**: QuickBooks Desktop does not support pagination for sales-tax
         codes; hence, there is no `cursor` parameter. Users typically have few
         sales-tax codes.
       security:
@@ -79889,7 +79889,7 @@ paths:
         Retrieves a sales-tax code by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax codes by
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax codes by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -80936,7 +80936,7 @@ paths:
         Retrieves a sales-tax group item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax group
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax group
         items by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -82149,7 +82149,7 @@ paths:
         Retrieves a sales-tax item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax items by
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax items by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -83634,7 +83634,7 @@ paths:
         Retrieves a sales-tax payment check by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax payment
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax payment
         checks by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -84360,10 +84360,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -85107,10 +85107,10 @@ paths:
                     which consists of a base unit and related units.
 
 
-                    IMPORTANT: Right after QuickBooks Desktop launches, it can
-                    briefly report an alternate `id` for a unit-of-measure set,
-                    so match on `fullName` when joining to the unit-of-measure
-                    sets list.
+                    **IMPORTANT**: Right after QuickBooks Desktop launches, it
+                    can briefly report an alternate `id` for a unit-of-measure
+                    set, so match on `fullName` when joining to the
+                    unit-of-measure sets list.
                   example: 80000001-1234567890
                   type: string
                   maxLength: 36
@@ -85125,7 +85125,7 @@ paths:
                     the warning prompt in the QuickBooks UI.
 
 
-                    NOTE: Changing the base unit requires you to update the
+                    **NOTE**: Changing the base unit requires you to update the
                     item's quantities-on-hand and cost to reflect the new unit;
                     otherwise, these values will be inaccurate. Alternatively,
                     consider creating a new item with the desired
@@ -85334,7 +85334,7 @@ paths:
         Retrieves a service item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific service items by
+        **IMPORTANT**: If you need to fetch multiple specific service items by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -85907,7 +85907,7 @@ paths:
         Returns a list of shipping methods.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for shipping
+        **NOTE**: QuickBooks Desktop does not support pagination for shipping
         methods; hence, there is no `cursor` parameter. Users typically have few
         shipping methods.
       security:
@@ -86286,7 +86286,7 @@ paths:
         Retrieves a shipping method by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific shipping methods
+        **IMPORTANT**: If you need to fetch multiple specific shipping methods
         by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -86719,7 +86719,7 @@ paths:
         Returns a list of standard terms.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for standard
+        **NOTE**: QuickBooks Desktop does not support pagination for standard
         terms; hence, there is no `cursor` parameter. Users typically have few
         standard terms.
       security:
@@ -87098,7 +87098,7 @@ paths:
         Retrieves a standard term by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific standard terms by
+        **IMPORTANT**: If you need to fetch multiple specific standard terms by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -88124,7 +88124,7 @@ paths:
         Retrieves a subtotal item by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific subtotal items by
+        **IMPORTANT**: If you need to fetch multiple specific subtotal items by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -88588,7 +88588,7 @@ paths:
         Returns a list of templates.
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for templates;
+        **NOTE**: QuickBooks Desktop does not support pagination for templates;
         hence, there is no `cursor` parameter. Users typically have few
         templates.
       security:
@@ -89423,7 +89423,7 @@ paths:
         Retrieves a time tracking activity by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific time tracking
+        **IMPORTANT**: If you need to fetch multiple specific time tracking
         activities by ID, use the list endpoint instead with the `ids`
         parameter. It accepts an array of IDs so you can batch the request into
         a single call, which is significantly faster.
@@ -89797,7 +89797,7 @@ paths:
         Retrieves a transaction by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific transactions by
+        **IMPORTANT**: If you need to fetch multiple specific transactions by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
@@ -89871,7 +89871,7 @@ paths:
   /quickbooks-desktop/transactions:
     get:
       summary: List all transactions
-      description: "Searches across all transaction types. Unlike transaction-specific queries, this endpoint only returns fields common to all transaction types, such as ID, type, dates, account, and reference numbers. For more details specific to that transaction type, make a subsequent call to the relevant transaction-specific endpoint (such as invoices, bills, etc.). NOTE: This endpoint does not support time tracking activities. Use the `cursor` parameter to paginate through the results."
+      description: "Searches across all transaction types. Unlike transaction-specific queries, this endpoint only returns fields common to all transaction types, such as ID, type, dates, account, and reference numbers. For more details specific to that transaction type, make a subsequent call to the relevant transaction-specific endpoint (such as invoices, bills, etc.). **NOTE**: This endpoint does not support time tracking activities. Use the `cursor` parameter to paginate through the results."
       security:
         - BearerAuth: []
       parameters:
@@ -91536,7 +91536,7 @@ paths:
         Retrieves a transfer by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific transfers by ID,
+        **IMPORTANT**: If you need to fetch multiple specific transfers by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -91807,7 +91807,7 @@ paths:
         Creates a new unit-of-measure set.
 
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled
         (either a single unit per item or multiple units per item). To support
         both configurations, prefix all UOM set names with "By the" (for
         example, "By the Barrel"); otherwise, the set may not appear in the
@@ -92048,16 +92048,16 @@ paths:
     get:
       summary: List all unit-of-measure sets
       description: >-
-        Lists all unit-of-measure sets. NOTE: QuickBooks Desktop does not
+        Lists all unit-of-measure sets. **NOTE**: QuickBooks Desktop does not
         support pagination for unit-of-measure sets; hence, there is no cursor
         parameter. Users typically have few unit-of-measure sets.
 
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled
         (either a single unit per item or multiple units per item).
 
 
-        **NOTE:** QuickBooks Desktop does not support pagination for
+        **NOTE**: QuickBooks Desktop does not support pagination for
         unit-of-measure sets; hence, there is no `cursor` parameter. Users
         typically have few unit-of-measure sets.
       security:
@@ -92425,7 +92425,7 @@ paths:
         Retrieves an unit-of-measure set by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific unit-of-measure
+        **IMPORTANT**: If you need to fetch multiple specific unit-of-measure
         sets by ID, use the list endpoint instead with the `ids` parameter. It
         accepts an array of IDs so you can batch the request into a single call,
         which is significantly faster.
@@ -93853,7 +93853,7 @@ paths:
         the amounts, memo, or line allocations that make up the credit.
 
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or
+        **NOTE**: If you include `expenseLines`, `itemLines`, or
         `itemGroupLines`, QuickBooks Desktop replaces each included line list
         with the array you send, so include unchanged lines you want to keep and
         use `id: "-1"` for new lines.
@@ -94195,9 +94195,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -94360,9 +94360,9 @@ paths:
                           unit-of-measure set with this field.
 
 
-                          IMPORTANT: Right after QuickBooks Desktop launches, it
-                          can briefly report an alternate `id` for a
-                          unit-of-measure set, so match on `fullName` when
+                          **IMPORTANT**: Right after QuickBooks Desktop
+                          launches, it can briefly report an alternate `id` for
+                          a unit-of-measure set, so match on `fullName` when
                           joining to the unit-of-measure sets list.
                         example: 80000001-1234567890
                         type: string
@@ -94493,7 +94493,7 @@ paths:
                                 unit-of-measure set with this field.
 
 
-                                IMPORTANT: Right after QuickBooks Desktop
+                                **IMPORTANT**: Right after QuickBooks Desktop
                                 launches, it can briefly report an alternate
                                 `id` for a unit-of-measure set, so match on
                                 `fullName` when joining to the unit-of-measure
@@ -94639,13 +94639,13 @@ paths:
         Retrieves a vendor credit by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific vendor credits by
+        **IMPORTANT**: If you need to fetch multiple specific vendor credits by
         ID, use the list endpoint instead with the `ids` parameter. It accepts
         an array of IDs so you can batch the request into a single call, which
         is significantly faster.
 
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
       security:
         - BearerAuth: []
       parameters:
@@ -97393,7 +97393,7 @@ paths:
         Retrieves a vendor by ID.
 
 
-        **IMPORTANT:** If you need to fetch multiple specific vendors by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific vendors by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -100018,9 +100018,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -100286,9 +100286,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -103183,9 +103183,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -103486,9 +103486,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -105672,7 +105672,7 @@ components:
       additionalProperties: false
       title: The Discount Item object
       x-conductor-object-type: item
-      summary: "A discount item applies a percentage or fixed amount reduction to the total or subtotal of the line directly above it. Items must be subtotaled first because discounts only affect the preceding line. Unlike discounts for early payments, which use standard-terms or date-driven-terms. Important: Never specify a quantity in a transaction when using a discount item."
+      summary: "A discount item applies a percentage or fixed amount reduction to the total or subtotal of the line directly above it. Items must be subtotaled first because discounts only affect the preceding line. Unlike discounts for early payments, which use standard-terms or date-driven-terms. **IMPORTANT**: Never specify a quantity in a transaction when using a discount item."
     qbd_employee:
       type: object
       properties:
@@ -106212,7 +106212,7 @@ components:
             on a U.S. company file).
 
 
-            **NOTE:** This `state` field stays enum-constrained when creating or
+            **NOTE**: This `state` field stays enum-constrained when creating or
             updating an employee, but we've seen QuickBooks return values
             outside its own enum in responses, so Conductor surfaces the raw
             QuickBooks string unchanged instead of enforcing the enum.
@@ -107069,9 +107069,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -107356,9 +107356,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -107844,9 +107844,9 @@ components:
             item, which consists of a base unit and related units.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Weight Units
@@ -108319,9 +108319,9 @@ components:
             consists of a base unit and related units.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Weight Units
@@ -108727,7 +108727,7 @@ components:
       additionalProperties: false
       title: The Inventory Site object
       x-conductor-object-type: other
-      summary: "An inventory site is a location where inventory is stored. For example, a company might have a warehouse, a stockroom, and a showroom, each of which is an inventory site. NOTE: Inventory sites require QuickBooks Enterprise with an Advanced Inventory subscription."
+      summary: "An inventory site is a location where inventory is stored. For example, a company might have a warehouse, a stockroom, and a showroom, each of which is an inventory site. **NOTE**: Inventory sites require QuickBooks Enterprise with an Advanced Inventory subscription."
     qbd_site_address:
       type: object
       properties:
@@ -109461,9 +109461,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -109764,9 +109764,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -109897,9 +109897,9 @@ components:
             consists of a base unit and related units.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Weight Units
@@ -111071,9 +111071,9 @@ components:
             which consists of a base unit and related units.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Weight Units
@@ -113486,9 +113486,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -113787,9 +113787,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -114101,7 +114101,7 @@ components:
       additionalProperties: false
       title: The Receive-Payment object
       x-conductor-object-type: transaction
-      summary: "A receive-payment records when a payment is received from a customer *not* at the time of sale. It can be used for one or more of these purposes: (1) record a customer's payment against one or more invoices, (2) set a discount (e.g., for early payment), or (3) set a credit (e.g., from returned merchandise). Note: If full payment is received at the time of sale, use a sales receipt instead."
+      summary: "A receive-payment records when a payment is received from a customer *not* at the time of sale. It can be used for one or more of these purposes: (1) record a customer's payment against one or more invoices, (2) set a discount (e.g., for early payment), or (3) set a credit (e.g., from returned merchandise). **NOTE**: If full payment is received at the time of sale, use a sales receipt instead."
     qbd_report:
       type: object
       properties:
@@ -115144,9 +115144,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -115451,9 +115451,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -116116,9 +116116,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -116425,9 +116425,9 @@ components:
             different unit-of-measure set with this field.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Volume Units
@@ -117272,9 +117272,9 @@ components:
             consists of a base unit and related units.
 
 
-            IMPORTANT: Right after QuickBooks Desktop launches, it can briefly
-            report an alternate `id` for a unit-of-measure set, so match on
-            `fullName` when joining to the unit-of-measure sets list.
+            **IMPORTANT**: Right after QuickBooks Desktop launches, it can
+            briefly report an alternate `id` for a unit-of-measure set, so match
+            on `fullName` when joining to the unit-of-measure sets list.
           example:
             id: 80000001-1234567890
             fullName: Weight Units
@@ -118315,7 +118315,7 @@ components:
         sales, and shipping.
 
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled
         (either a single unit per item or multiple units per item).
     qbd_base_unit:
       type: object
