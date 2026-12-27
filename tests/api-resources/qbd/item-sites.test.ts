@@ -50,4 +50,25 @@ describe('resource itemSites', () => {
       status: 'active',
     });
   });
+
+  test('count: only required params', async () => {
+    const responsePromise = conductor.qbd.itemSites.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('count: required and optional params', async () => {
+    const response = await conductor.qbd.itemSites.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+      itemIds: ['80000001-1234567890'],
+      itemType: 'inventory',
+      siteIds: ['80000001-1234567890'],
+      status: 'active',
+    });
+  });
 });
