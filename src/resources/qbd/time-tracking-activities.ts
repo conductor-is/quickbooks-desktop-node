@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
@@ -144,6 +145,29 @@ export class TimeTrackingActivities extends APIResource {
   ): APIPromise<TimeTrackingActivityDeleteResponse> {
     const { conductorEndUserId } = params;
     return this._client.delete(path`/quickbooks-desktop/time-tracking-activities/${id}`, {
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of time tracking activities that match your filters,
+   * without fetching the records themselves. It accepts only the list operation's
+   * filter parameters. Only paginated lists return `remainingCount`, the number of
+   * records left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count =
+   *   await conductor.qbd.timeTrackingActivities.count({
+   *     conductorEndUserId: 'end_usr_1234567abcdefg',
+   *   });
+   * ```
+   */
+  count(params: TimeTrackingActivityCountParams, options?: RequestOptions): APIPromise<QbdAPI.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/time-tracking-activities/count', {
+      query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -691,6 +715,73 @@ export interface TimeTrackingActivityDeleteParams {
   conductorEndUserId: string;
 }
 
+export interface TimeTrackingActivityCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for time tracking activities tracking the time of these
+   * employees, vendors, or persons on QuickBooks's "Other Names" list.
+   */
+  entityIds?: Array<string>;
+
+  /**
+   * Query param: Filter for time tracking activities whose `date` field is on or
+   * after this date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+   * specified day** in the local timezone of the end-user's computer (e.g.,
+   * `2025-01-01` → `2025-01-01T00:00:00`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateFrom?: string;
+
+  /**
+   * Query param: Filter for time tracking activities whose `date` field is on or
+   * before this date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+   * day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+   * `2025-01-01T23:59:59`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateTo?: string;
+
+  /**
+   * Query param: Filter for time tracking activities updated on or after this
+   * date/time. Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for time tracking activities updated on or before this
+   * date/time. Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export declare namespace TimeTrackingActivities {
   export {
     type TimeTrackingActivity as TimeTrackingActivity,
@@ -701,5 +792,6 @@ export declare namespace TimeTrackingActivities {
     type TimeTrackingActivityUpdateParams as TimeTrackingActivityUpdateParams,
     type TimeTrackingActivityListParams as TimeTrackingActivityListParams,
     type TimeTrackingActivityDeleteParams as TimeTrackingActivityDeleteParams,
+    type TimeTrackingActivityCountParams as TimeTrackingActivityCountParams,
   };
 }
