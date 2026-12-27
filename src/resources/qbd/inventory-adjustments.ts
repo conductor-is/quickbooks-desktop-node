@@ -1,7 +1,9 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
+import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
@@ -94,30 +96,33 @@ export class InventoryAdjustments extends APIResource {
   }
 
   /**
-   * Returns a list of inventory adjustments.
-   *
-   * **NOTE:** QuickBooks Desktop does not support pagination for inventory
-   * adjustments; hence, there is no `cursor` parameter. Users typically have few
-   * inventory adjustments.
+   * Returns a list of inventory adjustments. Use the `cursor` parameter to paginate
+   * through the results.
    *
    * @example
    * ```ts
-   * const inventoryAdjustments =
-   *   await conductor.qbd.inventoryAdjustments.list({
-   *     conductorEndUserId: 'end_usr_1234567abcdefg',
-   *   });
+   * // Automatically fetches more pages as needed.
+   * for await (const inventoryAdjustment of conductor.qbd.inventoryAdjustments.list(
+   *   { conductorEndUserId: 'end_usr_1234567abcdefg' },
+   * )) {
+   *   // ...
+   * }
    * ```
    */
   list(
     params: InventoryAdjustmentListParams,
     options?: RequestOptions,
-  ): APIPromise<InventoryAdjustmentListResponse> {
+  ): PagePromise<InventoryAdjustmentsCursorPage, InventoryAdjustment> {
     const { conductorEndUserId, ...query } = params;
-    return this._client.get('/quickbooks-desktop/inventory-adjustments', {
-      query,
-      ...options,
-      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
-    });
+    return this._client.getAPIList(
+      '/quickbooks-desktop/inventory-adjustments',
+      CursorPage<InventoryAdjustment>,
+      {
+        query,
+        ...options,
+        headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+      },
+    );
   }
 
   /**
@@ -141,6 +146,29 @@ export class InventoryAdjustments extends APIResource {
   ): APIPromise<InventoryAdjustmentDeleteResponse> {
     const { conductorEndUserId } = params;
     return this._client.delete(path`/quickbooks-desktop/inventory-adjustments/${id}`, {
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of inventory adjustments that match your filters,
+   * without fetching the records themselves. It accepts only the list operation's
+   * filter parameters. Only paginated lists return `remainingCount`, the number of
+   * records left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count =
+   *   await conductor.qbd.inventoryAdjustments.count({
+   *     conductorEndUserId: 'end_usr_1234567abcdefg',
+   *   });
+   * ```
+   */
+  count(params: InventoryAdjustmentCountParams, options?: RequestOptions): APIPromise<QbdAPI.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/inventory-adjustments/count', {
+      query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -213,6 +241,8 @@ export class InventoryAdjustments extends APIResource {
     });
   }
 }
+
+export type InventoryAdjustmentsCursorPage = CursorPage<InventoryAdjustment>;
 
 export interface InventoryAdjustment {
   /**
@@ -538,23 +568,6 @@ export namespace InventoryAdjustment {
       fullName: string | null;
     }
   }
-}
-
-export interface InventoryAdjustmentListResponse {
-  /**
-   * The array of inventory adjustments.
-   */
-  data: Array<InventoryAdjustment>;
-
-  /**
-   * The type of object. This value is always `"list"`.
-   */
-  objectType: 'list';
-
-  /**
-   * The endpoint URL where this list can be accessed.
-   */
-  url: string;
 }
 
 export interface InventoryAdjustmentDeleteResponse {
@@ -1060,7 +1073,7 @@ export namespace InventoryAdjustmentUpdateParams {
   }
 }
 
-export interface InventoryAdjustmentListParams {
+export interface InventoryAdjustmentListParams extends CursorPageParams {
   /**
    * Header param: The ID of the End-User to receive this request.
    */
@@ -1107,17 +1120,6 @@ export interface InventoryAdjustmentListParams {
    * Query param: Filter for inventory adjustments containing these inventory items.
    */
   itemIds?: Array<string>;
-
-  /**
-   * Query param: The maximum number of objects to return.
-   *
-   * **IMPORTANT**: QuickBooks Desktop does not support cursor-based pagination for
-   * inventory adjustments, so this parameter only limits the response size.
-   *
-   * When this parameter is omitted, the endpoint returns all inventory adjustments
-   * without limit, unlike paginated endpoints which default to 150 records.
-   */
-  limit?: number;
 
   /**
    * Query param: Filter for inventory adjustments whose `refNumber` contains this
@@ -1243,6 +1245,131 @@ export interface InventoryAdjustmentDeleteParams {
   conductorEndUserId: string;
 }
 
+export interface InventoryAdjustmentCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for inventory adjustments associated with these accounts.
+   */
+  accountIds?: Array<string>;
+
+  /**
+   * Query param: Filter for inventory adjustments associated with these customers.
+   */
+  customerIds?: Array<string>;
+
+  /**
+   * Query param: Filter for inventory adjustments containing these inventory items.
+   */
+  itemIds?: Array<string>;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `refNumber` contains this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+   * or `refNumberEndsWith`.
+   */
+  refNumberContains?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `refNumber` ends with this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberStartsWith`.
+   */
+  refNumberEndsWith?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `refNumber` is greater than
+   * or equal to this value. If omitted, the range will begin with the first number
+   * of the list. Uses a numerical comparison for values that contain only digits;
+   * otherwise, uses a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberFrom?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `refNumber` starts with this
+   * substring.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+   * `refNumberEndsWith`.
+   */
+  refNumberStartsWith?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `refNumber` is less than or
+   * equal to this value. If omitted, the range will end with the last number of the
+   * list. Uses a numerical comparison for values that contain only digits;
+   * otherwise, uses a lexicographical comparison.
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+   * `refNumberStartsWith`, or `refNumberEndsWith`.
+   */
+  refNumberTo?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `date` field is on or after
+   * this date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+   * specified day** in the local timezone of the end-user's computer (e.g.,
+   * `2025-01-01` → `2025-01-01T00:00:00`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateFrom?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments whose `date` field is on or before
+   * this date, in ISO 8601 format (YYYY-MM-DD).
+   *
+   * **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+   * day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+   * `2025-01-01T23:59:59`).
+   *
+   * **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+   * `updatedBefore`.
+   */
+  transactionDateTo?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments updated on or after this
+   * date/time. Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedAfter?: string;
+
+  /**
+   * Query param: Filter for inventory adjustments updated on or before this
+   * date/time. Accepts the following ISO 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  updatedBefore?: string;
+}
+
 export interface InventoryAdjustmentSetCustomFieldsParams {
   /**
    * Body param: The custom field values to set or clear on the inventory adjustment
@@ -1294,14 +1421,15 @@ export interface InventoryAdjustmentVoidParams {
 export declare namespace InventoryAdjustments {
   export {
     type InventoryAdjustment as InventoryAdjustment,
-    type InventoryAdjustmentListResponse as InventoryAdjustmentListResponse,
     type InventoryAdjustmentDeleteResponse as InventoryAdjustmentDeleteResponse,
     type InventoryAdjustmentVoidResponse as InventoryAdjustmentVoidResponse,
+    type InventoryAdjustmentsCursorPage as InventoryAdjustmentsCursorPage,
     type InventoryAdjustmentCreateParams as InventoryAdjustmentCreateParams,
     type InventoryAdjustmentRetrieveParams as InventoryAdjustmentRetrieveParams,
     type InventoryAdjustmentUpdateParams as InventoryAdjustmentUpdateParams,
     type InventoryAdjustmentListParams as InventoryAdjustmentListParams,
     type InventoryAdjustmentDeleteParams as InventoryAdjustmentDeleteParams,
+    type InventoryAdjustmentCountParams as InventoryAdjustmentCountParams,
     type InventoryAdjustmentSetCustomFieldsParams as InventoryAdjustmentSetCustomFieldsParams,
     type InventoryAdjustmentVoidParams as InventoryAdjustmentVoidParams,
   };

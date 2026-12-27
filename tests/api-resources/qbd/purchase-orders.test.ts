@@ -311,6 +311,37 @@ describe('resource purchaseOrders', () => {
     });
   });
 
+  test('count: only required params', async () => {
+    const responsePromise = conductor.qbd.purchaseOrders.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('count: required and optional params', async () => {
+    const response = await conductor.qbd.purchaseOrders.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+      accountIds: ['80000001-1234567890'],
+      currencyIds: ['80000001-1234567890'],
+      refNumberContains: 'PO-1234',
+      refNumberEndsWith: '1234',
+      refNumberFrom: 'PO-0001',
+      refNumberStartsWith: 'PO',
+      refNumberTo: 'PO-9999',
+      transactionDateFrom: '2025-01-01',
+      transactionDateTo: '2025-02-01',
+      updatedAfter: '2025-01-01T12:34:56+00:00',
+      updatedBefore: '2025-02-01T12:34:56+00:00',
+      vendorIds: ['80000001-1234567890'],
+    });
+  });
+
   test('setCustomFields: only required params', async () => {
     const responsePromise = conductor.qbd.purchaseOrders.setCustomFields('123ABC-1234567890', {
       conductorEndUserId: 'end_usr_1234567abcdefg',
