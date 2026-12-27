@@ -90,4 +90,31 @@ describe('resource unitOfMeasureSets', () => {
       updatedBefore: '2025-02-01T12:34:56+00:00',
     });
   });
+
+  test('count: only required params', async () => {
+    const responsePromise = conductor.qbd.unitOfMeasureSets.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('count: required and optional params', async () => {
+    const response = await conductor.qbd.unitOfMeasureSets.count({
+      conductorEndUserId: 'end_usr_1234567abcdefg',
+      nameContains: 'ABC',
+      nameEndsWith: 'ABC',
+      nameFrom: 'A',
+      nameStartsWith: 'ABC',
+      nameTo: 'Z',
+      status: 'active',
+      updatedAfter: '2025-01-01T12:34:56+00:00',
+      updatedBefore: '2025-02-01T12:34:56+00:00',
+    });
+  });
 });
