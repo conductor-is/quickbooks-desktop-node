@@ -32,7 +32,7 @@ export class CustomerTypes extends APIResource {
   /**
    * Retrieves a customer type by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific customer types by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific customer types by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -60,7 +60,7 @@ export class CustomerTypes extends APIResource {
   /**
    * Returns a list of customer types.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for customer types;
+   * **NOTE**: QuickBooks Desktop does not support pagination for customer types;
    * hence, there is no `cursor` parameter. Users typically have few customer types.
    *
    * @example

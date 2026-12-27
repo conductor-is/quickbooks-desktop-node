@@ -34,7 +34,7 @@ export class Currencies extends APIResource {
   /**
    * Retrieves a currency by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific currencies by ID, use the
+   * **IMPORTANT**: If you need to fetch multiple specific currencies by ID, use the
    * list endpoint instead with the `ids` parameter. It accepts an array of IDs so
    * you can batch the request into a single call, which is significantly faster.
    *
@@ -82,7 +82,7 @@ export class Currencies extends APIResource {
   /**
    * Returns a list of currencies.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for currencies; hence,
+   * **NOTE**: QuickBooks Desktop does not support pagination for currencies; hence,
    * there is no `cursor` parameter. Users typically have few currencies.
    *
    * @example

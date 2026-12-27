@@ -35,11 +35,11 @@ export class VendorCredits extends APIResource {
   /**
    * Retrieves a vendor credit by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific vendor credits by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific vendor credits by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
-   * NOTE: The response automatically includes any linked transactions.
+   * **NOTE**: The response automatically includes any linked transactions.
    *
    * @example
    * ```ts
@@ -67,7 +67,7 @@ export class VendorCredits extends APIResource {
    * Updates a vendor credit before you apply it to bills, letting you adjust the
    * amounts, memo, or line allocations that make up the credit.
    *
-   * **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+   * **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
    * QuickBooks Desktop replaces each included line list with the array you send, so
    * include unchanged lines you want to keep and use `id: "-1"` for new lines.
    *
@@ -732,7 +732,7 @@ export namespace VendorCredit {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -920,7 +920,7 @@ export namespace VendorCredit {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1113,7 +1113,7 @@ export namespace VendorCredit {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1190,7 +1190,7 @@ export namespace VendorCredit {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1317,7 +1317,7 @@ export namespace VendorCredit {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1510,7 +1510,7 @@ export namespace VendorCredit {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2563,7 +2563,7 @@ export namespace VendorCreditUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2696,7 +2696,7 @@ export namespace VendorCreditUpdateParams {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -2855,7 +2855,7 @@ export namespace VendorCreditUpdateParams {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */

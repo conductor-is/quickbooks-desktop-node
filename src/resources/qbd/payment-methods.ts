@@ -33,7 +33,7 @@ export class PaymentMethods extends APIResource {
   /**
    * Retrieves a payment method by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific payment methods by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific payment methods by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -61,7 +61,7 @@ export class PaymentMethods extends APIResource {
   /**
    * Returns a list of payment methods.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for payment methods;
+   * **NOTE**: QuickBooks Desktop does not support pagination for payment methods;
    * hence, there is no `cursor` parameter. Users typically have few payment methods.
    *
    * @example

@@ -33,11 +33,11 @@ export class Estimates extends APIResource {
   /**
    * Retrieves an estimate by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific estimates by ID, use the
+   * **IMPORTANT**: If you need to fetch multiple specific estimates by ID, use the
    * list endpoint instead with the `ids` parameter. It accepts an array of IDs so
    * you can batch the request into a single call, which is significantly faster.
    *
-   * NOTE: The response automatically includes any linked transactions.
+   * **NOTE**: The response automatically includes any linked transactions.
    *
    * @example
    * ```ts
@@ -59,7 +59,7 @@ export class Estimates extends APIResource {
   /**
    * Updates an existing estimate.
    *
-   * **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+   * **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
    * each included line list with the array you send, so include unchanged lines you
    * want to keep and use `id: "-1"` for new lines.
    *
@@ -681,7 +681,7 @@ export namespace Estimate {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -881,7 +881,7 @@ export namespace Estimate {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1057,7 +1057,7 @@ export namespace Estimate {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1114,7 +1114,7 @@ export namespace Estimate {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1246,7 +1246,7 @@ export namespace Estimate {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1422,7 +1422,7 @@ export namespace Estimate {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2663,7 +2663,7 @@ export namespace EstimateUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2797,7 +2797,7 @@ export namespace EstimateUpdateParams {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -2973,7 +2973,7 @@ export namespace EstimateUpdateParams {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */

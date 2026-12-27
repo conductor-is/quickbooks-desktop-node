@@ -10,11 +10,11 @@ export class DeletedTransactions extends APIResource {
   /**
    * Lists deleted transactions of the specified type(s) (e.g., invoice, bill,
    * estimate) in the last 90 days. Results are grouped by transaction type and
-   * ordered by actual delete time (ascending). NOTE: For deleted non-transaction
+   * ordered by actual delete time (ascending). **NOTE**: For deleted non-transaction
    * list-objects (e.g., customer, vendor, employee), see the deleted-list-objects
    * endpoint.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for deleted
+   * **NOTE**: QuickBooks Desktop does not support pagination for deleted
    * transactions; hence, there is no `cursor` parameter. Users typically have few
    * deleted transactions.
    *

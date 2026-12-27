@@ -38,7 +38,7 @@ export class ReceivePayments extends APIResource {
   /**
    * Retrieves a receive-payment by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific receive-payments by ID,
+   * **IMPORTANT**: If you need to fetch multiple specific receive-payments by ID,
    * use the list endpoint instead with the `ids` parameter. It accepts an array of
    * IDs so you can batch the request into a single call, which is significantly
    * faster.

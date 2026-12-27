@@ -32,7 +32,7 @@ export class StandardTerms extends APIResource {
   /**
    * Retrieves a standard term by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific standard terms by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific standard terms by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -60,7 +60,7 @@ export class StandardTerms extends APIResource {
   /**
    * Returns a list of standard terms.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for standard terms;
+   * **NOTE**: QuickBooks Desktop does not support pagination for standard terms;
    * hence, there is no `cursor` parameter. Users typically have few standard terms.
    *
    * @example

@@ -33,7 +33,7 @@ export class NonInventoryItems extends APIResource {
   /**
    * Retrieves a non-inventory item by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific non-inventory items by ID,
+   * **IMPORTANT**: If you need to fetch multiple specific non-inventory items by ID,
    * use the list endpoint instead with the `ids` parameter. It accepts an array of
    * IDs so you can batch the request into a single call, which is significantly
    * faster.
@@ -333,7 +333,7 @@ export interface NonInventoryItem {
    * The unit-of-measure set associated with this non-inventory item, which consists
    * of a base unit and related units.
    *
-   * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+   * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
    * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
    * the unit-of-measure sets list.
    */
@@ -647,7 +647,7 @@ export namespace NonInventoryItem {
    * The unit-of-measure set associated with this non-inventory item, which consists
    * of a base unit and related units.
    *
-   * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+   * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
    * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
    * the unit-of-measure sets list.
    */
@@ -772,7 +772,7 @@ export interface NonInventoryItemCreateParams {
    * Body param: The unit-of-measure set associated with this non-inventory item,
    * which consists of a base unit and related units.
    *
-   * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+   * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
    * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
    * the unit-of-measure sets list.
    */
@@ -961,7 +961,7 @@ export interface NonInventoryItemUpdateParams {
    * with an error; hence, this field is equivalent to accepting the warning prompt
    * in the QuickBooks UI.
    *
-   * NOTE: Changing the base unit requires you to update the item's
+   * **NOTE**: Changing the base unit requires you to update the item's
    * quantities-on-hand and cost to reflect the new unit; otherwise, these values
    * will be inaccurate. Alternatively, consider creating a new item with the desired
    * unit-of-measure set and deactivating the old item.
@@ -1044,7 +1044,7 @@ export interface NonInventoryItemUpdateParams {
    * Body param: The unit-of-measure set associated with this non-inventory item,
    * which consists of a base unit and related units.
    *
-   * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+   * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
    * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
    * the unit-of-measure sets list.
    */

@@ -36,7 +36,7 @@ export class DateDrivenTerms extends APIResource {
   /**
    * Retrieves a date-driven term by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific date-driven terms by ID,
+   * **IMPORTANT**: If you need to fetch multiple specific date-driven terms by ID,
    * use the list endpoint instead with the `ids` parameter. It accepts an array of
    * IDs so you can batch the request into a single call, which is significantly
    * faster.
@@ -65,7 +65,7 @@ export class DateDrivenTerms extends APIResource {
   /**
    * Returns a list of date-driven terms.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for date-driven terms;
+   * **NOTE**: QuickBooks Desktop does not support pagination for date-driven terms;
    * hence, there is no `cursor` parameter. Users typically have few date-driven
    * terms.
    *

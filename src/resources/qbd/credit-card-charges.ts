@@ -34,7 +34,7 @@ export class CreditCardCharges extends APIResource {
   /**
    * Retrieves a credit card charge by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific credit card charges by ID,
+   * **IMPORTANT**: If you need to fetch multiple specific credit card charges by ID,
    * use the list endpoint instead with the `ids` parameter. It accepts an array of
    * IDs so you can batch the request into a single call, which is significantly
    * faster.
@@ -66,7 +66,7 @@ export class CreditCardCharges extends APIResource {
    * account, payee, memo, transaction date, and expense or item lines. The total is
    * recalculated from the line details.
    *
-   * **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+   * **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
    * QuickBooks Desktop replaces each included line list with the array you send, so
    * include unchanged lines you want to keep and use `id: "-1"` for new lines.
    *
@@ -731,7 +731,7 @@ export namespace CreditCardCharge {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -919,7 +919,7 @@ export namespace CreditCardCharge {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1112,7 +1112,7 @@ export namespace CreditCardCharge {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1189,7 +1189,7 @@ export namespace CreditCardCharge {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1316,7 +1316,7 @@ export namespace CreditCardCharge {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1509,7 +1509,7 @@ export namespace CreditCardCharge {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2466,7 +2466,7 @@ export namespace CreditCardChargeUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2599,7 +2599,7 @@ export namespace CreditCardChargeUpdateParams {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -2758,7 +2758,7 @@ export namespace CreditCardChargeUpdateParams {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
