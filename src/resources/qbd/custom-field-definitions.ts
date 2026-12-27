@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -116,6 +117,29 @@ export class CustomFieldDefinitions extends APIResource {
     const { conductorEndUserId, ownerId } = params;
     return this._client.delete(path`/quickbooks-desktop/custom-field-definitions/${id}`, {
       query: { ownerId },
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of custom field definitions that match your filters,
+   * without fetching the records themselves. It accepts only the list operation's
+   * filter parameters. Only paginated lists return `remainingCount`, the number of
+   * records left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count =
+   *   await conductor.qbd.customFieldDefinitions.count({
+   *     conductorEndUserId: 'end_usr_1234567abcdefg',
+   *   });
+   * ```
+   */
+  count(params: CustomFieldDefinitionCountParams, options?: RequestOptions): APIPromise<QbdAPI.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/custom-field-definitions/count', {
+      query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
     });
@@ -469,6 +493,22 @@ export interface CustomFieldDefinitionDeleteParams {
   ownerId?: string;
 }
 
+export interface CustomFieldDefinitionCountParams {
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: The owners whose custom field definitions to return. Defaults to
+   * `["0"]`, the owner of public custom fields, which QuickBooks users define and
+   * see. To get an application's private custom fields, add its owner ID, a GUID in
+   * braces. Only the owners you list are returned, so keep `"0"` in the list to also
+   * get the public ones.
+   */
+  ownerIds?: Array<string>;
+}
+
 export declare namespace CustomFieldDefinitions {
   export {
     type CustomFieldDefinition as CustomFieldDefinition,
@@ -478,5 +518,6 @@ export declare namespace CustomFieldDefinitions {
     type CustomFieldDefinitionUpdateParams as CustomFieldDefinitionUpdateParams,
     type CustomFieldDefinitionListParams as CustomFieldDefinitionListParams,
     type CustomFieldDefinitionDeleteParams as CustomFieldDefinitionDeleteParams,
+    type CustomFieldDefinitionCountParams as CustomFieldDefinitionCountParams,
   };
 }

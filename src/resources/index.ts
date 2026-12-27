@@ -10,4 +10,4 @@ export {
   type EndUserCreateParams,
   type EndUserPassthroughParams,
 } from './end-users';
-export { Qbd, type QbdHealthCheckResponse, type QbdHealthCheckParams } from './qbd/qbd';
+export { Qbd, type Count, type QbdHealthCheckResponse, type QbdHealthCheckParams } from './qbd/qbd';
