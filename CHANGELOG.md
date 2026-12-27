@@ -1,5 +1,25 @@
 # Changelog
 
+## [16.5.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.4.1...v16.5.0) (2026-12-27)
+
+
+### Features
+
+* **api:** count the records that match a list's filters ([6dc1464](https://github.com/conductor-is/quickbooks-desktop-node/commit/6dc1464a261dcd728423843c2bb529576534f39a))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([b1671f7](https://github.com/conductor-is/quickbooks-desktop-node/commit/b1671f7194e5e872a90a1a59fb0e66e7008f16cf))
+* **api:** update documented OpenAPI spec for download ([73e60de](https://github.com/conductor-is/quickbooks-desktop-node/commit/73e60de98ada34716ee7cf279a86267180f46614))
+* **api:** update documented OpenAPI spec for download ([a47f151](https://github.com/conductor-is/quickbooks-desktop-node/commit/a47f15186d78a40e969c9d07a28dc76a1e7b9ab1))
+
+
+### Documentation
+
+* **qbd:** bold every NOTE and IMPORTANT prefix the same way ([6033b8d](https://github.com/conductor-is/quickbooks-desktop-node/commit/6033b8dfb5d9e9f759ce39be7d1d16f0b9239a5a))
+* **qbd:** complete the early payment sentence on discount items ([71879ae](https://github.com/conductor-is/quickbooks-desktop-node/commit/71879ae92d6cba29d539cf8a801a06a409254399))
+
 ## [16.4.1](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.4.0...v16.4.1) (2026-12-25)
 
 
