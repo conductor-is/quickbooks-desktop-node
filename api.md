@@ -437,7 +437,6 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/qbd/inventory-adjustments.ts">InventoryAdjustment</a></code>
-- <code><a href="./src/resources/qbd/inventory-adjustments.ts">InventoryAdjustmentListResponse</a></code>
 - <code><a href="./src/resources/qbd/inventory-adjustments.ts">InventoryAdjustmentDeleteResponse</a></code>
 - <code><a href="./src/resources/qbd/inventory-adjustments.ts">InventoryAdjustmentVoidResponse</a></code>
 
@@ -446,7 +445,7 @@ Methods:
 - <code title="post /quickbooks-desktop/inventory-adjustments">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">create</a>({ ...params }) -> InventoryAdjustment</code>
 - <code title="get /quickbooks-desktop/inventory-adjustments/{id}">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">retrieve</a>(id, { ...params }) -> InventoryAdjustment</code>
 - <code title="post /quickbooks-desktop/inventory-adjustments/{id}">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">update</a>(id, { ...params }) -> InventoryAdjustment</code>
-- <code title="get /quickbooks-desktop/inventory-adjustments">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">list</a>({ ...params }) -> InventoryAdjustmentListResponse</code>
+- <code title="get /quickbooks-desktop/inventory-adjustments">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">list</a>({ ...params }) -> InventoryAdjustmentsCursorPage</code>
 - <code title="delete /quickbooks-desktop/inventory-adjustments/{id}">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">delete</a>(id, { ...params }) -> InventoryAdjustmentDeleteResponse</code>
 - <code title="get /quickbooks-desktop/inventory-adjustments/count">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">count</a>({ ...params }) -> Count</code>
 - <code title="post /quickbooks-desktop/inventory-adjustments/{id}/set-custom-fields">client.qbd.inventoryAdjustments.<a href="./src/resources/qbd/inventory-adjustments.ts">setCustomFields</a>(id, { ...params }) -> InventoryAdjustment</code>
