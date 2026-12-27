@@ -465,6 +465,48 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/accounts/count',
+    httpMethod: 'get',
+    summary: 'Count accounts',
+    description:
+      "Returns the total number of accounts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.accounts > (method) count',
+    qualified: 'client.qbd.accounts.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountType?: string;',
+      'currencyIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.accounts.count(Conductor-End-User-Id: string, accountType?: string, currencyIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/accounts/count`\n\nReturns the total number of accounts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountType?: string`\n  Filter for accounts of this type.\n\n- `currencyIds?: string[]`\n  Filter for accounts in these currencies.\n\n- `nameContains?: string`\n  Filter for accounts whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for accounts whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for accounts whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for accounts whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for accounts whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for accounts that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for accounts updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for accounts updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.accounts.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.accounts.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.accounts.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.accounts.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.accounts.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/accounts/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/accounts/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -664,6 +706,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/bill-check-payments \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/bill-check-payments/count',
+    httpMethod: 'get',
+    summary: 'Count bill check payments',
+    description:
+      "Returns the total number of bill check payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.bill_check_payments > (method) count',
+    qualified: 'client.qbd.billCheckPayments.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.billCheckPayments.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/bill-check-payments/count`\n\nReturns the total number of bill check payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for bill check payments associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for bill check payments in these currencies.\n\n- `refNumberContains?: string`\n  Filter for bill check payments whose `refNumber` contains this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for bill check payments whose `refNumber` ends with this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for bill check payments whose `refNumber` is greater than or equal to this value. (For checks, this field is the check number.) If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for bill check payments whose `refNumber` starts with this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for bill check payments whose `refNumber` is less than or equal to this value. (For checks, this field is the check number.) If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for bill check payments whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for bill check payments whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for bill check payments updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for bill check payments updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for bill check payments sent to these vendors. These are the vendors who sent the bills paid by these checks.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.billCheckPayments.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.billCheckPayments.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.billCheckPayments.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.bill_check_payments.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.bill_check_payments.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/bill-check-payments/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -884,6 +970,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/bill-credit-card-payments \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/bill-credit-card-payments/count',
+    httpMethod: 'get',
+    summary: 'Count bill credit card payments',
+    description:
+      "Returns the total number of bill credit card payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.bill_credit_card_payments > (method) count',
+    qualified: 'client.qbd.billCreditCardPayments.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.billCreditCardPayments.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/bill-credit-card-payments/count`\n\nReturns the total number of bill credit card payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for bill credit card payments associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for bill credit card payments in these currencies.\n\n- `refNumberContains?: string`\n  Filter for bill credit card payments whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for bill credit card payments whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for bill credit card payments whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for bill credit card payments whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for bill credit card payments whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for bill credit card payments whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for bill credit card payments whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for bill credit card payments updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for bill credit card payments updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for bill credit card payments sent to these vendors. These are the vendors who sent the bills paid by these credit card payments.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.billCreditCardPayments.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.billCreditCardPayments.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.billCreditCardPayments.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.bill_credit_card_payments.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.bill_credit_card_payments.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/bill-credit-card-payments/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -1166,6 +1296,51 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/bills/count',
+    httpMethod: 'get',
+    summary: 'Count bills',
+    description:
+      "Returns the total number of bills that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.bills > (method) count',
+    qualified: 'client.qbd.bills.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      "paymentStatus?: 'all' | 'paid' | 'not_paid';",
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.bills.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], paymentStatus?: 'all' | 'paid' | 'not_paid', refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/bills/count`\n\nReturns the total number of bills that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for bills associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for bills in these currencies.\n\n- `paymentStatus?: 'all' | 'paid' | 'not_paid'`\n  Filter for bills that are paid, not paid, or both.\n\n- `refNumberContains?: string`\n  Filter for bills whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for bills whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for bills whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for bills whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for bills whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for bills whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for bills whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for bills updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for bills updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for bills received from these vendors.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.bills.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.bills.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.bills.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.bills.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.bills.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/bills/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/bills/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -1295,6 +1470,42 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/bills-to-pay \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/bills-to-pay/count',
+    httpMethod: 'get',
+    summary: 'Count bills to pay',
+    description:
+      "Returns the total number of bills to pay that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.bills_to_pay > (method) count',
+    qualified: 'client.qbd.billsToPay.count',
+    params: [
+      'vendorId: string;',
+      'Conductor-End-User-Id: string;',
+      'currencyIds?: string[];',
+      'dueDate?: string;',
+      'payablesAccountId?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.billsToPay.count(vendorId: string, Conductor-End-User-Id: string, currencyIds?: string[], dueDate?: string, payablesAccountId?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/bills-to-pay/count`\n\nReturns the total number of bills to pay that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `vendorId: string`\n  The vendor whose open bills and available credits should be returned.\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `currencyIds?: string[]`\n  Filter for open bills and available credits in these currencies.\n\n- `dueDate?: string`\n  Filter the bill branch to open bills due on or before this date, in ISO 8601 format (YYYY-MM-DD). If omitted, QuickBooks Desktop returns open bills from all due dates. Available credits can still be returned because credits do not have a due date.\n\n- `payablesAccountId?: string`\n  Filter for open bills and available credits assigned to this Accounts-Payable account. If omitted, QuickBooks Desktop uses the default A/P account configured in the company file.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.billsToPay.count({ vendorId: '80000001-1234567890', conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.billsToPay.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.billsToPay.count({\n  vendorId: '80000001-1234567890',\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.bills_to_pay.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.bills_to_pay.count(\n    vendor_id="80000001-1234567890",\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/bills-to-pay/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -1466,6 +1677,49 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/build-assemblies \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/build-assemblies/count',
+    httpMethod: 'get',
+    summary: 'Count build assemblies',
+    description:
+      "Returns the total number of build assemblies that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.build_assemblies > (method) count',
+    qualified: 'client.qbd.buildAssemblies.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'itemIds?: string[];',
+      "pendingStatus?: 'all' | 'not_pending' | 'pending';",
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.buildAssemblies.count(Conductor-End-User-Id: string, itemIds?: string[], pendingStatus?: 'all' | 'not_pending' | 'pending', refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/build-assemblies/count`\n\nReturns the total number of build assemblies that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `itemIds?: string[]`\n  Filter for build assemblies containing these items.\n\n- `pendingStatus?: 'all' | 'not_pending' | 'pending'`\n  Filter for build assemblies that are pending, not pending, or both.\n\n- `refNumberContains?: string`\n  Filter for build assemblies whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for build assemblies whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for build assemblies whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for build assemblies whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for build assemblies whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for build assemblies whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for build assemblies whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for build assemblies updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for build assemblies updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.buildAssemblies.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.buildAssemblies.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.buildAssemblies.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.build_assemblies.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.build_assemblies.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/build-assemblies/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -1714,6 +1968,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/checks/count',
+    httpMethod: 'get',
+    summary: 'Count checks',
+    description:
+      "Returns the total number of checks that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.checks > (method) count',
+    qualified: 'client.qbd.checks.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'payeeIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.checks.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], payeeIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/checks/count`\n\nReturns the total number of checks that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for checks associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for checks in these currencies.\n\n- `payeeIds?: string[]`\n  Filter for checks addressed to these payees. These are the people or companies who will receive these checks.\n\n- `refNumberContains?: string`\n  Filter for checks whose `refNumber` contains this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for checks whose `refNumber` ends with this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for checks whose `refNumber` is greater than or equal to this value. (For checks, this field is the check number.) If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for checks whose `refNumber` starts with this substring. (For checks, this field is the check number.)\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for checks whose `refNumber` is less than or equal to this value. (For checks, this field is the check number.) If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for checks whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for checks whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for checks updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for checks updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.checks.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.checks.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.checks.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.checks.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.checks.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/checks/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/checks/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -1953,6 +2251,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/classes/count',
+    httpMethod: 'get',
+    summary: 'Count classes',
+    description:
+      "Returns the total number of classes that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.classes > (method) count',
+    qualified: 'client.qbd.classes.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.classes.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/classes/count`\n\nReturns the total number of classes that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for classes whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for classes whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for classes whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for classes whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for classes whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for classes that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for classes updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for classes updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.classes.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.classes.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.classes.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.classes.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.classes.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/classes/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'retrieve',
     endpoint: '/quickbooks-desktop/company',
     httpMethod: 'get',
@@ -2152,6 +2490,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/credit-card-charges \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/credit-card-charges/count',
+    httpMethod: 'get',
+    summary: 'Count credit card charges',
+    description:
+      "Returns the total number of credit card charges that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.credit_card_charges > (method) count',
+    qualified: 'client.qbd.creditCardCharges.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'payeeIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.creditCardCharges.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], payeeIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/credit-card-charges/count`\n\nReturns the total number of credit card charges that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for credit card charges associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for credit card charges in these currencies.\n\n- `payeeIds?: string[]`\n  Filter for credit card charges paid to these payees. These are the vendors or companies from whom merchandise or services were purchased for these credit card charges.\n\n- `refNumberContains?: string`\n  Filter for credit card charges whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for credit card charges whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for credit card charges whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for credit card charges whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for credit card charges whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for credit card charges whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for credit card charges whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for credit card charges updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for credit card charges updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.creditCardCharges.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.creditCardCharges.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.creditCardCharges.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.credit_card_charges.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.credit_card_charges.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/credit-card-charges/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -2425,6 +2807,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/credit-card-credits/count',
+    httpMethod: 'get',
+    summary: 'Count credit card credits',
+    description:
+      "Returns the total number of credit card credits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.credit_card_credits > (method) count',
+    qualified: 'client.qbd.creditCardCredits.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'payeeIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.creditCardCredits.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], payeeIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/credit-card-credits/count`\n\nReturns the total number of credit card credits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for credit card credits associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for credit card credits in these currencies.\n\n- `payeeIds?: string[]`\n  Filter for credit card credits received from these payees. These are the vendors or companies from whom these credit card credits were received.\n\n- `refNumberContains?: string`\n  Filter for credit card credits whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for credit card credits whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for credit card credits whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for credit card credits whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for credit card credits whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for credit card credits whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for credit card credits whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for credit card credits updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for credit card credits updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.creditCardCredits.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.creditCardCredits.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.creditCardCredits.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.credit_card_credits.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.credit_card_credits.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/credit-card-credits/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/credit-card-credits/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -2645,6 +3071,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/credit-card-refunds \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/credit-card-refunds/count',
+    httpMethod: 'get',
+    summary: 'Count credit card refunds',
+    description:
+      "Returns the total number of credit card refunds that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.credit_card_refunds > (method) count',
+    qualified: 'client.qbd.creditCardRefunds.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.creditCardRefunds.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/credit-card-refunds/count`\n\nReturns the total number of credit card refunds that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for credit card refunds associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for credit card refunds in these currencies.\n\n- `customerIds?: string[]`\n  Filter for credit card refunds refunded to these customers.\n\n- `refNumberContains?: string`\n  Filter for credit card refunds whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for credit card refunds whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for credit card refunds whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for credit card refunds whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for credit card refunds whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for credit card refunds whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for credit card refunds whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for credit card refunds updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for credit card refunds updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.creditCardRefunds.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.creditCardRefunds.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.creditCardRefunds.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.credit_card_refunds.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.credit_card_refunds.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/credit-card-refunds/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -2948,6 +3418,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/credit-memos/count',
+    httpMethod: 'get',
+    summary: 'Count credit memos',
+    description:
+      "Returns the total number of credit memos that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.credit_memos > (method) count',
+    qualified: 'client.qbd.creditMemos.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.creditMemos.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/credit-memos/count`\n\nReturns the total number of credit memos that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for credit memos associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for credit memos in these currencies.\n\n- `customerIds?: string[]`\n  Filter for credit memos created for these customers. These are the customers who are owed money.\n\n- `refNumberContains?: string`\n  Filter for credit memos whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for credit memos whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for credit memos whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for credit memos whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for credit memos whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for credit memos whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for credit memos whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for credit memos updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for credit memos updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.creditMemos.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.creditMemos.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.creditMemos.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.credit_memos.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.credit_memos.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/credit-memos/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/credit-memos/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -3196,6 +3710,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/currencies/count',
+    httpMethod: 'get',
+    summary: 'Count currencies',
+    description:
+      "Returns the total number of currencies that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.currencies > (method) count',
+    qualified: 'client.qbd.currencies.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.currencies.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/currencies/count`\n\nReturns the total number of currencies that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for currencies whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for currencies whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for currencies whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for currencies whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for currencies whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for currencies that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for currencies updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for currencies updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.currencies.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.currencies.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.currencies.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.currencies.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.currencies.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/currencies/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'create',
     endpoint: '/quickbooks-desktop/custom-field-definitions',
     httpMethod: 'post',
@@ -3298,6 +3852,36 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/custom-field-definitions \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/custom-field-definitions/count',
+    httpMethod: 'get',
+    summary: 'Count custom field definitions',
+    description:
+      "Returns the total number of custom field definitions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.custom_field_definitions > (method) count',
+    qualified: 'client.qbd.customFieldDefinitions.count',
+    params: ['Conductor-End-User-Id: string;', 'ownerIds?: string[];'],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.customFieldDefinitions.count(Conductor-End-User-Id: string, ownerIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/custom-field-definitions/count`\n\nReturns the total number of custom field definitions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `ownerIds?: string[]`\n  The owners whose custom field definitions to return. Defaults to `[\"0\"]`, the owner of public custom fields, which QuickBooks users define and see. To get an application's private custom fields, add its owner ID, a GUID in braces. Only the owners you list are returned, so keep `\"0\"` in the list to also get the public ones.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.customFieldDefinitions.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.customFieldDefinitions.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.customFieldDefinitions.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.custom_field_definitions.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.custom_field_definitions.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/custom-field-definitions/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -3434,6 +4018,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/customer-types \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/customer-types/count',
+    httpMethod: 'get',
+    summary: 'Count customer types',
+    description:
+      "Returns the total number of customer types that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.customer_types > (method) count',
+    qualified: 'client.qbd.customerTypes.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.customerTypes.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/customer-types/count`\n\nReturns the total number of customer types that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for customer types whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for customer types whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for customer types whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for customer types whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for customer types whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for customer types that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for customer types updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for customer types updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.customerTypes.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.customerTypes.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.customerTypes.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.customer_types.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.customer_types.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/customer-types/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -3678,6 +4302,53 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/customers/count',
+    httpMethod: 'get',
+    summary: 'Count customers',
+    description:
+      "Returns the total number of customers that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.customers > (method) count',
+    qualified: 'client.qbd.customers.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'currencyIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'totalBalance?: string;',
+      'totalBalanceGreaterThan?: string;',
+      'totalBalanceGreaterThanOrEqualTo?: string;',
+      'totalBalanceLessThan?: string;',
+      'totalBalanceLessThanOrEqualTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.customers.count(Conductor-End-User-Id: string, classIds?: string[], currencyIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', totalBalance?: string, totalBalanceGreaterThan?: string, totalBalanceGreaterThanOrEqualTo?: string, totalBalanceLessThan?: string, totalBalanceLessThanOrEqualTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/customers/count`\n\nReturns the total number of customers that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for customers of these classes. A class is a way end-users can categorize customers in QuickBooks.\n\n- `currencyIds?: string[]`\n  Filter for customers in these currencies.\n\n- `nameContains?: string`\n  Filter for customers whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for customers whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for customers whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for customers whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for customers whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for customers that are active, inactive, or both.\n\n- `totalBalance?: string`\n  Filter for customers whose `totalBalance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceGreaterThan?: string`\n  Filter for customers whose `totalBalance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceGreaterThanOrEqualTo?: string`\n  Filter for customers whose `totalBalance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceLessThan?: string`\n  Filter for customers whose `totalBalance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceLessThanOrEqualTo?: string`\n  Filter for customers whose `totalBalance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `updatedAfter?: string`\n  Filter for customers updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for customers updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.customers.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.customers.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.customers.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.customers.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.customers.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/customers/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/customers/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -3826,6 +4497,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/date-driven-terms/count',
+    httpMethod: 'get',
+    summary: 'Count date-driven terms',
+    description:
+      "Returns the total number of date-driven terms that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.date_driven_terms > (method) count',
+    qualified: 'client.qbd.dateDrivenTerms.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.dateDrivenTerms.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/date-driven-terms/count`\n\nReturns the total number of date-driven terms that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for date-driven terms whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for date-driven terms whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for date-driven terms whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for date-driven terms whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for date-driven terms whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for date-driven terms that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for date-driven terms updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for date-driven terms updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.dateDrivenTerms.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.dateDrivenTerms.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.dateDrivenTerms.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.date_driven_terms.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.date_driven_terms.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/date-driven-terms/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'list',
     endpoint: '/quickbooks-desktop/deleted-list-objects',
     httpMethod: 'get',
@@ -3862,6 +4573,41 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/deleted-list-objects/count',
+    httpMethod: 'get',
+    summary: 'Count deleted list-objects',
+    description:
+      "Returns the total number of deleted list-objects that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.deleted_list_objects > (method) count',
+    qualified: 'client.qbd.deletedListObjects.count',
+    params: [
+      'objectTypes: string[];',
+      'Conductor-End-User-Id: string;',
+      'deletedAfter?: string;',
+      'deletedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.deletedListObjects.count(objectTypes: string[], Conductor-End-User-Id: string, deletedAfter?: string, deletedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/deleted-list-objects/count`\n\nReturns the total number of deleted list-objects that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `objectTypes: string[]`\n  Filter for deleted list-objects by their list-object type(s).\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `deletedAfter?: string`\n  Filter for deleted list-objects deleted on or after this date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `deletedBefore?: string`\n  Filter for deleted list-objects deleted on or before this date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.deletedListObjects.count({ objectTypes: ['customer'], conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.deletedListObjects.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.deletedListObjects.count({\n  objectTypes: ['customer'],\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.deleted_list_objects.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.deleted_list_objects.count(\n    object_types=["customer"],\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/deleted-list-objects/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'list',
     endpoint: '/quickbooks-desktop/deleted-transactions',
     httpMethod: 'get',
@@ -3894,6 +4640,41 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/deleted-transactions \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/deleted-transactions/count',
+    httpMethod: 'get',
+    summary: 'Count deleted transactions',
+    description:
+      "Returns the total number of deleted transactions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.deleted_transactions > (method) count',
+    qualified: 'client.qbd.deletedTransactions.count',
+    params: [
+      'transactionTypes: string[];',
+      'Conductor-End-User-Id: string;',
+      'deletedAfter?: string;',
+      'deletedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.deletedTransactions.count(transactionTypes: string[], Conductor-End-User-Id: string, deletedAfter?: string, deletedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/deleted-transactions/count`\n\nReturns the total number of deleted transactions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `transactionTypes: string[]`\n  Filter for deleted transactions by their transaction type(s).\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `deletedAfter?: string`\n  Filter for deleted transactions deleted on or after this date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `deletedBefore?: string`\n  Filter for deleted transactions deleted on or before this date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.deletedTransactions.count({ transactionTypes: ['invoice'], conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.deletedTransactions.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.deletedTransactions.count({\n  transactionTypes: ['invoice'],\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.deleted_transactions.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.deleted_transactions.count(\n    transaction_types=["invoice"],\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/deleted-transactions/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -4052,6 +4833,45 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/deposits \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/deposits/count',
+    httpMethod: 'get',
+    summary: 'Count deposits',
+    description:
+      "Returns the total number of deposits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.deposits > (method) count',
+    qualified: 'client.qbd.deposits.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'entityIds?: string[];',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.deposits.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], entityIds?: string[], transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/deposits/count`\n\nReturns the total number of deposits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for deposits associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for deposits in these currencies.\n\n- `entityIds?: string[]`\n  Filter for deposits associated with these entities (customers, vendors, employees, etc.). These are the entities referenced on the deposit's manual lines.\n\n- `transactionDateFrom?: string`\n  Filter for deposits whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for deposits whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for deposits updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for deposits updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.deposits.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.deposits.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.deposits.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.deposits.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.deposits.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/deposits/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -4320,6 +5140,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/discount-items/count',
+    httpMethod: 'get',
+    summary: 'Count discount items',
+    description:
+      "Returns the total number of discount items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.discount_items > (method) count',
+    qualified: 'client.qbd.discountItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.discountItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/discount-items/count`\n\nReturns the total number of discount items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for discount items of these classes. A class is a way end-users can categorize discount items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for discount items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for discount items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for discount items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for discount items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for discount items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for discount items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for discount items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for discount items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.discountItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.discountItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.discountItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.discount_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.discount_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/discount-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/discount-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -4584,6 +5445,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/employees/count',
+    httpMethod: 'get',
+    summary: 'Count employees',
+    description:
+      "Returns the total number of employees that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.employees > (method) count',
+    qualified: 'client.qbd.employees.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.employees.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/employees/count`\n\nReturns the total number of employees that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for employees whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for employees whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for employees whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for employees whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for employees whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for employees that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for employees updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for employees updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.employees.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.employees.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.employees.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.employees.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.employees.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/employees/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/employees/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -4809,6 +5710,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/estimates \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/estimates/count',
+    httpMethod: 'get',
+    summary: 'Count estimates',
+    description:
+      "Returns the total number of estimates that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.estimates > (method) count',
+    qualified: 'client.qbd.estimates.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.estimates.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/estimates/count`\n\nReturns the total number of estimates that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for estimates associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for estimates in these currencies.\n\n- `customerIds?: string[]`\n  Filter for estimates created for these customers.\n\n- `refNumberContains?: string`\n  Filter for estimates whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for estimates whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for estimates whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for estimates whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for estimates whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for estimates whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for estimates whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for estimates updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for estimates updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.estimates.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.estimates.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.estimates.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.estimates.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.estimates.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/estimates/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -5041,6 +5986,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-adjustments \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/inventory-adjustments/count',
+    httpMethod: 'get',
+    summary: 'Count inventory adjustments',
+    description:
+      "Returns the total number of inventory adjustments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.inventory_adjustments > (method) count',
+    qualified: 'client.qbd.inventoryAdjustments.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'customerIds?: string[];',
+      'itemIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.inventoryAdjustments.count(Conductor-End-User-Id: string, accountIds?: string[], customerIds?: string[], itemIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/inventory-adjustments/count`\n\nReturns the total number of inventory adjustments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for inventory adjustments associated with these accounts.\n\n- `customerIds?: string[]`\n  Filter for inventory adjustments associated with these customers.\n\n- `itemIds?: string[]`\n  Filter for inventory adjustments containing these inventory items.\n\n- `refNumberContains?: string`\n  Filter for inventory adjustments whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for inventory adjustments whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for inventory adjustments whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for inventory adjustments whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for inventory adjustments whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for inventory adjustments whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for inventory adjustments whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for inventory adjustments updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for inventory adjustments updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.inventoryAdjustments.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.inventoryAdjustments.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.inventoryAdjustments.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.inventory_adjustments.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.inventory_adjustments.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-adjustments/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -5332,6 +6321,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/inventory-assembly-items/count',
+    httpMethod: 'get',
+    summary: 'Count inventory assembly items',
+    description:
+      "Returns the total number of inventory assembly items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.inventory_assembly_items > (method) count',
+    qualified: 'client.qbd.inventoryAssemblyItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.inventoryAssemblyItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/inventory-assembly-items/count`\n\nReturns the total number of inventory assembly items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for inventory assembly items of these classes. A class is a way end-users can categorize inventory assembly items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for inventory assembly items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for inventory assembly items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for inventory assembly items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for inventory assembly items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for inventory assembly items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for inventory assembly items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for inventory assembly items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for inventory assembly items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.inventoryAssemblyItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.inventoryAssemblyItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.inventoryAssemblyItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.inventory_assembly_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.inventory_assembly_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-assembly-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/inventory-assembly-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -5557,6 +6587,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/inventory-items/count',
+    httpMethod: 'get',
+    summary: 'Count inventory items',
+    description:
+      "Returns the total number of inventory items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.inventory_items > (method) count',
+    qualified: 'client.qbd.inventoryItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.inventoryItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/inventory-items/count`\n\nReturns the total number of inventory items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for inventory items of these classes. A class is a way end-users can categorize inventory items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for inventory items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for inventory items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for inventory items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for inventory items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for inventory items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for inventory items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for inventory items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for inventory items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.inventoryItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.inventoryItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.inventoryItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.inventory_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.inventory_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/inventory-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -5744,6 +6815,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-sites \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/inventory-sites/count',
+    httpMethod: 'get',
+    summary: 'Count inventory sites',
+    description:
+      "Returns the total number of inventory sites that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.inventory_sites > (method) count',
+    qualified: 'client.qbd.inventorySites.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.inventorySites.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/inventory-sites/count`\n\nReturns the total number of inventory sites that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for inventory sites whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for inventory sites whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for inventory sites whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for inventory sites whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for inventory sites whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for inventory sites that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for inventory sites updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for inventory sites updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.inventorySites.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.inventorySites.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.inventorySites.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.inventory_sites.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.inventory_sites.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/inventory-sites/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -5952,6 +7063,51 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/invoices \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/invoices/count',
+    httpMethod: 'get',
+    summary: 'Count invoices',
+    description:
+      "Returns the total number of invoices that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.invoices > (method) count',
+    qualified: 'client.qbd.invoices.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      "paymentStatus?: 'all' | 'paid' | 'not_paid';",
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.invoices.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], paymentStatus?: 'all' | 'paid' | 'not_paid', refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/invoices/count`\n\nReturns the total number of invoices that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for invoices associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for invoices in these currencies.\n\n- `customerIds?: string[]`\n  Filter for invoices created for these customers.\n\n- `paymentStatus?: 'all' | 'paid' | 'not_paid'`\n  Filter for invoices that are paid, not paid, or both.\n\n- `refNumberContains?: string`\n  Filter for invoices whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for invoices whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for invoices whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for invoices whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for invoices whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for invoices whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for invoices whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for invoices updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for invoices updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.invoices.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.invoices.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.invoices.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.invoices.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.invoices.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/invoices/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -6212,6 +7368,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/item-groups/count',
+    httpMethod: 'get',
+    summary: 'Count item groups',
+    description:
+      "Returns the total number of item groups that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.item_groups > (method) count',
+    qualified: 'client.qbd.itemGroups.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.itemGroups.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/item-groups/count`\n\nReturns the total number of item groups that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for item groups whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for item groups whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for item groups whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for item groups whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for item groups whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for item groups that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for item groups updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for item groups updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.itemGroups.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.itemGroups.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.itemGroups.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.item_groups.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.item_groups.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/item-groups/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/item-groups/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -6422,6 +7618,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/item-receipts/count',
+    httpMethod: 'get',
+    summary: 'Count item receipts',
+    description:
+      "Returns the total number of item receipts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.item_receipts > (method) count',
+    qualified: 'client.qbd.itemReceipts.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.itemReceipts.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/item-receipts/count`\n\nReturns the total number of item receipts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for item receipts associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for item receipts in these currencies.\n\n- `refNumberContains?: string`\n  Filter for item receipts whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for item receipts whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for item receipts whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for item receipts whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for item receipts whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for item receipts whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for item receipts whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for item receipts updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for item receipts updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for item receipts received from these vendors.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.itemReceipts.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.itemReceipts.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.itemReceipts.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.item_receipts.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.item_receipts.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/item-receipts/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/item-receipts/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -6589,6 +7829,42 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/item-sites/count',
+    httpMethod: 'get',
+    summary: 'Count item sites',
+    description:
+      "Returns the total number of item sites that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.item_sites > (method) count',
+    qualified: 'client.qbd.itemSites.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'itemIds?: string[];',
+      'itemType?: string;',
+      'siteIds?: string[];',
+      "status?: 'active' | 'all' | 'inactive';",
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.itemSites.count(Conductor-End-User-Id: string, itemIds?: string[], itemType?: string, siteIds?: string[], status?: 'active' | 'all' | 'inactive'): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/item-sites/count`\n\nReturns the total number of item sites that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `itemIds?: string[]`\n  Filter for item sites for these items.\n\n**NOTE**: If you use this parameter, you cannot also use `itemType`.\n\n- `itemType?: string`\n  Filter for item sites that match this item type.\n\n**NOTE**: If you use this parameter, you cannot also use `itemIds` or `siteIds`.\n\n- `siteIds?: string[]`\n  Filter for item sites at these sites. A site represents a physical location, such as a warehouse or store.\n\n**NOTE**: If you use this parameter, you cannot also use `itemType`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for item sites that are active, inactive, or both.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.itemSites.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.itemSites.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.itemSites.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.item_sites.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.item_sites.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/item-sites/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'create',
     endpoint: '/quickbooks-desktop/journal-entries',
     httpMethod: 'post',
@@ -6752,6 +8028,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/journal-entries \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/journal-entries/count',
+    httpMethod: 'get',
+    summary: 'Count journal entries',
+    description:
+      "Returns the total number of journal entries that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.journal_entries > (method) count',
+    qualified: 'client.qbd.journalEntries.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'entityIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.journalEntries.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], entityIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/journal-entries/count`\n\nReturns the total number of journal entries that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for journal entries associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for journal entries in these currencies.\n\n- `entityIds?: string[]`\n  Filter for journal entries associated with these entities (customers, vendors, employees, etc.).\n\n- `refNumberContains?: string`\n  Filter for journal entries whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for journal entries whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for journal entries whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for journal entries whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for journal entries whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for journal entries whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for journal entries whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for journal entries updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for journal entries updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.journalEntries.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.journalEntries.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.journalEntries.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.journal_entries.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.journal_entries.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/journal-entries/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -7019,6 +8339,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/non-inventory-items/count',
+    httpMethod: 'get',
+    summary: 'Count non-inventory items',
+    description:
+      "Returns the total number of non-inventory items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.non_inventory_items > (method) count',
+    qualified: 'client.qbd.nonInventoryItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.nonInventoryItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/non-inventory-items/count`\n\nReturns the total number of non-inventory items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for non-inventory items of these classes. A class is a way end-users can categorize non-inventory items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for non-inventory items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for non-inventory items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for non-inventory items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for non-inventory items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for non-inventory items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for non-inventory items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for non-inventory items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for non-inventory items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.nonInventoryItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.nonInventoryItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.nonInventoryItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.non_inventory_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.non_inventory_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/non-inventory-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/non-inventory-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -7211,6 +8572,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/other-charge-items \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/other-charge-items/count',
+    httpMethod: 'get',
+    summary: 'Count other charge items',
+    description:
+      "Returns the total number of other charge items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.other_charge_items > (method) count',
+    qualified: 'client.qbd.otherChargeItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.otherChargeItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/other-charge-items/count`\n\nReturns the total number of other charge items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for other charge items of these classes. A class is a way end-users can categorize other charge items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for other charge items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for other charge items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for other charge items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for other charge items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for other charge items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for other charge items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for other charge items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for other charge items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.otherChargeItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.otherChargeItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.otherChargeItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.other_charge_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.other_charge_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/other-charge-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -7425,6 +8827,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/other-names/count',
+    httpMethod: 'get',
+    summary: 'Count other-names',
+    description:
+      "Returns the total number of other-names that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.other_names > (method) count',
+    qualified: 'client.qbd.otherNames.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.otherNames.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/other-names/count`\n\nReturns the total number of other-names that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for other-names whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for other-names whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for other-names whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for other-names whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for other-names whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for other-names that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for other-names updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for other-names updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.otherNames.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.otherNames.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.otherNames.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.other_names.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.other_names.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/other-names/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/other-names/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -7571,6 +9013,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/payment-methods/count',
+    httpMethod: 'get',
+    summary: 'Count payment methods',
+    description:
+      "Returns the total number of payment methods that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.payment_methods > (method) count',
+    qualified: 'client.qbd.paymentMethods.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      'paymentMethodType?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.paymentMethods.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, paymentMethodType?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/payment-methods/count`\n\nReturns the total number of payment methods that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for payment methods whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for payment methods whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for payment methods whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for payment methods whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for payment methods whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `paymentMethodType?: string`\n  Filter for payment methods of this type.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for payment methods that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for payment methods updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for payment methods updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.paymentMethods.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.paymentMethods.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.paymentMethods.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.payment_methods.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.payment_methods.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/payment-methods/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'list',
     endpoint: '/quickbooks-desktop/payments-to-deposit',
     httpMethod: 'get',
@@ -7598,6 +9081,36 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/payments-to-deposit \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/payments-to-deposit/count',
+    httpMethod: 'get',
+    summary: 'Count payments to deposit',
+    description:
+      "Returns the total number of payments to deposit that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.payments_to_deposit > (method) count',
+    qualified: 'client.qbd.paymentsToDeposit.count',
+    params: ['Conductor-End-User-Id: string;'],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.paymentsToDeposit.count(Conductor-End-User-Id: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/payments-to-deposit/count`\n\nReturns the total number of payments to deposit that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.paymentsToDeposit.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.paymentsToDeposit.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.paymentsToDeposit.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.payments_to_deposit.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.payments_to_deposit.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/payments-to-deposit/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -7712,6 +9225,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/payroll-wage-items \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/payroll-wage-items/count',
+    httpMethod: 'get',
+    summary: 'Count payroll wage items',
+    description:
+      "Returns the total number of payroll wage items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.payroll_wage_items > (method) count',
+    qualified: 'client.qbd.payrollWageItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.payrollWageItems.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/payroll-wage-items/count`\n\nReturns the total number of payroll wage items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for payroll wage items whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for payroll wage items whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for payroll wage items whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for payroll wage items whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for payroll wage items whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for payroll wage items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for payroll wage items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for payroll wage items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.payrollWageItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.payrollWageItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.payrollWageItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.payroll_wage_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.payroll_wage_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/payroll-wage-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -7896,6 +9449,48 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/price-levels \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/price-levels/count',
+    httpMethod: 'get',
+    summary: 'Count price levels',
+    description:
+      "Returns the total number of price levels that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.price_levels > (method) count',
+    qualified: 'client.qbd.priceLevels.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'currencyIds?: string[];',
+      'itemId?: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.priceLevels.count(Conductor-End-User-Id: string, currencyIds?: string[], itemId?: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/price-levels/count`\n\nReturns the total number of price levels that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `currencyIds?: string[]`\n  Filter for price levels in these currencies.\n\n- `itemId?: string`\n  Filter for price levels containing this item. QuickBooks Desktop accepts only one item for this filter.\n\n- `nameContains?: string`\n  Filter for price levels whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for price levels whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for price levels whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for price levels whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for price levels whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for price levels that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for price levels updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for price levels updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.priceLevels.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.priceLevels.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.priceLevels.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.price_levels.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.price_levels.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/price-levels/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -8096,6 +9691,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/purchase-orders \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/purchase-orders/count',
+    httpMethod: 'get',
+    summary: 'Count purchase orders',
+    description:
+      "Returns the total number of purchase orders that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.purchase_orders > (method) count',
+    qualified: 'client.qbd.purchaseOrders.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.purchaseOrders.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/purchase-orders/count`\n\nReturns the total number of purchase orders that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for purchase orders associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for purchase orders in these currencies.\n\n- `refNumberContains?: string`\n  Filter for purchase orders whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for purchase orders whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for purchase orders whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for purchase orders whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for purchase orders whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for purchase orders whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for purchase orders whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for purchase orders updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for purchase orders updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for purchase orders sent to these vendors.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.purchaseOrders.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.purchaseOrders.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.purchaseOrders.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.purchase_orders.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.purchase_orders.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/purchase-orders/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -8336,6 +9975,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/receive-payments \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/receive-payments/count',
+    httpMethod: 'get',
+    summary: 'Count receive-payments',
+    description:
+      "Returns the total number of receive-payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.receive_payments > (method) count',
+    qualified: 'client.qbd.receivePayments.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.receivePayments.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/receive-payments/count`\n\nReturns the total number of receive-payments that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for receive-payments associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for receive-payments in these currencies.\n\n- `customerIds?: string[]`\n  Filter for receive-payments received from these customers.\n\n- `refNumberContains?: string`\n  Filter for receive-payments whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for receive-payments whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for receive-payments whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for receive-payments whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for receive-payments whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for receive-payments whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for receive-payments whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for receive-payments updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for receive-payments updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.receivePayments.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.receivePayments.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.receivePayments.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.receive_payments.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.receive_payments.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/receive-payments/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -9171,6 +10854,49 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-orders/count',
+    httpMethod: 'get',
+    summary: 'Count sales orders',
+    description:
+      "Returns the total number of sales orders that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_orders > (method) count',
+    qualified: 'client.qbd.salesOrders.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesOrders.count(Conductor-End-User-Id: string, currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-orders/count`\n\nReturns the total number of sales orders that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `currencyIds?: string[]`\n  Filter for sales orders in these currencies.\n\n- `customerIds?: string[]`\n  Filter for sales orders created for these customers.\n\n- `refNumberContains?: string`\n  Filter for sales orders whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for sales orders whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for sales orders whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for sales orders whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for sales orders whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for sales orders whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for sales orders whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for sales orders updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales orders updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesOrders.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesOrders.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesOrders.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_orders.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_orders.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-orders/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/sales-orders/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -9441,6 +11167,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-receipts/count',
+    httpMethod: 'get',
+    summary: 'Count sales receipts',
+    description:
+      "Returns the total number of sales receipts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_receipts > (method) count',
+    qualified: 'client.qbd.salesReceipts.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'customerIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesReceipts.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], customerIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-receipts/count`\n\nReturns the total number of sales receipts that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for sales receipts associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for sales receipts in these currencies.\n\n- `customerIds?: string[]`\n  Filter for sales receipts created for these customers.\n\n- `refNumberContains?: string`\n  Filter for sales receipts whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for sales receipts whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for sales receipts whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for sales receipts whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for sales receipts whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for sales receipts whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for sales receipts whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for sales receipts updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales receipts updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesReceipts.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesReceipts.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesReceipts.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_receipts.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_receipts.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-receipts/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/sales-receipts/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -9686,6 +11456,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-representatives/count',
+    httpMethod: 'get',
+    summary: 'Count sales representatives',
+    description:
+      "Returns the total number of sales representatives that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_representatives > (method) count',
+    qualified: 'client.qbd.salesRepresentatives.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesRepresentatives.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-representatives/count`\n\nReturns the total number of sales representatives that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for sales representatives whose `initial` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for sales representatives whose `initial` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for sales representatives whose `initial` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for sales representatives whose `initial` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for sales representatives whose `initial` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for sales representatives that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for sales representatives updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales representatives updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesRepresentatives.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesRepresentatives.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesRepresentatives.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_representatives.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_representatives.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-representatives/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'create',
     endpoint: '/quickbooks-desktop/sales-tax-codes',
     httpMethod: 'post',
@@ -9834,6 +11644,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-codes \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-tax-codes/count',
+    httpMethod: 'get',
+    summary: 'Count sales-tax codes',
+    description:
+      "Returns the total number of sales-tax codes that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_tax_codes > (method) count',
+    qualified: 'client.qbd.salesTaxCodes.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesTaxCodes.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-tax-codes/count`\n\nReturns the total number of sales-tax codes that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for sales-tax codes whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for sales-tax codes whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for sales-tax codes whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for sales-tax codes whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for sales-tax codes whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for sales-tax codes that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for sales-tax codes updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales-tax codes updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesTaxCodes.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesTaxCodes.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesTaxCodes.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_tax_codes.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_tax_codes.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-codes/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -9988,6 +11838,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-group-items \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-tax-group-items/count',
+    httpMethod: 'get',
+    summary: 'Count sales-tax group items',
+    description:
+      "Returns the total number of sales-tax group items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_tax_group_items > (method) count',
+    qualified: 'client.qbd.salesTaxGroupItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesTaxGroupItems.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-tax-group-items/count`\n\nReturns the total number of sales-tax group items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for sales-tax group items whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for sales-tax group items whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for sales-tax group items whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for sales-tax group items whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for sales-tax group items whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for sales-tax group items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for sales-tax group items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales-tax group items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesTaxGroupItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesTaxGroupItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesTaxGroupItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_tax_group_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_tax_group_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-group-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -10188,6 +12078,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-tax-items/count',
+    httpMethod: 'get',
+    summary: 'Count sales-tax items',
+    description:
+      "Returns the total number of sales-tax items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_tax_items > (method) count',
+    qualified: 'client.qbd.salesTaxItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesTaxItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-tax-items/count`\n\nReturns the total number of sales-tax items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for sales-tax items of these classes. A class is a way end-users can categorize sales-tax items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for sales-tax items whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for sales-tax items whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for sales-tax items whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for sales-tax items whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for sales-tax items whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for sales-tax items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for sales-tax items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales-tax items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesTaxItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesTaxItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesTaxItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_tax_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_tax_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/sales-tax-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -10382,6 +12313,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-payment-checks \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/sales-tax-payment-checks/count',
+    httpMethod: 'get',
+    summary: 'Count sales-tax payment checks',
+    description:
+      "Returns the total number of sales-tax payment checks that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.sales_tax_payment_checks > (method) count',
+    qualified: 'client.qbd.salesTaxPaymentChecks.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'itemIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.salesTaxPaymentChecks.count(Conductor-End-User-Id: string, accountIds?: string[], itemIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/sales-tax-payment-checks/count`\n\nReturns the total number of sales-tax payment checks that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for sales-tax payment checks associated with these accounts.\n\n- `itemIds?: string[]`\n  Filter for sales-tax payment checks containing these items.\n\n- `refNumberContains?: string`\n  Filter for sales-tax payment checks whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for sales-tax payment checks whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for sales-tax payment checks whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for sales-tax payment checks whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for sales-tax payment checks whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for sales-tax payment checks whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for sales-tax payment checks whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for sales-tax payment checks updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for sales-tax payment checks updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for sales-tax payment checks paid to these vendors. These are the sales-tax agencies, represented as QuickBooks vendors, paid by these checks.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.salesTaxPaymentChecks.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.salesTaxPaymentChecks.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.salesTaxPaymentChecks.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.sales_tax_payment_checks.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.sales_tax_payment_checks.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/sales-tax-payment-checks/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -10617,6 +12592,47 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/service-items/count',
+    httpMethod: 'get',
+    summary: 'Count service items',
+    description:
+      "Returns the total number of service items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.service_items > (method) count',
+    qualified: 'client.qbd.serviceItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.serviceItems.count(Conductor-End-User-Id: string, classIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/service-items/count`\n\nReturns the total number of service items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for service items of these classes. A class is a way end-users can categorize service items in QuickBooks.\n\n- `nameContains?: string`\n  Filter for service items whose `fullName` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for service items whose `fullName` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for service items whose `fullName` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for service items whose `fullName` starts with this substring, case-insensitive. To get everything under a parent, pass the parent's `fullName` followed by a colon, such as \"ABC:\". Records under a parent are not matched by the start of their own `name`; use `nameContains`.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for service items whose `fullName` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for service items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for service items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for service items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.serviceItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.serviceItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.serviceItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.service_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.service_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/service-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/service-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -10757,6 +12773,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/shipping-methods/count',
+    httpMethod: 'get',
+    summary: 'Count shipping methods',
+    description:
+      "Returns the total number of shipping methods that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.shipping_methods > (method) count',
+    qualified: 'client.qbd.shippingMethods.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.shippingMethods.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/shipping-methods/count`\n\nReturns the total number of shipping methods that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for shipping methods whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for shipping methods whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for shipping methods whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for shipping methods whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for shipping methods whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for shipping methods that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for shipping methods updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for shipping methods updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.shippingMethods.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.shippingMethods.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.shippingMethods.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.shipping_methods.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.shipping_methods.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/shipping-methods/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'create',
     endpoint: '/quickbooks-desktop/standard-terms',
     httpMethod: 'post',
@@ -10865,6 +12921,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/standard-terms \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/standard-terms/count',
+    httpMethod: 'get',
+    summary: 'Count standard terms',
+    description:
+      "Returns the total number of standard terms that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.standard_terms > (method) count',
+    qualified: 'client.qbd.standardTerms.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.standardTerms.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/standard-terms/count`\n\nReturns the total number of standard terms that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for standard terms whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for standard terms whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for standard terms whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for standard terms whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for standard terms whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for standard terms that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for standard terms updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for standard terms updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.standardTerms.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.standardTerms.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.standardTerms.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.standard_terms.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.standard_terms.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/standard-terms/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -11021,6 +13117,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/subtotal-items/count',
+    httpMethod: 'get',
+    summary: 'Count subtotal items',
+    description:
+      "Returns the total number of subtotal items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.subtotal_items > (method) count',
+    qualified: 'client.qbd.subtotalItems.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.subtotalItems.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/subtotal-items/count`\n\nReturns the total number of subtotal items that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for subtotal items whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for subtotal items whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for subtotal items whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for subtotal items whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for subtotal items whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for subtotal items that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for subtotal items updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for subtotal items updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.subtotalItems.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.subtotalItems.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.subtotalItems.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.subtotal_items.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.subtotal_items.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/subtotal-items/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'set_custom_fields',
     endpoint: '/quickbooks-desktop/subtotal-items/{id}/set-custom-fields',
     httpMethod: 'post',
@@ -11083,6 +13219,36 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/templates \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/templates/count',
+    httpMethod: 'get',
+    summary: 'Count templates',
+    description:
+      "Returns the total number of templates that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.templates > (method) count',
+    qualified: 'client.qbd.templates.count',
+    params: ['Conductor-End-User-Id: string;'],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.templates.count(Conductor-End-User-Id: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/templates/count`\n\nReturns the total number of templates that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.templates.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.templates.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.templates.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.templates.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.templates.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/templates/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -11244,6 +13410,43 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/time-tracking-activities/count',
+    httpMethod: 'get',
+    summary: 'Count time tracking activities',
+    description:
+      "Returns the total number of time tracking activities that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.time_tracking_activities > (method) count',
+    qualified: 'client.qbd.timeTrackingActivities.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'entityIds?: string[];',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.timeTrackingActivities.count(Conductor-End-User-Id: string, entityIds?: string[], transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/time-tracking-activities/count`\n\nReturns the total number of time tracking activities that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `entityIds?: string[]`\n  Filter for time tracking activities tracking the time of these employees, vendors, or persons on QuickBooks's \"Other Names\" list.\n\n- `transactionDateFrom?: string`\n  Filter for time tracking activities whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for time tracking activities whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for time tracking activities updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for time tracking activities updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.timeTrackingActivities.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.timeTrackingActivities.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.timeTrackingActivities.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.time_tracking_activities.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.time_tracking_activities.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/time-tracking-activities/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'delete',
     endpoint: '/quickbooks-desktop/time-tracking-activities/{id}',
     httpMethod: 'delete',
@@ -11356,6 +13559,56 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/transactions \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/transactions/count',
+    httpMethod: 'get',
+    summary: 'Count transactions',
+    description:
+      "Returns the total number of transactions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.transactions > (method) count',
+    qualified: 'client.qbd.transactions.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'classIds?: string[];',
+      'currencyIds?: string[];',
+      "detailLevel?: 'all' | 'transaction_lines_only' | 'transactions_without_lines';",
+      'entityIds?: string[];',
+      'itemIds?: string[];',
+      "paymentStatus?: 'closed' | 'either' | 'open';",
+      "postingStatus?: 'either' | 'non_posting' | 'posting';",
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'transactionTypes?: string[];',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.transactions.count(Conductor-End-User-Id: string, accountIds?: string[], classIds?: string[], currencyIds?: string[], detailLevel?: 'all' | 'transaction_lines_only' | 'transactions_without_lines', entityIds?: string[], itemIds?: string[], paymentStatus?: 'closed' | 'either' | 'open', postingStatus?: 'either' | 'non_posting' | 'posting', refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, transactionTypes?: string[], updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/transactions/count`\n\nReturns the total number of transactions that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for transactions associated with these accounts.\n\n**NOTE**: To filter on transaction lines, you must specify the `transactionDetailLevel` parameter as `all` or `transaction_lines_only`.\n\n- `classIds?: string[]`\n  Filter for transactions of these classes. A class is a way end-users can categorize transactions in QuickBooks.\n\n**NOTE**: To filter on transaction lines, you must specify the `transactionDetailLevel` parameter as `all` or `transaction_lines_only`.\n\n- `currencyIds?: string[]`\n  Filter for transactions in these currencies.\n\n- `detailLevel?: 'all' | 'transaction_lines_only' | 'transactions_without_lines'`\n  Specify whether to return all matching transaction and transaction-line objects (`all`), only transaction objects (`transactions_without_lines`, the default), or only transaction-line objects (`transaction_lines_only`.\n\n- `entityIds?: string[]`\n  Filter for transactions associated with these entities (customers, vendors, employees, etc.).\n\n**NOTE**: To filter on transaction lines, you must specify the `transactionDetailLevel` parameter as `all` or `transaction_lines_only`.\n\n- `itemIds?: string[]`\n  Filter for transactions associated with these items.\n\n**NOTE**: To filter on transaction lines, you must specify the `transactionDetailLevel` parameter as `all` or `transaction_lines_only`.\n\n- `paymentStatus?: 'closed' | 'either' | 'open'`\n  Filter for transactions that are open, closed, or either. Open transactions have a remaining balance, such as credits not fully applied or invoices not fully paid.\n\n- `postingStatus?: 'either' | 'non_posting' | 'posting'`\n  Filter for transactions that are posting, non-posting, or either. Posting status refers to whether QuickBooks records the transaction in an account register.\n\n- `refNumberContains?: string`\n  Filter for transactions whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for transactions whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for transactions whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for transactions whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for transactions whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for transactions whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n- `transactionDateTo?: string`\n  Filter for transactions whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n- `transactionTypes?: string[]`\n  Filter for transactions by their transaction type(s).\n\n**NOTE**: Filtering for time tracking activities is not supported by QuickBooks for this endpoint.\n\n- `updatedAfter?: string`\n  Filter for transactions updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for transactions updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.transactions.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.transactions.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.transactions.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.transactions.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.transactions.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/transactions/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -11508,6 +13761,42 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/transfers/count',
+    httpMethod: 'get',
+    summary: 'Count transfers',
+    description:
+      "Returns the total number of transfers that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.transfers > (method) count',
+    qualified: 'client.qbd.transfers.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.transfers.count(Conductor-End-User-Id: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/transfers/count`\n\nReturns the total number of transfers that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `transactionDateFrom?: string`\n  Filter for transfers whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for transfers whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for transfers updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for transfers updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.transfers.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.transfers.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.transfers.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.transfers.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.transfers.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/transfers/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
     name: 'create',
     endpoint: '/quickbooks-desktop/unit-of-measure-sets',
     httpMethod: 'post',
@@ -11618,6 +13907,46 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/unit-of-measure-sets \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/unit-of-measure-sets/count',
+    httpMethod: 'get',
+    summary: 'Count unit-of-measure sets',
+    description:
+      "Returns the total number of unit-of-measure sets that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.unit_of_measure_sets > (method) count',
+    qualified: 'client.qbd.unitOfMeasureSets.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.unitOfMeasureSets.count(Conductor-End-User-Id: string, nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/unit-of-measure-sets/count`\n\nReturns the total number of unit-of-measure sets that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `nameContains?: string`\n  Filter for unit-of-measure sets whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for unit-of-measure sets whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for unit-of-measure sets whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for unit-of-measure sets whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for unit-of-measure sets whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for unit-of-measure sets that are active, inactive, or both.\n\n- `updatedAfter?: string`\n  Filter for unit-of-measure sets updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for unit-of-measure sets updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.unitOfMeasureSets.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.unitOfMeasureSets.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.unitOfMeasureSets.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.unit_of_measure_sets.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.unit_of_measure_sets.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/unit-of-measure-sets/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -11792,6 +14121,50 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/vendor-credits \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/vendor-credits/count',
+    httpMethod: 'get',
+    summary: 'Count vendor credits',
+    description:
+      "Returns the total number of vendor credits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.vendor_credits > (method) count',
+    qualified: 'client.qbd.vendorCredits.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'accountIds?: string[];',
+      'currencyIds?: string[];',
+      'refNumberContains?: string;',
+      'refNumberEndsWith?: string;',
+      'refNumberFrom?: string;',
+      'refNumberStartsWith?: string;',
+      'refNumberTo?: string;',
+      'transactionDateFrom?: string;',
+      'transactionDateTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+      'vendorIds?: string[];',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.vendorCredits.count(Conductor-End-User-Id: string, accountIds?: string[], currencyIds?: string[], refNumberContains?: string, refNumberEndsWith?: string, refNumberFrom?: string, refNumberStartsWith?: string, refNumberTo?: string, transactionDateFrom?: string, transactionDateTo?: string, updatedAfter?: string, updatedBefore?: string, vendorIds?: string[]): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/vendor-credits/count`\n\nReturns the total number of vendor credits that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `accountIds?: string[]`\n  Filter for vendor credits associated with these accounts.\n\n- `currencyIds?: string[]`\n  Filter for vendor credits in these currencies.\n\n- `refNumberContains?: string`\n  Filter for vendor credits whose `refNumber` contains this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith` or `refNumberEndsWith`.\n\n- `refNumberEndsWith?: string`\n  Filter for vendor credits whose `refNumber` ends with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberStartsWith`.\n\n- `refNumberFrom?: string`\n  Filter for vendor credits whose `refNumber` is greater than or equal to this value. If omitted, the range will begin with the first number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `refNumberStartsWith?: string`\n  Filter for vendor credits whose `refNumber` starts with this substring.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains` or `refNumberEndsWith`.\n\n- `refNumberTo?: string`\n  Filter for vendor credits whose `refNumber` is less than or equal to this value. If omitted, the range will end with the last number of the list. Uses a numerical comparison for values that contain only digits; otherwise, uses a lexicographical comparison.\n\n**NOTE**: If you use this parameter, you cannot also use `refNumberContains`, `refNumberStartsWith`, or `refNumberEndsWith`.\n\n- `transactionDateFrom?: string`\n  Filter for vendor credits whose `date` field is on or after this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `transactionDateTo?: string`\n  Filter for vendor credits whose `date` field is on or before this date, in ISO 8601 format (YYYY-MM-DD).\n\n**NOTE**: QuickBooks Desktop interprets this date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n\n**NOTE**: If you use this parameter, you cannot also use `updatedAfter` or `updatedBefore`.\n\n- `updatedAfter?: string`\n  Filter for vendor credits updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for vendor credits updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `vendorIds?: string[]`\n  Filter for vendor credits received from these vendors. These are the vendors who owe the QuickBooks user money.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.vendorCredits.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.vendorCredits.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.vendorCredits.count({\n  conductorEndUserId: 'end_usr_1234567abcdefg',\n});\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.vendor_credits.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.vendor_credits.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/vendor-credits/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
@@ -12127,6 +14500,53 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.conductor.is/v1/quickbooks-desktop/vendors \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
+      },
+    },
+  },
+  {
+    name: 'count',
+    endpoint: '/quickbooks-desktop/vendors/count',
+    httpMethod: 'get',
+    summary: 'Count vendors',
+    description:
+      "Returns the total number of vendors that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.",
+    stainlessPath: '(resource) qbd.vendors > (method) count',
+    qualified: 'client.qbd.vendors.count',
+    params: [
+      'Conductor-End-User-Id: string;',
+      'classIds?: string[];',
+      'currencyIds?: string[];',
+      'nameContains?: string;',
+      'nameEndsWith?: string;',
+      'nameFrom?: string;',
+      'nameStartsWith?: string;',
+      'nameTo?: string;',
+      "status?: 'active' | 'all' | 'inactive';",
+      'totalBalance?: string;',
+      'totalBalanceGreaterThan?: string;',
+      'totalBalanceGreaterThanOrEqualTo?: string;',
+      'totalBalanceLessThan?: string;',
+      'totalBalanceLessThanOrEqualTo?: string;',
+      'updatedAfter?: string;',
+      'updatedBefore?: string;',
+    ],
+    response: "{ count: number; objectType: 'count'; }",
+    markdown:
+      "## count\n\n`conductor.qbd.vendors.count(Conductor-End-User-Id: string, classIds?: string[], currencyIds?: string[], nameContains?: string, nameEndsWith?: string, nameFrom?: string, nameStartsWith?: string, nameTo?: string, status?: 'active' | 'all' | 'inactive', totalBalance?: string, totalBalanceGreaterThan?: string, totalBalanceGreaterThanOrEqualTo?: string, totalBalanceLessThan?: string, totalBalanceLessThanOrEqualTo?: string, updatedAfter?: string, updatedBefore?: string): { count: number; objectType: 'count'; }`\n\n**get** `/quickbooks-desktop/vendors/count`\n\nReturns the total number of vendors that match your filters, without fetching the records themselves. It accepts only the list operation's filter parameters. Only paginated lists return `remainingCount`, the number of records left after the current page.\n\n### Parameters\n\n- `Conductor-End-User-Id: string`\n  The ID of the End-User to receive this request.\n\n- `classIds?: string[]`\n  Filter for vendors of these classes. A class is a way end-users can categorize vendors in QuickBooks.\n\n- `currencyIds?: string[]`\n  Filter for vendors in these currencies.\n\n- `nameContains?: string`\n  Filter for vendors whose `name` contains this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or `nameEndsWith`.\n\n- `nameEndsWith?: string`\n  Filter for vendors whose `name` ends with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameStartsWith`.\n\n- `nameFrom?: string`\n  Filter for vendors whose `name` sorts at or after this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `nameStartsWith?: string`\n  Filter for vendors whose `name` starts with this substring, case-insensitive.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains` or `nameEndsWith`.\n\n- `nameTo?: string`\n  Filter for vendors whose `name` sorts at or before this value (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation first, then digits, then letters. If you also set `nameFrom`, it must not sort after this value, or QuickBooks returns an error.\n\n**NOTE**: If you use this parameter, you cannot also use `nameContains`, `nameStartsWith`, or `nameEndsWith`.\n\n- `status?: 'active' | 'all' | 'inactive'`\n  Filter for vendors that are active, inactive, or both.\n\n- `totalBalance?: string`\n  Filter for vendors whose `balance` equals this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceGreaterThan?: string`\n  Filter for vendors whose `balance` is greater than this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceGreaterThanOrEqualTo?: string`\n  Filter for vendors whose `balance` is greater than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceLessThan?: string`\n  Filter for vendors whose `balance` is less than this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `totalBalanceLessThanOrEqualTo?: string`\n  Filter for vendors whose `balance` is less than or equal to this amount, represented as a decimal string. You can only use one total-balance filter at a time.\n\n- `updatedAfter?: string`\n  Filter for vendors updated on or after this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **start of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n- `updatedBefore?: string`\n  Filter for vendors updated on or before this date/time. Accepts the following ISO 8601 formats:\n- **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the **end of the specified day** in the local timezone of the end-user's computer (e.g., `2025-01-01` → `2025-01-01T23:59:59`).\n- **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop interprets the timestamp in the local timezone of the end-user's computer.\n- **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop interprets the timestamp using the specified timezone.\n\n### Returns\n\n- `{ count: number; objectType: 'count'; }`\n\n  - `count: number`\n  - `objectType: 'count'`\n\n### Example\n\n```typescript\nimport Conductor from 'conductor-node';\n\nconst client = new Conductor();\n\nconst count = await conductor.qbd.vendors.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.qbd.vendors.count',
+        example:
+          "import Conductor from 'conductor-node';\n\nconst conductor = new Conductor({\n  apiKey: process.env['CONDUCTOR_SECRET_KEY'], // This is the default and can be omitted\n});\n\nconst count = await conductor.qbd.vendors.count({ conductorEndUserId: 'end_usr_1234567abcdefg' });\n\nconsole.log(count.count);",
+      },
+      python: {
+        method: 'qbd.vendors.count',
+        example:
+          'import os\nfrom conductor import Conductor\n\nconductor = Conductor(\n    api_key=os.environ.get("CONDUCTOR_SECRET_KEY"),  # This is the default and can be omitted\n)\ncount = conductor.qbd.vendors.count(\n    conductor_end_user_id="end_usr_1234567abcdefg",\n)\nprint(count.count)',
+      },
+      http: {
+        example:
+          'curl https://api.conductor.is/v1/quickbooks-desktop/vendors/count \\\n    -H "Authorization: Bearer $CONDUCTOR_SECRET_KEY"',
       },
     },
   },
