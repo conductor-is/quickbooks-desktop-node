@@ -105672,7 +105672,7 @@ components:
       additionalProperties: false
       title: The Discount Item object
       x-conductor-object-type: item
-      summary: "A discount item applies a percentage or fixed amount reduction to the total or subtotal of the line directly above it. Items must be subtotaled first because discounts only affect the preceding line. Unlike discounts for early payments, which use standard-terms or date-driven-terms. **IMPORTANT**: Never specify a quantity in a transaction when using a discount item."
+      summary: "A discount item applies a percentage or fixed amount reduction to the total or subtotal of the line directly above it. Items must be subtotaled first because discounts only affect the preceding line. Unlike discount items, standard terms and date-driven terms can include a discount for early payment. **IMPORTANT**: Never specify a quantity in a transaction when using a discount item."
     qbd_employee:
       type: object
       properties:
