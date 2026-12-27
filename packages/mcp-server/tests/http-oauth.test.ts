@@ -754,7 +754,11 @@ describe('structured log lines', () => {
       expect.objectContaining({
         clientPermissions: {
           allow_http_gets: false,
-          allowed_methods: ['^qbd\\.invoices\\.retrieve$', '^qbd\\.invoices\\.list$'],
+          allowed_methods: [
+            '^qbd\\.invoices\\.retrieve$',
+            '^qbd\\.invoices\\.list$',
+            '^qbd\\.invoices\\.count$',
+          ],
         },
       }),
     ]);
