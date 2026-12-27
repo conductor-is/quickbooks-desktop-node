@@ -12,7 +12,7 @@ export class ItemSites extends APIResource {
   /**
    * Retrieves an item site by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific item sites by ID, use the
+   * **IMPORTANT**: If you need to fetch multiple specific item sites by ID, use the
    * list endpoint instead with the `ids` parameter. It accepts an array of IDs so
    * you can batch the request into a single call, which is significantly faster.
    *

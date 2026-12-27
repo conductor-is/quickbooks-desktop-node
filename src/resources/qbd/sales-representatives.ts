@@ -34,7 +34,7 @@ export class SalesRepresentatives extends APIResource {
   /**
    * Retrieves a sales representative by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific sales representatives by
+   * **IMPORTANT**: If you need to fetch multiple specific sales representatives by
    * ID, use the list endpoint instead with the `ids` parameter. It accepts an array
    * of IDs so you can batch the request into a single call, which is significantly
    * faster.
@@ -91,7 +91,7 @@ export class SalesRepresentatives extends APIResource {
   /**
    * Returns a list of sales representatives.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for sales
+   * **NOTE**: QuickBooks Desktop does not support pagination for sales
    * representatives; hence, there is no `cursor` parameter. Users typically have few
    * sales representatives.
    *

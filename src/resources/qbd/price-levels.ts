@@ -31,7 +31,7 @@ export class PriceLevels extends APIResource {
   /**
    * Retrieves a price level by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific price levels by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific price levels by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -77,7 +77,7 @@ export class PriceLevels extends APIResource {
   /**
    * Returns a list of price levels.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for price levels;
+   * **NOTE**: QuickBooks Desktop does not support pagination for price levels;
    * hence, there is no `cursor` parameter. Users typically have few price levels.
    *
    * @example

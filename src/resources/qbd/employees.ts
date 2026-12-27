@@ -32,7 +32,7 @@ export class Employees extends APIResource {
   /**
    * Retrieves an employee by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific employees by ID, use the
+   * **IMPORTANT**: If you need to fetch multiple specific employees by ID, use the
    * list endpoint instead with the `ids` parameter. It accepts an array of IDs so
    * you can batch the request into a single call, which is significantly faster.
    *
@@ -81,7 +81,7 @@ export class Employees extends APIResource {
   /**
    * Returns a list of employees.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for employees; hence,
+   * **NOTE**: QuickBooks Desktop does not support pagination for employees; hence,
    * there is no `cursor` parameter. Users typically have few employees.
    *
    * @example
@@ -565,7 +565,7 @@ export namespace Employee {
      * that the connected company file's edition does not support (e.g., a Canadian
      * province on a U.S. company file).
      *
-     * **NOTE:** This `state` field stays enum-constrained when creating or updating an
+     * **NOTE**: This `state` field stays enum-constrained when creating or updating an
      * employee, but we've seen QuickBooks return values outside its own enum in
      * responses, so Conductor surfaces the raw QuickBooks string unchanged instead of
      * enforcing the enum.

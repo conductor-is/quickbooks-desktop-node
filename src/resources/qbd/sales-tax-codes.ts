@@ -33,7 +33,7 @@ export class SalesTaxCodes extends APIResource {
   /**
    * Retrieves a sales-tax code by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific sales-tax codes by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific sales-tax codes by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -88,7 +88,7 @@ export class SalesTaxCodes extends APIResource {
   /**
    * Returns a list of sales-tax codes.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for sales-tax codes;
+   * **NOTE**: QuickBooks Desktop does not support pagination for sales-tax codes;
    * hence, there is no `cursor` parameter. Users typically have few sales-tax codes.
    *
    * @example

@@ -35,11 +35,11 @@ export class Bills extends APIResource {
   /**
    * Retrieves a bill by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific bills by ID, use the list
+   * **IMPORTANT**: If you need to fetch multiple specific bills by ID, use the list
    * endpoint instead with the `ids` parameter. It accepts an array of IDs so you can
    * batch the request into a single call, which is significantly faster.
    *
-   * NOTE: The response automatically includes any linked transactions.
+   * **NOTE**: The response automatically includes any linked transactions.
    *
    * @example
    * ```ts
@@ -64,7 +64,7 @@ export class Bills extends APIResource {
    * you must continue to supply the vendor, accounts payable account, and at least
    * one expense or item line when you resubmit the bill.
    *
-   * **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+   * **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
    * QuickBooks Desktop replaces each included line list with the array you send, so
    * include unchanged lines you want to keep and use `id: "-1"` for new lines.
    *
@@ -750,7 +750,7 @@ export namespace Bill {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -938,7 +938,7 @@ export namespace Bill {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1131,7 +1131,7 @@ export namespace Bill {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1208,7 +1208,7 @@ export namespace Bill {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1335,7 +1335,7 @@ export namespace Bill {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1528,7 +1528,7 @@ export namespace Bill {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2792,7 +2792,7 @@ export namespace BillUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2925,7 +2925,7 @@ export namespace BillUpdateParams {
        * weight units in a specific transaction by specifying a different unit-of-measure
        * set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -3084,7 +3084,7 @@ export namespace BillUpdateParams {
      * weight units in a specific transaction by specifying a different unit-of-measure
      * set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */

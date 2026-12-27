@@ -36,7 +36,7 @@ export class SalesReceipts extends APIResource {
   /**
    * Retrieves a sales receipt by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific sales receipts by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific sales receipts by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
@@ -67,7 +67,7 @@ export class SalesReceipts extends APIResource {
    * credit-card payment method and remain deposited to Undeposited Funds, so don’t
    * switch the deposit account in those scenarios.
    *
-   * **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+   * **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
    * each included line list with the array you send, so include unchanged lines you
    * want to keep and use `id: "-1"` for new lines.
    *
@@ -940,7 +940,7 @@ export namespace SalesReceipt {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1152,7 +1152,7 @@ export namespace SalesReceipt {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1506,7 +1506,7 @@ export namespace SalesReceipt {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1563,7 +1563,7 @@ export namespace SalesReceipt {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1700,7 +1700,7 @@ export namespace SalesReceipt {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2054,7 +2054,7 @@ export namespace SalesReceipt {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -3759,7 +3759,7 @@ export namespace SalesReceiptUpdateParams {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -3889,7 +3889,7 @@ export namespace SalesReceiptUpdateParams {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -4076,7 +4076,7 @@ export namespace SalesReceiptUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */

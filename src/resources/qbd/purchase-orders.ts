@@ -33,11 +33,11 @@ export class PurchaseOrders extends APIResource {
   /**
    * Retrieves a purchase order by ID.
    *
-   * **IMPORTANT:** If you need to fetch multiple specific purchase orders by ID, use
+   * **IMPORTANT**: If you need to fetch multiple specific purchase orders by ID, use
    * the list endpoint instead with the `ids` parameter. It accepts an array of IDs
    * so you can batch the request into a single call, which is significantly faster.
    *
-   * NOTE: The response automatically includes any linked transactions.
+   * **NOTE**: The response automatically includes any linked transactions.
    *
    * @example
    * ```ts
@@ -64,7 +64,7 @@ export class PurchaseOrders extends APIResource {
   /**
    * Updates an existing purchase order.
    *
-   * **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+   * **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
    * each included line list with the array you send, so include unchanged lines you
    * want to keep and use `id: "-1"` for new lines.
    *
@@ -629,7 +629,7 @@ export namespace PurchaseOrder {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -829,7 +829,7 @@ export namespace PurchaseOrder {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1009,7 +1009,7 @@ export namespace PurchaseOrder {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -1087,7 +1087,7 @@ export namespace PurchaseOrder {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1212,7 +1212,7 @@ export namespace PurchaseOrder {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -1392,7 +1392,7 @@ export namespace PurchaseOrder {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2667,7 +2667,7 @@ export namespace PurchaseOrderUpdateParams {
      * volume units using weight units in a specific transaction by specifying a
      * different unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */
@@ -2792,7 +2792,7 @@ export namespace PurchaseOrderUpdateParams {
        * units using weight units in a specific transaction by specifying a different
        * unit-of-measure set with this field.
        *
-       * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+       * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
        * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
        * the unit-of-measure sets list.
        */
@@ -2962,7 +2962,7 @@ export namespace PurchaseOrderUpdateParams {
      * units using weight units in a specific transaction by specifying a different
      * unit-of-measure set with this field.
      *
-     * IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+     * **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
      * alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
      * the unit-of-measure sets list.
      */

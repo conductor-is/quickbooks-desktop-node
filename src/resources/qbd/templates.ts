@@ -10,7 +10,7 @@ export class Templates extends APIResource {
   /**
    * Returns a list of templates.
    *
-   * **NOTE:** QuickBooks Desktop does not support pagination for templates; hence,
+   * **NOTE**: QuickBooks Desktop does not support pagination for templates; hence,
    * there is no `cursor` parameter. Users typically have few templates.
    *
    * @example
