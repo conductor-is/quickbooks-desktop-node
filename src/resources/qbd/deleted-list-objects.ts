@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as QbdAPI from './qbd';
 import { APIPromise } from '../../core/api-promise';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
@@ -31,6 +32,29 @@ export class DeletedListObjects extends APIResource {
   ): APIPromise<DeletedListObjectListResponse> {
     const { conductorEndUserId, ...query } = params;
     return this._client.get('/quickbooks-desktop/deleted-list-objects', {
+      query,
+      ...options,
+      headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns the total number of deleted list-objects that match your filters,
+   * without fetching the records themselves. It accepts only the list operation's
+   * filter parameters. Only paginated lists return `remainingCount`, the number of
+   * records left after the current page.
+   *
+   * @example
+   * ```ts
+   * const count = await conductor.qbd.deletedListObjects.count({
+   *   objectTypes: ['customer'],
+   *   conductorEndUserId: 'end_usr_1234567abcdefg',
+   * });
+   * ```
+   */
+  count(params: DeletedListObjectCountParams, options?: RequestOptions): APIPromise<QbdAPI.Count> {
+    const { conductorEndUserId, ...query } = params;
+    return this._client.get('/quickbooks-desktop/deleted-list-objects/count', {
       query,
       ...options,
       headers: buildHeaders([{ 'Conductor-End-User-Id': conductorEndUserId }, options?.headers]),
@@ -219,10 +243,92 @@ export interface DeletedListObjectListParams {
   deletedBefore?: string;
 }
 
+export interface DeletedListObjectCountParams {
+  /**
+   * Query param: Filter for deleted list-objects by their list-object type(s).
+   */
+  objectTypes: Array<
+    | 'account'
+    | 'billing_rate'
+    | 'class'
+    | 'currency'
+    | 'customer'
+    | 'customer_message'
+    | 'customer_type'
+    | 'date_driven_terms'
+    | 'employee'
+    | 'inventory_site'
+    | 'item_discount'
+    | 'item_fixed_asset'
+    | 'item_group'
+    | 'item_inventory'
+    | 'item_inventory_assembly'
+    | 'item_non_inventory'
+    | 'item_other_charge'
+    | 'item_payment'
+    | 'item_sales_tax'
+    | 'item_sales_tax_group'
+    | 'item_service'
+    | 'item_subtotal'
+    | 'job_type'
+    | 'other_name'
+    | 'payment_method'
+    | 'payroll_item_non_wage'
+    | 'payroll_item_wage'
+    | 'price_level'
+    | 'sales_representative'
+    | 'sales_tax_code'
+    | 'ship_method'
+    | 'standard_terms'
+    | 'to_do'
+    | 'unit_of_measure_set'
+    | 'vehicle'
+    | 'vendor'
+    | 'vendor_type'
+    | 'workers_comp_code'
+  >;
+
+  /**
+   * Header param: The ID of the End-User to receive this request.
+   */
+  conductorEndUserId: string;
+
+  /**
+   * Query param: Filter for deleted list-objects deleted on or after this date/time,
+   * within the last 90 days (QuickBooks limit). Accepts the following ISO 8601
+   * formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **start of the specified day** in the local timezone of the end-user's
+   *   computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  deletedAfter?: string;
+
+  /**
+   * Query param: Filter for deleted list-objects deleted on or before this
+   * date/time, within the last 90 days (QuickBooks limit). Accepts the following ISO
+   * 8601 formats:
+   *
+   * - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+   *   **end of the specified day** in the local timezone of the end-user's computer
+   *   (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+   * - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+   *   interprets the timestamp in the local timezone of the end-user's computer.
+   * - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+   *   interprets the timestamp using the specified timezone.
+   */
+  deletedBefore?: string;
+}
+
 export declare namespace DeletedListObjects {
   export {
     type DeletedListObject as DeletedListObject,
     type DeletedListObjectListResponse as DeletedListObjectListResponse,
     type DeletedListObjectListParams as DeletedListObjectListParams,
+    type DeletedListObjectCountParams as DeletedListObjectCountParams,
   };
 }

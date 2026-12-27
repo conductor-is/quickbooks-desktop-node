@@ -29,7 +29,7 @@ import {
   EndUserPassthroughResponse,
   EndUsers,
 } from './resources/end-users';
-import { Qbd, QbdHealthCheckParams, QbdHealthCheckResponse } from './resources/qbd/qbd';
+import { Count, Qbd, QbdHealthCheckParams, QbdHealthCheckResponse } from './resources/qbd/qbd';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
 import { FinalRequestOptions, RequestOptions } from './internal/request-options';
@@ -804,6 +804,7 @@ export declare namespace Conductor {
 
   export {
     Qbd as Qbd,
+    type Count as Count,
     type QbdHealthCheckResponse as QbdHealthCheckResponse,
     type QbdHealthCheckParams as QbdHealthCheckParams,
   };
