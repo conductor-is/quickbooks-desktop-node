@@ -314,13 +314,13 @@ import {
   InventoryAdjustmentDeleteParams,
   InventoryAdjustmentDeleteResponse,
   InventoryAdjustmentListParams,
-  InventoryAdjustmentListResponse,
   InventoryAdjustmentRetrieveParams,
   InventoryAdjustmentSetCustomFieldsParams,
   InventoryAdjustmentUpdateParams,
   InventoryAdjustmentVoidParams,
   InventoryAdjustmentVoidResponse,
   InventoryAdjustments,
+  InventoryAdjustmentsCursorPage,
 } from './inventory-adjustments';
 import * as InventoryAssemblyItemsAPI from './inventory-assembly-items';
 import {
@@ -1295,9 +1295,9 @@ export declare namespace Qbd {
   export {
     InventoryAdjustments as InventoryAdjustments,
     type InventoryAdjustment as InventoryAdjustment,
-    type InventoryAdjustmentListResponse as InventoryAdjustmentListResponse,
     type InventoryAdjustmentDeleteResponse as InventoryAdjustmentDeleteResponse,
     type InventoryAdjustmentVoidResponse as InventoryAdjustmentVoidResponse,
+    type InventoryAdjustmentsCursorPage as InventoryAdjustmentsCursorPage,
     type InventoryAdjustmentCreateParams as InventoryAdjustmentCreateParams,
     type InventoryAdjustmentRetrieveParams as InventoryAdjustmentRetrieveParams,
     type InventoryAdjustmentUpdateParams as InventoryAdjustmentUpdateParams,
