@@ -353,7 +353,7 @@ paths:
   /end-users/{id}/passthrough/{integrationSlug}:
     post:
       summary: Passthrough
-      description: "Rare escape hatch for sending raw QuickBooks Desktop qbXML request objects directly. Prefer Conductor's native QuickBooks Desktop endpoints whenever possible: Conductor already exposes more than 250 typed QBD endpoints, covers nearly the entire underlying qbXML API surface, returns all documented response fields in a stable typed JSON shape, and powers Conductor SDK types, documentation, IDE autocomplete, and the API Playground. Use passthrough only when you need one of the few qbXML operations that is not yet available as a native Conductor endpoint, or while testing an unsupported qbXML operation. Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types)."
+      description: "Rare escape hatch for sending raw QuickBooks Desktop qbXML request objects directly. Prefer Conductor's native QuickBooks Desktop endpoints whenever possible: Conductor already exposes more than 250 typed QBD endpoints, covers nearly the entire underlying qbXML API surface, returns all documented response fields in a stable typed JSON shape, and powers Conductor SDK types, documentation, IDE autocomplete, and the API Playground. Use passthrough only when you need one of the few qbXML operations that is not yet available as a native Conductor endpoint, or while testing an unsupported qbXML operation. Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types). On supported queries, you can [page through the results with an iterator](/api-ref/qbd/utilities/passthrough#pagination) or [count matching records](/api-ref/qbd/utilities/passthrough#counting-records) without fetching them."
       security:
         - BearerAuth: []
       parameters:
@@ -382,7 +382,7 @@ paths:
               type: object
               properties: {}
               additionalProperties: true
-              description: The raw qbXML request object to send to the integration connection. For QuickBooks Desktop, use a qbXML request wrapper such as `InvoiceQueryRq` or `CustomerQueryRq`. This body is forwarded directly and does not use Conductor field names.
+              description: The raw qbXML request object to send to the integration connection. For QuickBooks Desktop, use a qbXML request wrapper such as `InvoiceQueryRq` or `CustomerQueryRq`. This body does not use Conductor field names. For [pagination](/api-ref/qbd/utilities/passthrough#pagination), put `MaxReturned` inside the query and `IteratorID` beside it on subsequent requests. To [count all matches](/api-ref/qbd/utilities/passthrough#counting-records), put `MetaData` inside the query and omit `MaxReturned`.
               minProperties: 1
       responses:
         "200":
@@ -401,7 +401,7 @@ paths:
                 type: object
                 properties: {}
                 additionalProperties: true
-                description: The raw response from the integration connection. For QuickBooks Desktop, this is the qbXML response converted to JSON.
+                description: The raw response from the integration connection. For QuickBooks Desktop, this is the qbXML response converted to JSON. [Paginated queries](/api-ref/qbd/utilities/passthrough#pagination) return `IteratorID` and `IteratorRemainingCount` inside the query response. If you [request a count](/api-ref/qbd/utilities/passthrough#counting-records), the same object contains `RetCount`.
       x-codeSamples:
         - lang: JavaScript
           source: |-
@@ -28419,13 +28419,13 @@ paths:
                         type: string
                         maxLength: 15
                       firstName:
+                        type: string
+                        maxLength: 25
                         description: |-
                           The contact's first name.
 
                           Maximum length: 25 characters.
                         example: John
-                        type: string
-                        maxLength: 25
                       middleName:
                         description: |-
                           The contact's middle name.
@@ -28488,6 +28488,7 @@ paths:
                     required:
                       - id
                       - revisionNumber
+                      - firstName
                     additionalProperties: false
                 customerTypeId:
                   description: The customer's type, used for categorizing customers into meaningful segments, such as industry or region.
@@ -97079,13 +97080,13 @@ paths:
                         type: string
                         maxLength: 15
                       firstName:
+                        type: string
+                        maxLength: 25
                         description: |-
                           The contact's first name.
 
                           Maximum length: 25 characters.
                         example: John
-                        type: string
-                        maxLength: 25
                       middleName:
                         description: |-
                           The contact's middle name.
@@ -97148,6 +97149,7 @@ paths:
                     required:
                       - id
                       - revisionNumber
+                      - firstName
                     additionalProperties: false
                 nameOnCheck:
                   description: >-
