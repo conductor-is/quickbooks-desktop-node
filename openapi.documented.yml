@@ -101,14 +101,17 @@ paths:
               properties:
                 companyName:
                   type: string
+                  maxLength: 1000
                   description: The end-user's company name that will be shown elsewhere in Conductor.
                   example: Acme Inc.
                 sourceId:
                   type: string
+                  maxLength: 800
                   description: The end-user's unique identifier from your system. Maps users between your database and Conductor. Must be unique for each user. If you have only one user, you may use any string value.
                   example: 12345678-abcd-abcd-example-1234567890ab
                 email:
                   type: string
+                  maxLength: 320
                   description: The end-user's email address for identification purposes. Setting this field will not cause any emails to be sent.
                   example: alice@acme.com
               required:
