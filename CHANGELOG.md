@@ -1,5 +1,25 @@
 # Changelog
 
+## [16.6.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.5.0...v16.6.0) (2026-12-28)
+
+
+### Features
+
+* **api:** count records through the passthrough endpoint ([6df5cc1](https://github.com/conductor-is/quickbooks-desktop-node/commit/6df5cc1e4334641389544a35f9b99652643938c8))
+* **api:** limit the length of an end-user's text fields ([6929808](https://github.com/conductor-is/quickbooks-desktop-node/commit/69298083ec7ded8f0fb7855c3f7cb8f2bd94535e))
+
+
+### Bug Fixes
+
+* **api:** require firstName on additional contacts in updates ([6df5cc1](https://github.com/conductor-is/quickbooks-desktop-node/commit/6df5cc1e4334641389544a35f9b99652643938c8))
+* **mcp-server:** run code without proxy or name resolver variables ([1a843df](https://github.com/conductor-is/quickbooks-desktop-node/commit/1a843df72d952a407f0f0ab1bc288505ad888a4f))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([62583c7](https://github.com/conductor-is/quickbooks-desktop-node/commit/62583c7e8aa2d81b7cb427884b3e5f7a385bb107))
+* **api:** update documented OpenAPI spec for download ([0b6d920](https://github.com/conductor-is/quickbooks-desktop-node/commit/0b6d920a7d2e87e393118f6789c733acc5cb2160))
+
 ## [16.5.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.4.1...v16.5.0) (2026-12-27)
 
 
