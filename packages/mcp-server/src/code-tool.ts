@@ -276,6 +276,9 @@ const localDenoHandlerInner = async ({
       // Allow environment variables because instantiating the client will try to read from them,
       // even though they are not set.
       '--allow-env',
+      // Conductor patch: a run reaches the network only at the API's host, so it can neither read nor set the
+      // variables that choose a proxy for that request or that some systems' name resolvers read.
+      '--deny-env=HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,NO_PROXY,http_proxy,https_proxy,all_proxy,no_proxy,LOCALDOMAIN,RES_OPTIONS,HOSTALIASES',
       // Bound each worker's V8 heap so a runaway allocation dies as an
       // in-band worker error instead of OOM-killing the whole container.
       '--v8-flags=--max-old-space-size=384',

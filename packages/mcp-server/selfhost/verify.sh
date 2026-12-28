@@ -10,8 +10,9 @@
 # Probes 4b and 6b cover the read-only connector URL ($NEW/read-only, both spellings on the wire); 6b needs TEST_KEY.
 # Probe 4c covers the /mcp alias of the root ($NEW/mcp, both spellings), the URL Copilot Studio tools call.
 # Run with TEST_KEY to prove containment too: probes 11 (no secrets in the worker env), 11b (the worker reads
-# its own folder, not the root folder or a system file), 11c (each run starts with empty web storage), and
-# 11d (modules load from disk only) need a credential.
+# its own folder, not the root folder or a system file), 11c (each run starts with empty web storage),
+# 11d (modules load from disk only), and 11e (a run can neither read nor set the proxy and name resolver
+# variables) need a credential.
 #
 # OLD defaults to the retired Stainless host, which now answers HTTP 525, so set
 # OLD=https://mcp.conductor.is to self-diff against production (serverInfo.version
@@ -234,13 +235,22 @@ if [ -n "${TEST_KEY:-}" ]; then
     fail "containment probe: a network import loaded or a Node built-in failed; got: $(echo "$B" | head -c 400)"
   fi
 
+  # --- 11e. Containment probe: a run can neither read nor set the proxy and name resolver variables.
+  BODY=$(jq -n '{jsonrpc:"2.0",id:115,method:"tools/call",params:{name:"execute",arguments:{code:"async function run() { const env = (globalThis as any).Deno.env; const refused = (f: () => unknown) => { try { f(); return false; } catch { return true; } }; const names = [\"HTTP_PROXY\", \"HTTPS_PROXY\", \"ALL_PROXY\", \"NO_PROXY\", \"http_proxy\", \"https_proxy\", \"all_proxy\", \"no_proxy\", \"LOCALDOMAIN\", \"RES_OPTIONS\", \"HOSTALIASES\"]; return { read: names.filter((name) => refused(() => env.get(name))).length, set: names.filter((name) => refused(() => env.set(name, \"\"))).length }; }"}}}')
+  B=$(curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" -d "$BODY")
+  if echo "$B" | tr -d '\\' | grep -q '{"read":11,"set":11}'; then
+    pass "containment probe: the proxy and name resolver variables are refused to a run"
+  else
+    fail "containment probe: a run read or set a proxy or name resolver variable; got: $(echo "$B" | head -c 400)"
+  fi
+
   # --- 12. Concurrency cap is invisible to well-behaved callers
   N=$(seq 1 6 | xargs -P 6 -I{} curl -s -X POST "$NEW/" -H "$CT" -H "$ACC" -H "authorization: Bearer $TEST_KEY" \
     -d '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"execute","arguments":{"code":"async function run(conductor) { return \"c-ok\"; }"}}}' \
     | grep -c 'c-ok')
   [ "$N" = "6" ] && pass "6 concurrent executes all succeed through the 4-slot cap" || fail "concurrency: expected 6 c-ok, got $N"
 else
-  echo "SKIP: probes 5a, 6, 6b, 7, 11, 11b, 11c, 11d, 12 (set TEST_KEY to run authenticated probes)"
+  echo "SKIP: probes 5a, 6, 6b, 7, 11, 11b, 11c, 11d, 11e, 12 (set TEST_KEY to run authenticated probes)"
 fi
 
 if [ -n "${TEST_KEY:-}" ] && [ -n "${RUN_SLOW:-}" ]; then

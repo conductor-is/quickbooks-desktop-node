@@ -54,6 +54,7 @@ describe('conductor self-hosting patches', () => {
       '`--allow-read=${allowRead}`,',
       '`--allow-net=${baseURLHostname}`,',
       "'--allow-env',",
+      "'--deny-env=HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,NO_PROXY,http_proxy,https_proxy,all_proxy,no_proxy,LOCALDOMAIN,RES_OPTIONS,HOSTALIASES',",
       "'--v8-flags=--max-old-space-size=384',",
       '`--location=https://${randomUUID()}.invalid/`,',
       "'--no-remote',",
