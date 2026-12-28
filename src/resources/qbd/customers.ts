@@ -2256,6 +2256,13 @@ export namespace CustomerUpdateParams {
     id: string;
 
     /**
+     * The contact's first name.
+     *
+     * Maximum length: 25 characters.
+     */
+    firstName: string;
+
+    /**
      * The current QuickBooks-assigned revision number of the contact object you are
      * updating, which you can get by fetching the object first. Provide the most
      * recent `revisionNumber` to ensure you're working with the latest data;
@@ -2270,13 +2277,6 @@ export namespace CustomerUpdateParams {
      * Maximum: 5 items.
      */
     customContactFields?: Array<AdditionalContact.CustomContactField>;
-
-    /**
-     * The contact's first name.
-     *
-     * Maximum length: 25 characters.
-     */
-    firstName?: string;
 
     /**
      * The contact's job title.
