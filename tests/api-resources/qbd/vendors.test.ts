@@ -147,9 +147,9 @@ describe('resource vendors', () => {
       additionalContacts: [
         {
           id: '80000001-1234567890',
+          firstName: 'John',
           revisionNumber: '1721172183',
           customContactFields: [{ name: 'Main Phone', value: '555-123-4567' }],
-          firstName: 'John',
           jobTitle: 'Purchasing Manager',
           lastName: 'Doe',
           middleName: 'A.',
