@@ -71,7 +71,11 @@ export class EndUsers extends APIResource {
    * documentation, IDE autocomplete, and the API Playground. Use passthrough only
    * when you need one of the few qbXML operations that is not yet available as a
    * native Conductor endpoint, or while testing an unsupported qbXML operation.
-   * Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types).
+   * Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types). On
+   * supported queries, you can
+   * [page through the results with an iterator](/api-ref/qbd/utilities/passthrough#pagination)
+   * or [count matching records](/api-ref/qbd/utilities/passthrough#counting-records)
+   * without fetching them.
    *
    * @example
    * ```ts
@@ -210,6 +214,10 @@ export interface EndUserDeleteResponse {
 /**
  * The raw response from the integration connection. For QuickBooks Desktop, this
  * is the qbXML response converted to JSON.
+ * [Paginated queries](/api-ref/qbd/utilities/passthrough#pagination) return
+ * `IteratorID` and `IteratorRemainingCount` inside the query response. If you
+ * [request a count](/api-ref/qbd/utilities/passthrough#counting-records), the same
+ * object contains `RetCount`.
  */
 export type EndUserPassthroughResponse = { [key: string]: unknown };
 
@@ -242,8 +250,11 @@ export interface EndUserPassthroughParams {
   /**
    * Body param: The raw qbXML request object to send to the integration connection.
    * For QuickBooks Desktop, use a qbXML request wrapper such as `InvoiceQueryRq` or
-   * `CustomerQueryRq`. This body is forwarded directly and does not use Conductor
-   * field names.
+   * `CustomerQueryRq`. This body does not use Conductor field names. For
+   * [pagination](/api-ref/qbd/utilities/passthrough#pagination), put `MaxReturned`
+   * inside the query and `IteratorID` beside it on subsequent requests. To
+   * [count all matches](/api-ref/qbd/utilities/passthrough#counting-records), put
+   * `MetaData` inside the query and omit `MaxReturned`.
    */
   qbd_payload: { [key: string]: unknown };
 }
