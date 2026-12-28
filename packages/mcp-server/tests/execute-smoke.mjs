@@ -172,6 +172,34 @@ const laterText = later.result?.content?.[0]?.text ?? '';
 if (laterText !== '{"localStorage":null,"cache":null,"remoteImport":"refused"}')
   fail('each run must start with empty web storage, and a module from the network must be refused');
 
+// A run can neither read nor set the proxy and name resolver variables, and still sets and reads another.
+const deniedEnv = await rpc(
+  'tools/call',
+  {
+    name: 'execute',
+    arguments: {
+      code: `async function run() {
+  const env = (globalThis as any).Deno.env;
+  const refused = (f: () => unknown) => { try { f(); return false; } catch { return true; } };
+  const names = ['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY', 'http_proxy', 'https_proxy', 'all_proxy', 'no_proxy', 'LOCALDOMAIN', 'RES_OPTIONS', 'HOSTALIASES'];
+  env.set('SMOKE_OTHER', 'kept');
+  return {
+    read: names.filter((name) => refused(() => env.get(name))).length,
+    set: names.filter((name) => refused(() => env.set(name, ''))).length,
+    other: env.get('SMOKE_OTHER'),
+  };
+}`,
+    },
+  },
+  7,
+);
+console.log('denied variables result:', JSON.stringify(deniedEnv.result ?? deniedEnv.error));
+const deniedEnvText = deniedEnv.result?.content?.[0]?.text ?? '';
+if (deniedEnvText !== '{"read":11,"set":11,"other":"kept"}')
+  fail(
+    'a run must be refused the eleven proxy and name resolver variables, to read and to set, and must still set another',
+  );
+
 done = true;
 bridge.stdin.end();
 const exitTimer = setTimeout(() => fail('bridge did not exit within 5 s after stdin closed'), 5000);
@@ -180,6 +208,6 @@ clearTimeout(exitTimer);
 upstream.kill();
 if (bridgeExit !== 0) fail(`bridge exited with code ${bridgeExit} after stdin closed`);
 console.log(
-  'SMOKE OK: initialize, tools/list, execute, and the worker checks (read list, web storage, and network imports) succeeded through the bridge',
+  'SMOKE OK: initialize, tools/list, execute, and the worker checks (read list, web storage, network imports, and denied variables) succeeded through the bridge',
 );
 process.exit(0);
