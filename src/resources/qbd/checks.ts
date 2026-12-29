@@ -63,9 +63,25 @@ export class Checks extends APIResource {
    * memo, transaction date, or expense and item lines. This request cannot modify
    * checks created through the bill-payment workflow.
    *
-   * **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
-   * QuickBooks Desktop replaces each included line list with the array you send, so
-   * include unchanged lines you want to keep and use `id: "-1"` for new lines.
+   * **IMPORTANT**:
+   *
+   * 1. The check's item lines (`itemLines`) and item group lines (`itemGroupLines`)
+   *    share one list. If you include either array in your update, QuickBooks
+   *    Desktop removes every entry in that list whose `id` you omit. **Sending
+   *    `itemLines` without `itemGroupLines` removes all existing item group lines.**
+   *    **Sending `itemGroupLines` without `itemLines` removes all existing item
+   *    lines.** To keep a line or group unchanged, include an object with just its
+   *    `id` in the corresponding array. You do not need to list the lines inside an
+   *    unchanged group.
+   *
+   * 2. To add a new item line or item group line, include it in the corresponding
+   *    array with the `id` field set to `-1`.
+   *
+   * 3. To leave the entire list unchanged, omit both `itemLines` and
+   *    `itemGroupLines`.
+   *
+   * 4. Expense lines form a separate list that QuickBooks Desktop replaces only if
+   *    you include `expenseLines`.
    *
    * @example
    * ```ts
@@ -2548,16 +2564,19 @@ export interface CheckUpdateParams {
    *
    * **IMPORTANT**:
    *
-   * 1. Including this array in your update request will **REPLACE** all existing
-   *    item group lines for the check with this array. To keep any existing item
-   *    group lines, you must include them in this array even if they have not
-   *    changed. **Any item group lines not included will be removed.**
+   * 1. The check's item group lines (`itemGroupLines`) and item lines (`itemLines`)
+   *    share one list. If you include either array in your update, QuickBooks
+   *    Desktop removes every entry in that list whose `id` you omit. **Sending
+   *    `itemGroupLines` without `itemLines` removes all existing item lines.** To
+   *    keep a line or group unchanged, include an object with just its `id` in the
+   *    corresponding array. You do not need to list the lines inside an unchanged
+   *    group.
    *
    * 2. To add a new item group line, include it here with the `id` field set to
    *    `-1`.
    *
-   * 3. If you do not wish to modify any item group lines, omit this field entirely
-   *    to keep them unchanged.
+   * 3. To leave the entire list unchanged, omit both `itemGroupLines` and
+   *    `itemLines`.
    */
   itemGroupLines?: Array<CheckUpdateParams.ItemGroupLine>;
 
@@ -2567,15 +2586,18 @@ export interface CheckUpdateParams {
    *
    * **IMPORTANT**:
    *
-   * 1. Including this array in your update request will **REPLACE** all existing
-   *    item lines for the check with this array. To keep any existing item lines,
-   *    you must include them in this array even if they have not changed. **Any item
-   *    lines not included will be removed.**
+   * 1. The check's item lines (`itemLines`) and item group lines (`itemGroupLines`)
+   *    share one list. If you include either array in your update, QuickBooks
+   *    Desktop removes every entry in that list whose `id` you omit. **Sending
+   *    `itemLines` without `itemGroupLines` removes all existing item group lines.**
+   *    To keep a line or group unchanged, include an object with just its `id` in
+   *    the corresponding array. You do not need to list the lines inside an
+   *    unchanged group.
    *
    * 2. To add a new item line, include it here with the `id` field set to `-1`.
    *
-   * 3. If you do not wish to modify any item lines, omit this field entirely to keep
-   *    them unchanged.
+   * 3. To leave the entire list unchanged, omit both `itemLines` and
+   *    `itemGroupLines`.
    */
   itemLines?: Array<CheckUpdateParams.ItemLine>;
 
