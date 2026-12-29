@@ -6499,10 +6499,29 @@ paths:
         the bill.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The bill's item lines (`itemLines`) and item group lines
+        (`itemGroupLines`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `itemLines` without `itemGroupLines` removes all
+        existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -6840,19 +6859,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the bill with this
-                    array. To keep any existing item lines, you must include
-                    them in this array even if they have not changed. **Any item
-                    lines not included will be removed.**
+                    1. The bill's item lines (`itemLines`) and item group lines
+                    (`itemGroupLines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `itemLines`
+                    without `itemGroupLines` removes all existing item group
+                    lines.** To keep a line or group unchanged, include an
+                    object with just its `id` in the corresponding array. You do
+                    not need to list the lines inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -7049,19 +7071,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the bill with
-                    this array. To keep any existing item group lines, you must
-                    include them in this array even if they have not changed.
-                    **Any item group lines not included will be removed.**
+                    1. The bill's item group lines (`itemGroupLines`) and item
+                    lines (`itemLines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `itemGroupLines`
+                    without `itemLines` removes all existing item lines.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
@@ -11127,10 +11152,29 @@ paths:
         cannot modify checks created through the bill-payment workflow.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The check's item lines (`itemLines`) and item group lines
+        (`itemGroupLines`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `itemLines` without `itemGroupLines` removes all
+        existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -11492,19 +11536,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the check with this
-                    array. To keep any existing item lines, you must include
-                    them in this array even if they have not changed. **Any item
-                    lines not included will be removed.**
+                    1. The check's item lines (`itemLines`) and item group lines
+                    (`itemGroupLines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `itemLines`
+                    without `itemGroupLines` removes all existing item group
+                    lines.** To keep a line or group unchanged, include an
+                    object with just its `id` in the corresponding array. You do
+                    not need to list the lines inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -11701,19 +11748,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the check with
-                    this array. To keep any existing item group lines, you must
-                    include them in this array even if they have not changed.
-                    **Any item group lines not included will be removed.**
+                    1. The check's item group lines (`itemGroupLines`) and item
+                    lines (`itemLines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `itemGroupLines`
+                    without `itemLines` removes all existing item lines.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
@@ -14924,10 +14974,29 @@ paths:
         total is recalculated from the line details.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The credit card charge's item lines (`itemLines`) and item group
+        lines (`itemGroupLines`) share one list. If you include either array in
+        your update, QuickBooks Desktop removes every entry in that list whose
+        `id` you omit. **Sending `itemLines` without `itemGroupLines` removes
+        all existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -15144,19 +15213,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the credit card
-                    charge with this array. To keep any existing item lines, you
-                    must include them in this array even if they have not
-                    changed. **Any item lines not included will be removed.**
+                    1. The credit card charge's item lines (`itemLines`) and
+                    item group lines (`itemGroupLines`) share one list. If you
+                    include either array in your update, QuickBooks Desktop
+                    removes every entry in that list whose `id` you omit.
+                    **Sending `itemLines` without `itemGroupLines` removes all
+                    existing item group lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -15353,20 +15426,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the credit
-                    card charge with this array. To keep any existing item group
-                    lines, you must include them in this array even if they have
-                    not changed. **Any item group lines not included will be
-                    removed.**
+                    1. The credit card charge's item group lines
+                    (`itemGroupLines`) and item lines (`itemLines`) share one
+                    list. If you include either array in your update, QuickBooks
+                    Desktop removes every entry in that list whose `id` you
+                    omit. **Sending `itemGroupLines` without `itemLines` removes
+                    all existing item lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
@@ -17589,10 +17665,29 @@ paths:
         Updates an existing credit card credit.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The credit card credit's item lines (`itemLines`) and item group
+        lines (`itemGroupLines`) share one list. If you include either array in
+        your update, QuickBooks Desktop removes every entry in that list whose
+        `id` you omit. **Sending `itemLines` without `itemGroupLines` removes
+        all existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -17809,19 +17904,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the credit card
-                    credit with this array. To keep any existing item lines, you
-                    must include them in this array even if they have not
-                    changed. **Any item lines not included will be removed.**
+                    1. The credit card credit's item lines (`itemLines`) and
+                    item group lines (`itemGroupLines`) share one list. If you
+                    include either array in your update, QuickBooks Desktop
+                    removes every entry in that list whose `id` you omit.
+                    **Sending `itemLines` without `itemGroupLines` removes all
+                    existing item group lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -18018,20 +18117,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the credit
-                    card credit with this array. To keep any existing item group
-                    lines, you must include them in this array even if they have
-                    not changed. **Any item group lines not included will be
-                    removed.**
+                    1. The credit card credit's item group lines
+                    (`itemGroupLines`) and item lines (`itemLines`) share one
+                    list. If you include either array in your update, QuickBooks
+                    Desktop removes every entry in that list whose `id` you
+                    omit. **Sending `itemGroupLines` without `itemLines` removes
+                    all existing item lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
@@ -22200,9 +22302,25 @@ paths:
         Updates an existing credit memo.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The credit memo's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -22615,19 +22733,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the credit memo with
-                    this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The credit memo's line items (`lines`) and line item
+                    groups (`lineGroups`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -22851,20 +22972,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the credit
-                    memo with this array. To keep any existing line item groups,
-                    you must include them in this array even if they have not
-                    changed. **Any line item groups not included will be
-                    removed.**
+                    1. The credit memo's line item groups (`lineGroups`) and
+                    line items (`lines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -37488,9 +37611,25 @@ paths:
         Updates an existing estimate.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The estimate's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -37878,19 +38017,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the estimate with
-                    this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The estimate's line items (`lines`) and line item groups
+                    (`lineGroups`) share one list. If you include either array
+                    in your update, QuickBooks Desktop removes every entry in
+                    that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -38109,20 +38251,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the estimate
-                    with this array. To keep any existing line item groups, you
-                    must include them in this array even if they have not
-                    changed. **Any line item groups not included will be
-                    removed.**
+                    1. The estimate's line item groups (`lineGroups`) and line
+                    items (`lines`) share one list. If you include either array
+                    in your update, QuickBooks Desktop removes every entry in
+                    that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -46503,9 +46647,25 @@ paths:
         Updates an existing invoice.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The invoice's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -46983,19 +47143,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the invoice with
-                    this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The invoice's line items (`lines`) and line item groups
+                    (`lineGroups`) share one list. If you include either array
+                    in your update, QuickBooks Desktop removes every entry in
+                    that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -47224,20 +47387,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the invoice
-                    with this array. To keep any existing line item groups, you
-                    must include them in this array even if they have not
-                    changed. **Any line item groups not included will be
-                    removed.**
+                    1. The invoice's line item groups (`lineGroups`) and line
+                    items (`lines`) share one list. If you include either array
+                    in your update, QuickBooks Desktop removes every entry in
+                    that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -50836,10 +51001,29 @@ paths:
         Updates an existing item receipt.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The item receipt's item lines (`itemLines`) and item group lines
+        (`itemGroupLines`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `itemLines` without `itemGroupLines` removes all
+        existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -51064,19 +51248,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the item receipt
-                    with this array. To keep any existing item lines, you must
-                    include them in this array even if they have not changed.
-                    **Any item lines not included will be removed.**
+                    1. The item receipt's item lines (`itemLines`) and item
+                    group lines (`itemGroupLines`) share one list. If you
+                    include either array in your update, QuickBooks Desktop
+                    removes every entry in that list whose `id` you omit.
+                    **Sending `itemLines` without `itemGroupLines` removes all
+                    existing item group lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -51273,20 +51461,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the item
-                    receipt with this array. To keep any existing item group
-                    lines, you must include them in this array even if they have
-                    not changed. **Any item group lines not included will be
-                    removed.**
+                    1. The item receipt's item group lines (`itemGroupLines`)
+                    and item lines (`itemLines`) share one list. If you include
+                    either array in your update, QuickBooks Desktop removes
+                    every entry in that list whose `id` you omit. **Sending
+                    `itemGroupLines` without `itemLines` removes all existing
+                    item lines.** To keep a line or group unchanged, include an
+                    object with just its `id` in the corresponding array. You do
+                    not need to list the lines inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
@@ -63429,9 +63619,25 @@ paths:
         Updates an existing purchase order.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The purchase order's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -63838,19 +64044,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the purchase order
-                    with this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The purchase order's line items (`lines`) and line item
+                    groups (`lineGroups`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -64057,20 +64266,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the purchase
-                    order with this array. To keep any existing line item
-                    groups, you must include them in this array even if they
-                    have not changed. **Any line item groups not included will
-                    be removed.**
+                    1. The purchase order's line item groups (`lineGroups`) and
+                    line items (`lines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -73096,9 +73307,25 @@ paths:
         Updates an existing sales order.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The sales order's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -73494,19 +73721,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the sales order with
-                    this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The sales order's line items (`lines`) and line item
+                    groups (`lineGroups`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -73731,20 +73961,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the sales
-                    order with this array. To keep any existing line item
-                    groups, you must include them in this array even if they
-                    have not changed. **Any line item groups not included will
-                    be removed.**
+                    1. The sales order's line item groups (`lineGroups`) and
+                    line items (`lines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -76519,9 +76751,25 @@ paths:
         Funds, so don’t switch the deposit account in those scenarios.
 
 
-        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop
-        replaces each included line list with the array you send, so include
-        unchanged lines you want to keep and use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The sales receipt's line items (`lines`) and line item groups
+        (`lineGroups`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `lines` without `lineGroups` removes all existing
+        line item groups.** **Sending `lineGroups` without `lines` removes all
+        existing line items.** To keep a line or group unchanged, include an
+        object with just its `id` in the corresponding array. You do not need to
+        list the lines inside an unchanged group.
+
+
+        2. To add a new line item or line item group, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `lines` and
+        `lineGroups`.
       security:
         - BearerAuth: []
       parameters:
@@ -76948,19 +77196,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line items for the sales receipt
-                    with this array. To keep any existing line items, you must
-                    include them in this array even if they have not changed.
-                    **Any line items not included will be removed.**
+                    1. The sales receipt's line items (`lines`) and line item
+                    groups (`lineGroups`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lines` without
+                    `lineGroups` removes all existing line item groups.** To
+                    keep a line or group unchanged, include an object with just
+                    its `id` in the corresponding array. You do not need to list
+                    the lines inside an unchanged group.
 
 
                     2. To add a new line item, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any line items, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `lines` and
+                    `lineGroups`.
                   minItems: 1
                   type: array
                   items:
@@ -77191,20 +77442,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing line item groups for the sales
-                    receipt with this array. To keep any existing line item
-                    groups, you must include them in this array even if they
-                    have not changed. **Any line item groups not included will
-                    be removed.**
+                    1. The sales receipt's line item groups (`lineGroups`) and
+                    line items (`lines`) share one list. If you include either
+                    array in your update, QuickBooks Desktop removes every entry
+                    in that list whose `id` you omit. **Sending `lineGroups`
+                    without `lines` removes all existing line items.** To keep a
+                    line or group unchanged, include an object with just its
+                    `id` in the corresponding array. You do not need to list the
+                    lines inside an unchanged group.
 
 
                     2. To add a new line item group, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any line item groups, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `lineGroups` and `lines`.
                   minItems: 1
                   type: array
                   items:
@@ -93857,10 +94110,29 @@ paths:
         the amounts, memo, or line allocations that make up the credit.
 
 
-        **NOTE**: If you include `expenseLines`, `itemLines`, or
-        `itemGroupLines`, QuickBooks Desktop replaces each included line list
-        with the array you send, so include unchanged lines you want to keep and
-        use `id: "-1"` for new lines.
+        **IMPORTANT**:
+
+
+        1. The vendor credit's item lines (`itemLines`) and item group lines
+        (`itemGroupLines`) share one list. If you include either array in your
+        update, QuickBooks Desktop removes every entry in that list whose `id`
+        you omit. **Sending `itemLines` without `itemGroupLines` removes all
+        existing item group lines.** **Sending `itemGroupLines` without
+        `itemLines` removes all existing item lines.** To keep a line or group
+        unchanged, include an object with just its `id` in the corresponding
+        array. You do not need to list the lines inside an unchanged group.
+
+
+        2. To add a new item line or item group line, include it in the
+        corresponding array with the `id` field set to `-1`.
+
+
+        3. To leave the entire list unchanged, omit both `itemLines` and
+        `itemGroupLines`.
+
+
+        4. Expense lines form a separate list that QuickBooks Desktop replaces
+        only if you include `expenseLines`.
       security:
         - BearerAuth: []
       parameters:
@@ -94085,19 +94357,23 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item lines for the vendor credit
-                    with this array. To keep any existing item lines, you must
-                    include them in this array even if they have not changed.
-                    **Any item lines not included will be removed.**
+                    1. The vendor credit's item lines (`itemLines`) and item
+                    group lines (`itemGroupLines`) share one list. If you
+                    include either array in your update, QuickBooks Desktop
+                    removes every entry in that list whose `id` you omit.
+                    **Sending `itemLines` without `itemGroupLines` removes all
+                    existing item group lines.** To keep a line or group
+                    unchanged, include an object with just its `id` in the
+                    corresponding array. You do not need to list the lines
+                    inside an unchanged group.
 
 
                     2. To add a new item line, include it here with the `id`
                     field set to `-1`.
 
 
-                    3. If you do not wish to modify any item lines, omit this
-                    field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both `itemLines`
+                    and `itemGroupLines`.
                   minItems: 1
                   type: array
                   items:
@@ -94294,20 +94570,22 @@ paths:
                     **IMPORTANT**:
 
 
-                    1. Including this array in your update request will
-                    **REPLACE** all existing item group lines for the vendor
-                    credit with this array. To keep any existing item group
-                    lines, you must include them in this array even if they have
-                    not changed. **Any item group lines not included will be
-                    removed.**
+                    1. The vendor credit's item group lines (`itemGroupLines`)
+                    and item lines (`itemLines`) share one list. If you include
+                    either array in your update, QuickBooks Desktop removes
+                    every entry in that list whose `id` you omit. **Sending
+                    `itemGroupLines` without `itemLines` removes all existing
+                    item lines.** To keep a line or group unchanged, include an
+                    object with just its `id` in the corresponding array. You do
+                    not need to list the lines inside an unchanged group.
 
 
                     2. To add a new item group line, include it here with the
                     `id` field set to `-1`.
 
 
-                    3. If you do not wish to modify any item group lines, omit
-                    this field entirely to keep them unchanged.
+                    3. To leave the entire list unchanged, omit both
+                    `itemGroupLines` and `itemLines`.
                   minItems: 1
                   type: array
                   items:
