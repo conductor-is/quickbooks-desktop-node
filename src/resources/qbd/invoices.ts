@@ -60,9 +60,21 @@ export class Invoices extends APIResource {
   /**
    * Updates an existing invoice.
    *
-   * **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
-   * each included line list with the array you send, so include unchanged lines you
-   * want to keep and use `id: "-1"` for new lines.
+   * **IMPORTANT**:
+   *
+   * 1. The invoice's line items (`lines`) and line item groups (`lineGroups`) share
+   *    one list. If you include either array in your update, QuickBooks Desktop
+   *    removes every entry in that list whose `id` you omit. **Sending `lines`
+   *    without `lineGroups` removes all existing line item groups.** **Sending
+   *    `lineGroups` without `lines` removes all existing line items.** To keep a
+   *    line or group unchanged, include an object with just its `id` in the
+   *    corresponding array. You do not need to list the lines inside an unchanged
+   *    group.
+   *
+   * 2. To add a new line item or line item group, include it in the corresponding
+   *    array with the `id` field set to `-1`.
+   *
+   * 3. To leave the entire list unchanged, omit both `lines` and `lineGroups`.
    *
    * @example
    * ```ts
@@ -2815,16 +2827,17 @@ export interface InvoiceUpdateParams {
    *
    * **IMPORTANT**:
    *
-   * 1. Including this array in your update request will **REPLACE** all existing
-   *    line item groups for the invoice with this array. To keep any existing line
-   *    item groups, you must include them in this array even if they have not
-   *    changed. **Any line item groups not included will be removed.**
+   * 1. The invoice's line item groups (`lineGroups`) and line items (`lines`) share
+   *    one list. If you include either array in your update, QuickBooks Desktop
+   *    removes every entry in that list whose `id` you omit. **Sending `lineGroups`
+   *    without `lines` removes all existing line items.** To keep a line or group
+   *    unchanged, include an object with just its `id` in the corresponding array.
+   *    You do not need to list the lines inside an unchanged group.
    *
    * 2. To add a new line item group, include it here with the `id` field set to
    *    `-1`.
    *
-   * 3. If you do not wish to modify any line item groups, omit this field entirely
-   *    to keep them unchanged.
+   * 3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
    */
   lineGroups?: Array<InvoiceUpdateParams.LineGroup>;
 
@@ -2834,15 +2847,16 @@ export interface InvoiceUpdateParams {
    *
    * **IMPORTANT**:
    *
-   * 1. Including this array in your update request will **REPLACE** all existing
-   *    line items for the invoice with this array. To keep any existing line items,
-   *    you must include them in this array even if they have not changed. **Any line
-   *    items not included will be removed.**
+   * 1. The invoice's line items (`lines`) and line item groups (`lineGroups`) share
+   *    one list. If you include either array in your update, QuickBooks Desktop
+   *    removes every entry in that list whose `id` you omit. **Sending `lines`
+   *    without `lineGroups` removes all existing line item groups.** To keep a line
+   *    or group unchanged, include an object with just its `id` in the corresponding
+   *    array. You do not need to list the lines inside an unchanged group.
    *
    * 2. To add a new line item, include it here with the `id` field set to `-1`.
    *
-   * 3. If you do not wish to modify any line items, omit this field entirely to keep
-   *    them unchanged.
+   * 3. To leave the entire list unchanged, omit both `lines` and `lineGroups`.
    */
   lines?: Array<InvoiceUpdateParams.Line>;
 
