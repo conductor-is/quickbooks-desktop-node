@@ -22,13 +22,15 @@ const NOT_SET_UP_HINT =
 const END_USER_ID_HINT =
   'Pass `conductorEndUserId` from `conductor.endUsers.list()`. End-user ids belong to one Conductor project, so an id from another project or an earlier key does not work here.';
 // For INVALID_PARAMETERS, the API's answer to a parameter it does not take or a value of the wrong type. The
-// same code serves Conductor's MCP server at mcp.conductor.is, which lists describe_operation beside execute,
-// and a server run from this package, which lists search_docs, so the hint names both and the model calls
-// the one it has. describe_operation takes the REST operation (a report is `reports/<category>` and
-// `report`), has no entry for the end-user and auth-session methods, and describes the REST input without
+// hint names describe_operation, which Conductor's MCP server at mcp.conductor.is lists beside execute, and
+// the API reference, which every caller can read. It leaves out search_docs, which only a server run from
+// this package lists: mcp.conductor.is retired that tool, and a client there that kept an old tool list
+// still shows it, so naming it would send that caller to a tool that refuses every call.
+// describe_operation takes the REST operation (a report is `reports/<category>` and `report`), has no
+// entry for the end-user and auth-session methods, and describes the REST input without
 // `conductorEndUserId` (a header there) or `cursor` (which its list tools refuse), hence the rest.
 const INVALID_PARAMETERS_HINT =
-  'Look up the parameters of this method instead of guessing again: call `describe_operation` with its resource and operation (`invoices` and `list` for `conductor.qbd.invoices.list`, `reports/aging` and `report` for `conductor.qbd.reports.aging`), or `search_docs` with the method name where that tool is listed instead, or read https://docs.conductor.is/api-ref. `describe_operation` leaves out `conductorEndUserId` and `cursor`; keep them.';
+  'Look up the parameters of this method instead of guessing again: call `describe_operation` with its resource and operation (`invoices` and `list` for `conductor.qbd.invoices.list`, `reports/aging` and `report` for `conductor.qbd.reports.aging`), or read https://docs.conductor.is/api-ref. `describe_operation` leaves out `conductorEndUserId` and `cursor`; keep them.';
 
 // Replaces makeStatusError on the prototype that owns it (the SDK calls it as `this.makeStatusError` for
 // every non-2xx response) with a wrapper that rewrites the resulting error's message. The prototype, not

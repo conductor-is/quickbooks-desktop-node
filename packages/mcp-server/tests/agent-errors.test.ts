@@ -22,7 +22,7 @@ describe('formatAgentErrorMessage', () => {
       headersWith('req_123'),
     );
     expect(text).toBe(
-      'INVALID_PARAMETERS: Unrecognized key: "payeeIds" (HTTP 400, request req_123)\nLook up the parameters of this method instead of guessing again: call `describe_operation` with its resource and operation (`invoices` and `list` for `conductor.qbd.invoices.list`, `reports/aging` and `report` for `conductor.qbd.reports.aging`), or `search_docs` with the method name where that tool is listed instead, or read https://docs.conductor.is/api-ref. `describe_operation` leaves out `conductorEndUserId` and `cursor`; keep them.',
+      'INVALID_PARAMETERS: Unrecognized key: "payeeIds" (HTTP 400, request req_123)\nLook up the parameters of this method instead of guessing again: call `describe_operation` with its resource and operation (`invoices` and `list` for `conductor.qbd.invoices.list`, `reports/aging` and `report` for `conductor.qbd.reports.aging`), or read https://docs.conductor.is/api-ref. `describe_operation` leaves out `conductorEndUserId` and `cursor`; keep them.',
     );
     // Another invalid request carries its own next step and gets no lookup hint.
     expect(
