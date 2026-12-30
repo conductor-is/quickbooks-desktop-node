@@ -54,6 +54,7 @@ describe('resource journalEntries', () => {
       externalId: '12345678-abcd-1234-abcd-1234567890ab',
       isAdjustment: false,
       isHomeCurrencyAdjustment: false,
+      lineOrder: ['credit', 'debit', 'credit', 'debit'],
       refNumber: 'JE-1234',
     });
   });
