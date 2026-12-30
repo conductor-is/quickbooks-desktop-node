@@ -310,6 +310,16 @@ export interface JournalEntry {
   isHomeCurrencyAdjustment: boolean | null;
 
   /**
+   * An array with one string per debit or credit line, from top to bottom on the
+   * journal entry (`debit` for the next entry in `debitLines` or `credit` for the
+   * next in `creditLines`).
+   *
+   * **NOTE**: `lineOrder` is always present and is `[]` when both arrays are empty,
+   * including when `includeLineItems=false`.
+   */
+  lineOrder: Array<'debit' | 'credit'>;
+
+  /**
    * The type of object. This value is always `"qbd_journal_entry"`.
    */
   objectType: 'qbd_journal_entry';
@@ -835,6 +845,20 @@ export interface JournalEntryCreateParams {
    * foreign currency.
    */
   isHomeCurrencyAdjustment?: boolean;
+
+  /**
+   * Body param: An array that sets the order of the journal entry's debit and credit
+   * lines, with one string per entry (`debit` for the next entry in `debitLines` or
+   * `credit` for the next in `creditLines`).
+   *
+   * **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in
+   * `debitLines` before those in `creditLines`. The response shows the saved order
+   * in `lineOrder`.
+   *
+   * **IMPORTANT**: Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+   * invalid or its count differs from its array's length.
+   */
+  lineOrder?: Array<'debit' | 'credit'>;
 
   /**
    * Body param: The case-sensitive user-defined reference number for this journal

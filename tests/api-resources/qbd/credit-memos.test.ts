@@ -66,6 +66,7 @@ describe('resource creditMemos', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      lineOrder: ['line', 'line_group', 'line'],
       lines: [
         {
           amount: '1000.00',
@@ -214,6 +215,7 @@ describe('resource creditMemos', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      lineOrder: ['line', 'line_group', 'line'],
       lines: [
         {
           id: '456DEF-1234567890',
