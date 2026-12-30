@@ -329,6 +329,25 @@ export interface CreditCardCharge {
   itemGroupLines: Array<CreditCardCharge.ItemGroupLine>;
 
   /**
+   * This array shows the order in which QuickBooks Desktop stores the credit card
+   * charge's item lines and groups. `itemLineOrder` lists one value for each row,
+   * from top to bottom. `item_line` means the next row in `itemLines`.
+   * `item_group_line` means the next row in `itemGroupLines`.
+   *
+   * For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+   * service charge, then B's. If `itemLineOrder` is
+   * `["item_group_line", "item_line", "item_group_line", "item_line"]`, the four
+   * rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+   * `itemLines[1]`. Each charge appears directly below its group.
+   *
+   * **NOTE**: Each group counts once. `itemLineOrder` excludes `expenseLines` and
+   * lines inside groups. Every response includes `itemLineOrder`. It is `[]` when
+   * `itemLines` and `itemGroupLines` are empty, including when
+   * `includeLineItems=false`.
+   */
+  itemLineOrder: Array<'item_line' | 'item_group_line'>;
+
+  /**
    * The credit card charge's item lines, each representing the purchase of a
    * specific item or service.
    */
@@ -1751,6 +1770,30 @@ export interface CreditCardChargeCreateParams {
   itemGroupLines?: Array<CreditCardChargeCreateParams.ItemGroupLine>;
 
   /**
+   * Body param: Use this array to choose where item lines and groups appear on the
+   * credit card charge. `itemLineOrder` lists one value for each row, from top to
+   * bottom. `item_line` means the next row in `itemLines`. `item_group_line` means
+   * the next row in `itemGroupLines`.
+   *
+   * For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+   * service charge, then B's. To put each charge directly below its group, set
+   * `itemLineOrder` to
+   * `["item_group_line", "item_line", "item_group_line", "item_line"]`. The four
+   * rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+   * `itemLines[1]`.
+   *
+   * **IMPORTANT**: Include one `item_line` per row in `itemLines` and one
+   * `item_group_line` per group in `itemGroupLines`. Do not count `expenseLines` or
+   * lines inside groups. Conductor rejects other values or incorrect counts with
+   * HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+   *
+   * **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop places all rows from
+   * `itemLines` before those from `itemGroupLines`. Check `itemLineOrder` in the
+   * response to verify the stored order.
+   */
+  itemLineOrder?: Array<'item_line' | 'item_group_line'>;
+
+  /**
    * Body param: The credit card charge's item lines, each representing the purchase
    * of a specific item or service.
    */
@@ -2306,6 +2349,32 @@ export interface CreditCardChargeUpdateParams {
    *    `itemLines`.
    */
   itemGroupLines?: Array<CreditCardChargeUpdateParams.ItemGroupLine>;
+
+  /**
+   * Body param: Use this array to choose where new item lines and groups appear on
+   * the credit card charge. `itemLineOrder` lists one value per row you keep or add,
+   * from top to bottom. `item_line` means the next row in `itemLines`.
+   * `item_group_line` means the next row in `itemGroupLines`.
+   *
+   * For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+   * service charge, then B's. Set each charge's `id` to `-1`. To put each charge
+   * directly below its group, set `itemLineOrder` to
+   * `["item_group_line", "item_line", "item_group_line", "item_line"]`. The four
+   * rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+   * `itemLines[1]`.
+   *
+   * **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+   * relative order last returned in `itemLineOrder`. Otherwise, QuickBooks Desktop
+   * rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+   * group counts once. Do not count its lines or `expenseLines`. Invalid values or
+   * counts return HTTP `400` (`INVALID_PARAMETERS`).
+   *
+   * **NOTE**: Without `itemLineOrder`, a new line immediately follows the line you
+   * list before it in `itemLines`. If listed first in `itemLines`, it goes first. A
+   * new group goes directly before the next existing group you list in
+   * `itemGroupLines`. If there is none, it goes last.
+   */
+  itemLineOrder?: Array<'item_line' | 'item_group_line'>;
 
   /**
    * Body param: The credit card charge's item lines, each representing the purchase
