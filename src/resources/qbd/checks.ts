@@ -322,6 +322,17 @@ export interface Check {
   itemGroupLines: Array<Check.ItemGroupLine>;
 
   /**
+   * An array with one string per item line or item group line, from top to bottom on
+   * the check (`item_line` for the next entry in `itemLines` or `item_group_line`
+   * for the next in `itemGroupLines`).
+   *
+   * **NOTE**: Each group counts once. `itemLineOrder` is always present and is `[]`
+   * when both arrays are empty, including when `includeLineItems=false`.
+   * `expenseLines` form a separate list.
+   */
+  itemLineOrder: Array<'item_line' | 'item_group_line'>;
+
+  /**
    * The check's item lines, each representing the purchase of a specific item or
    * service.
    */
@@ -1904,6 +1915,21 @@ export interface CheckCreateParams {
   itemGroupLines?: Array<CheckCreateParams.ItemGroupLine>;
 
   /**
+   * Body param: An array that sets the order of the check's item lines and item
+   * group lines, with one string per entry (`item_line` for the next entry in
+   * `itemLines` or `item_group_line` for the next in `itemGroupLines`).
+   *
+   * **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+   * `itemLines` before those in `itemGroupLines`. The response shows the saved order
+   * in `itemLineOrder`.
+   *
+   * **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+   * inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+   * invalid or its count differs from its array's length.
+   */
+  itemLineOrder?: Array<'item_line' | 'item_group_line'>;
+
+  /**
    * Body param: The check's item lines, each representing the purchase of a specific
    * item or service.
    */
@@ -2579,6 +2605,25 @@ export interface CheckUpdateParams {
    *    `itemLines`.
    */
   itemGroupLines?: Array<CheckUpdateParams.ItemGroupLine>;
+
+  /**
+   * Body param: To insert entries anywhere on the check, preserve existing entries'
+   * relative order and send an array with one string per listed item line or group
+   * (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+   * `itemGroupLines`).
+   *
+   * **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+   * inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+   * values or counts. Keep existing entries in the order last returned in
+   * `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+   * `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+   *
+   * **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+   * item line goes directly after the previous entry in `itemLines`, or first if
+   * none precedes it. Each added item group line goes directly before the next
+   * existing entry in `itemGroupLines`, or last if none follows.
+   */
+  itemLineOrder?: Array<'item_line' | 'item_group_line'>;
 
   /**
    * Body param: The check's item lines, each representing the purchase of a specific

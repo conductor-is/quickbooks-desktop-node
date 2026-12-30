@@ -360,6 +360,16 @@ export interface Invoice {
   lineGroups: Array<Invoice.LineGroup>;
 
   /**
+   * An array with one string per line item or line item group, from top to bottom on
+   * the invoice (`line` for the next entry in `lines` or `line_group` for the next
+   * in `lineGroups`).
+   *
+   * **NOTE**: Each group counts once. `lineOrder` is always present and is `[]` when
+   * both arrays are empty, including when `includeLineItems=false`.
+   */
+  lineOrder: Array<'line' | 'line_group'>;
+
+  /**
    * The invoice's line items, each representing a single product or service sold.
    */
   lines: Array<Invoice.Line>;
@@ -2036,6 +2046,20 @@ export interface InvoiceCreateParams {
   lineGroups?: Array<InvoiceCreateParams.LineGroup>;
 
   /**
+   * Body param: An array that sets the order of the invoice's line items and line
+   * item groups, with one string per entry (`line` for the next entry in `lines` or
+   * `line_group` for the next in `lineGroups`).
+   *
+   * **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in `lines`
+   * before those in `lineGroups`. The response shows the saved order in `lineOrder`.
+   *
+   * **IMPORTANT**: Count each group once. Do not count lines inside groups.
+   * Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is invalid or its
+   * count differs from its array's length.
+   */
+  lineOrder?: Array<'line' | 'line_group'>;
+
+  /**
    * Body param: The invoice's line items, each representing a single product or
    * service sold.
    */
@@ -2840,6 +2864,25 @@ export interface InvoiceUpdateParams {
    * 3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
    */
   lineGroups?: Array<InvoiceUpdateParams.LineGroup>;
+
+  /**
+   * Body param: To insert entries anywhere on the invoice, preserve existing
+   * entries' relative order and send an array with one string per listed line item
+   * or group (`line` for the next in `lines` or `line_group` for the next in
+   * `lineGroups`).
+   *
+   * **IMPORTANT**: Count each group once. Do not count lines inside groups.
+   * Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid values or
+   * counts. Keep existing entries in the order last returned in `lineOrder`.
+   * Otherwise, QuickBooks Desktop rejects the entire update (error `3290`, HTTP
+   * `502`, `QBD_REQUEST_ERROR`).
+   *
+   * **NOTE**: Without `lineOrder`, existing entries keep their order. Each added
+   * line item goes directly after the previous entry in `lines`, or first if none
+   * precedes it. Each added group goes directly before the next existing entry in
+   * `lineGroups`, or last if none follows.
+   */
+  lineOrder?: Array<'line' | 'line_group'>;
 
   /**
    * Body param: The invoice's line items, each representing a single product or
