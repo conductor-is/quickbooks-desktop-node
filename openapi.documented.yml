@@ -5925,6 +5925,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the bill. `itemLineOrder` lists one value for each row,
+                    from top to bottom. `item_line` means the next row in
+                    `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - vendorId
                 - transactionDate
@@ -7369,6 +7409,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the bill. `itemLineOrder` lists one value per row
+                    you keep or add, from top to bottom. `item_line` means the
+                    next row in `itemLines`. `item_group_line` means the next
+                    row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -10582,6 +10665,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the check. `itemLineOrder` lists one value for each row,
+                    from top to bottom. `item_line` means the next row in
+                    `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - bankAccountId
                 - transactionDate
@@ -12046,6 +12169,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the check. `itemLineOrder` lists one value per row
+                    you keep or add, from top to bottom. `item_line` means the
+                    next row in `itemLines`. `item_group_line` means the next
+                    row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -14415,6 +14581,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the credit card charge. `itemLineOrder` lists one value
+                    for each row, from top to bottom. `item_line` means the next
+                    row in `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - accountId
                 - transactionDate
@@ -15725,6 +15931,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the credit card charge. `itemLineOrder` lists one
+                    value per row you keep or add, from top to bottom.
+                    `item_line` means the next row in `itemLines`.
+                    `item_group_line` means the next row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -17108,6 +17357,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the credit card credit. `itemLineOrder` lists one value
+                    for each row, from top to bottom. `item_line` means the next
+                    row in `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - accountId
                 - transactionDate
@@ -18416,6 +18705,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the credit card credit. `itemLineOrder` lists one
+                    value per row you keep or add, from top to bottom.
+                    `item_line` means the next row in `itemLines`.
+                    `item_group_line` means the next row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -21741,6 +22073,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the credit memo. `lineOrder` lists one value for each
+                    row, from top to bottom. `line` means the next row in
+                    `lines`. `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - customerId
                 - transactionDate
@@ -23301,6 +23670,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the credit memo. `lineOrder` lists one value per
+                    row you keep or add, from top to bottom. `line` means the
+                    next row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -37053,6 +37464,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the estimate. `lineOrder` lists one value for each row,
+                    from top to bottom. `line` means the next row in `lines`.
+                    `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - customerId
                 - transactionDate
@@ -38575,6 +39023,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the estimate. `lineOrder` lists one value per row
+                    you keep or add, from top to bottom. `line` means the next
+                    row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -46077,6 +46567,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the invoice. `lineOrder` lists one value for each row,
+                    from top to bottom. `line` means the next row in `lines`.
+                    `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - customerId
                 - transactionDate
@@ -47723,6 +48250,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the invoice. `lineOrder` lists one value per row
+                    you keep or add, from top to bottom. `line` means the next
+                    row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -50438,6 +51007,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the item receipt. `itemLineOrder` lists one value for
+                    each row, from top to bottom. `item_line` means the next row
+                    in `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - vendorId
                 - transactionDate
@@ -51759,6 +52368,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the item receipt. `itemLineOrder` lists one value
+                    per row you keep or add, from top to bottom. `item_line`
+                    means the next row in `itemLines`. `item_group_line` means
+                    the next row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -53305,6 +53957,42 @@ paths:
                     required:
                       - accountId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - debit
+                      - credit
+                  description: >-
+                    Use this array to choose where debit and credit lines appear
+                    on the journal entry. `lineOrder` lists one value for each
+                    row, from top to bottom. `debit` means the next row in
+                    `debitLines`. `credit` means the next row in `creditLines`.
+
+
+                    For example, suppose `creditLines` and `debitLines` each
+                    contain two rows. To put a credit directly above each debit,
+                    set `lineOrder` to `["credit", "debit", "credit", "debit"]`.
+                    The four rows are `creditLines[0]`, `debitLines[0]`,
+                    `creditLines[1]`, and `debitLines[1]`.
+
+
+                    **IMPORTANT**: Include one `debit` per row in `debitLines`
+                    and one `credit` per row in `creditLines`. Conductor rejects
+                    other values or incorrect counts with HTTP `400`
+                    (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `debitLines` before those from `creditLines`.
+                    Check `lineOrder` in the response to verify the stored
+                    order.
+                  example:
+                    - credit
+                    - debit
+                    - credit
+                    - debit
               required:
                 - transactionDate
               additionalProperties: false
@@ -63057,6 +63745,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the purchase order. `lineOrder` lists one value for each
+                    row, from top to bottom. `line` means the next row in
+                    `lines`. `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - transactionDate
               additionalProperties: false
@@ -64582,6 +65307,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the purchase order. `lineOrder` lists one value
+                    per row you keep or add, from top to bottom. `line` means
+                    the next row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -72741,6 +73508,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the sales order. `lineOrder` lists one value for each
+                    row, from top to bottom. `line` means the next row in
+                    `lines`. `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
                 salesChannelName:
                   description: The type of the sales channel for this sales order.
                   example: ecommerce
@@ -74291,6 +75095,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the sales order. `lineOrder` lists one value per
+                    row you keep or add, from top to bottom. `line` means the
+                    next row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
                 salesChannelName:
                   description: The type of the sales channel for this sales order.
                   example: ecommerce
@@ -76196,6 +77042,43 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where line items and groups appear
+                    on the sales receipt. `lineOrder` lists one value for each
+                    row, from top to bottom. `line` means the next row in
+                    `lines`. `line_group` means the next row in `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. To put each charge
+                    directly below its group, set `lineOrder` to `["line_group",
+                    "line", "line_group", "line"]`. The four rows are
+                    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and
+                    `lines[1]`.
+
+
+                    **IMPORTANT**: Include one `line` per row in `lines` and one
+                    `line_group` per group in `lineGroups`. Do not count lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places
+                    all rows from `lines` before those from `lineGroups`. Check
+                    `lineOrder` in the response to verify the stored order.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - transactionDate
               additionalProperties: false
@@ -77783,6 +78666,48 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                lineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - line
+                      - line_group
+                  description: >-
+                    Use this array to choose where new line items and groups
+                    appear on the sales receipt. `lineOrder` lists one value per
+                    row you keep or add, from top to bottom. `line` means the
+                    next row in `lines`. `line_group` means the next row in
+                    `lineGroups`.
+
+
+                    For example, `lineGroups` lists groups A and B. `lines`
+                    lists A's service charge, then B's. Set each charge's `id`
+                    to `-1`. To put each charge directly below its group, set
+                    `lineOrder` to `["line_group", "line", "line_group",
+                    "line"]`. The four rows are `lineGroups[0]`, `lines[0]`,
+                    `lineGroups[1]`, and `lines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `lineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines. Invalid values or counts return HTTP `400`
+                    (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `lineOrder`, a new line immediately
+                    follows the line you list before it in `lines`. If listed
+                    first in `lines`, it goes first. A new group goes directly
+                    before the next existing group you list in `lineGroups`. If
+                    there is none, it goes last.
+                  example:
+                    - line_group
+                    - line
+                    - line_group
+                    - line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -93545,6 +94470,46 @@ paths:
                     required:
                       - itemGroupId
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where item lines and groups appear
+                    on the vendor credit. `itemLineOrder` lists one value for
+                    each row, from top to bottom. `item_line` means the next row
+                    in `itemLines`. `item_group_line` means the next row in
+                    `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. To put each
+                    charge directly below its group, set `itemLineOrder` to
+                    `["item_group_line", "item_line", "item_group_line",
+                    "item_line"]`. The four rows are `itemGroupLines[0]`,
+                    `itemLines[0]`, `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: Include one `item_line` per row in
+                    `itemLines` and one `item_group_line` per group in
+                    `itemGroupLines`. Do not count `expenseLines` or lines
+                    inside groups. Conductor rejects other values or incorrect
+                    counts with HTTP `400` (`INVALID_PARAMETERS`) before
+                    contacting QuickBooks Desktop.
+
+
+                    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop
+                    places all rows from `itemLines` before those from
+                    `itemGroupLines`. Check `itemLineOrder` in the response to
+                    verify the stored order.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - vendorId
                 - transactionDate
@@ -94868,6 +95833,49 @@ paths:
                     required:
                       - id
                     additionalProperties: false
+                itemLineOrder:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - item_line
+                      - item_group_line
+                  description: >-
+                    Use this array to choose where new item lines and groups
+                    appear on the vendor credit. `itemLineOrder` lists one value
+                    per row you keep or add, from top to bottom. `item_line`
+                    means the next row in `itemLines`. `item_group_line` means
+                    the next row in `itemGroupLines`.
+
+
+                    For example, `itemGroupLines` lists groups A and B.
+                    `itemLines` lists A's service charge, then B's. Set each
+                    charge's `id` to `-1`. To put each charge directly below its
+                    group, set `itemLineOrder` to `["item_group_line",
+                    "item_line", "item_group_line", "item_line"]`. The four rows
+                    are `itemGroupLines[0]`, `itemLines[0]`,
+                    `itemGroupLines[1]`, and `itemLines[1]`.
+
+
+                    **IMPORTANT**: You choose only where new rows go. Keep
+                    existing rows in the relative order last returned in
+                    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the
+                    entire update (error `3290`, HTTP `502`,
+                    `QBD_REQUEST_ERROR`). Each group counts once. Do not count
+                    its lines or `expenseLines`. Invalid values or counts return
+                    HTTP `400` (`INVALID_PARAMETERS`).
+
+
+                    **NOTE**: Without `itemLineOrder`, a new line immediately
+                    follows the line you list before it in `itemLines`. If
+                    listed first in `itemLines`, it goes first. A new group goes
+                    directly before the next existing group you list in
+                    `itemGroupLines`. If there is none, it goes last.
+                  example:
+                    - item_group_line
+                    - item_line
+                    - item_group_line
+                    - item_line
               required:
                 - revisionNumber
               additionalProperties: false
@@ -99855,6 +100863,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The bill's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            bill's item lines and groups. `itemLineOrder` lists one value for
+            each row, from top to bottom. `item_line` means the next row in
+            `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         openAmount:
           anyOf:
             - type: string
@@ -99932,6 +100972,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - openAmount
         - customFields
       additionalProperties: false
@@ -101474,6 +102515,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The check's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            check's item lines and groups. `itemLineOrder` lists one value for
+            each row, from top to bottom. `item_line` means the next row in
+            `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         customFields:
           type: array
           items:
@@ -101512,6 +102585,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - customFields
       additionalProperties: false
       title: The Check object
@@ -102045,6 +103119,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The credit card charge's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            credit card charge's item lines and groups. `itemLineOrder` lists
+            one value for each row, from top to bottom. `item_line` means the
+            next row in `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         customFields:
           type: array
           items:
@@ -102079,6 +103185,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - customFields
       additionalProperties: false
       title: The Credit Card Charge object
@@ -102272,6 +103379,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The credit card credit's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            credit card credit's item lines and groups. `itemLineOrder` lists
+            one value for each row, from top to bottom. `item_line` means the
+            next row in `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         customFields:
           type: array
           items:
@@ -102306,6 +103445,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - customFields
       additionalProperties: false
       title: The Credit Card Credit object
@@ -103313,6 +104453,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_credit_memo_line_group"
           description: The credit memo's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            credit memo's line items and groups. `lineOrder` lists one value for
+            each row, from top to bottom. `line` means the next row in `lines`.
+            `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -103368,6 +104537,7 @@ components:
         - linkedTransactions
         - lines
         - lineGroups
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Credit Memo object
@@ -107204,6 +108374,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_estimate_line_group"
           description: The estimate's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            estimate's line items and groups. `lineOrder` lists one value for
+            each row, from top to bottom. `line` means the next row in `lines`.
+            `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -107254,6 +108453,7 @@ components:
         - linkedTransactions
         - lines
         - lineGroups
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Estimate object
@@ -109587,6 +110787,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_invoice_line_group"
           description: The invoice's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            invoice's line items and groups. `lineOrder` lists one value for
+            each row, from top to bottom. `line` means the next row in `lines`.
+            `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -109646,6 +110875,7 @@ components:
         - linkedTransactions
         - lines
         - lineGroups
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Invoice object
@@ -110532,6 +111762,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The item receipt's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            item receipt's item lines and groups. `itemLineOrder` lists one
+            value for each row, from top to bottom. `item_line` means the next
+            row in `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         customFields:
           type: array
           items:
@@ -110568,6 +111830,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - customFields
       additionalProperties: false
       title: The Item Receipt object
@@ -110867,6 +112130,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_journal_credit_line"
           description: The journal entry's credit lines.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - debit
+              - credit
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            journal entry's debit and credit lines. `lineOrder` lists one value
+            for each row, from top to bottom. `debit` means the next row in
+            `debitLines`. `credit` means the next row in `creditLines`.
+
+
+            For example, suppose `creditLines` and `debitLines` each contain two
+            rows. If `lineOrder` is `["credit", "debit", "credit", "debit"]`,
+            the four rows are `creditLines[0]`, `debitLines[0]`,
+            `creditLines[1]`, and `debitLines[1]`. The form shows a credit
+            directly above each debit.
+
+
+            **NOTE**: Every response includes `lineOrder`. It is `[]` when
+            `debitLines` and `creditLines` are empty, including when
+            `includeLineItems=false`.
+          example:
+            - credit
+            - debit
+            - credit
+            - debit
         customFields:
           type: array
           items:
@@ -110897,6 +112189,7 @@ components:
         - externalId
         - debitLines
         - creditLines
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Journal Entry object
@@ -113614,6 +114907,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_purchase_order_line_group"
           description: The purchase order's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            purchase order's line items and groups. `lineOrder` lists one value
+            for each row, from top to bottom. `line` means the next row in
+            `lines`. `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -113665,6 +114987,7 @@ components:
         - linkedTransactions
         - lines
         - lineGroups
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Purchase Order object
@@ -115251,6 +116574,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_sales_order_line_group"
           description: The sales order's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            sales order's line items and groups. `lineOrder` lists one value for
+            each row, from top to bottom. `line` means the next row in `lines`.
+            `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -115326,6 +116678,7 @@ components:
         - linkedTransactions
         - lines
         - lineGroups
+        - lineOrder
         - customFields
         - salesChannelName
         - salesStoreName
@@ -116247,6 +117600,35 @@ components:
           items:
             $ref: "#/components/schemas/qbd_sales_receipt_line_group"
           description: The sales receipt's line item groups, each representing a predefined set of related items.
+        lineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - line
+              - line_group
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            sales receipt's line items and groups. `lineOrder` lists one value
+            for each row, from top to bottom. `line` means the next row in
+            `lines`. `line_group` means the next row in `lineGroups`.
+
+
+            For example, `lineGroups` lists groups A and B. `lines` lists A's
+            service charge, then B's. If `lineOrder` is `["line_group", "line",
+            "line_group", "line"]`, the four rows are `lineGroups[0]`,
+            `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `lineOrder` excludes lines inside
+            groups. Every response includes `lineOrder`. It is `[]` when `lines`
+            and `lineGroups` are empty, including when `includeLineItems=false`.
+          example:
+            - line_group
+            - line
+            - line_group
+            - line
         customFields:
           type: array
           items:
@@ -116301,6 +117683,7 @@ components:
         - externalId
         - lines
         - lineGroups
+        - lineOrder
         - customFields
       additionalProperties: false
       title: The Sales Receipt object
@@ -118883,6 +120266,38 @@ components:
           items:
             $ref: "#/components/schemas/qbd_item_group_line_item"
           description: The vendor credit's item group lines, each representing a predefined set of items bundled together because they are commonly purchased together or grouped for faster entry.
+        itemLineOrder:
+          type: array
+          items:
+            type: string
+            enum:
+              - item_line
+              - item_group_line
+          description: >-
+            This array shows the order in which QuickBooks Desktop stores the
+            vendor credit's item lines and groups. `itemLineOrder` lists one
+            value for each row, from top to bottom. `item_line` means the next
+            row in `itemLines`. `item_group_line` means the next row in
+            `itemGroupLines`.
+
+
+            For example, `itemGroupLines` lists groups A and B. `itemLines`
+            lists A's service charge, then B's. If `itemLineOrder` is
+            `["item_group_line", "item_line", "item_group_line", "item_line"]`,
+            the four rows are `itemGroupLines[0]`, `itemLines[0]`,
+            `itemGroupLines[1]`, and `itemLines[1]`. Each charge appears
+            directly below its group.
+
+
+            **NOTE**: Each group counts once. `itemLineOrder` excludes
+            `expenseLines` and lines inside groups. Every response includes
+            `itemLineOrder`. It is `[]` when `itemLines` and `itemGroupLines`
+            are empty, including when `includeLineItems=false`.
+          example:
+            - item_group_line
+            - item_line
+            - item_group_line
+            - item_line
         openAmount:
           anyOf:
             - type: string
@@ -118935,6 +120350,7 @@ components:
         - expenseLines
         - itemLines
         - itemGroupLines
+        - itemLineOrder
         - openAmount
         - customFields
       additionalProperties: false
