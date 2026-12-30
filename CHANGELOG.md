@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.7.1](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.7.0...v16.7.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **mcp:** stop pointing the execute parameter hint at search_docs ([a19576e](https://github.com/conductor-is/quickbooks-desktop-node/commit/a19576ef80c1857730f4d8f874ed019f94b6bcdb))
+
 ## [16.7.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.6.0...v16.7.0) (2026-12-30)
 
 
