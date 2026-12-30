@@ -1,5 +1,23 @@
 # Changelog
 
+## [16.7.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.6.0...v16.7.0) (2026-12-30)
+
+
+### Features
+
+* **api:** state and return the order of lines and line groups ([b560996](https://github.com/conductor-is/quickbooks-desktop-node/commit/b5609968a7e958f649c001dfb1962c5bebf1db2c))
+
+
+### Bug Fixes
+
+* **api:** correct the texts on what an update's line arrays remove ([c32a477](https://github.com/conductor-is/quickbooks-desktop-node/commit/c32a477f175640940949034f5ffcae42ff81c346))
+
+
+### Chores
+
+* **api:** update documented OpenAPI spec for download ([88e37f5](https://github.com/conductor-is/quickbooks-desktop-node/commit/88e37f514c895830c4f883b62f6ec3bd52838958))
+* **api:** update documented OpenAPI spec for download ([d13406a](https://github.com/conductor-is/quickbooks-desktop-node/commit/d13406a123efb62185fcac9cb22ed5033a627f38))
+
 ## [16.6.0](https://github.com/conductor-is/quickbooks-desktop-node/compare/v16.5.0...v16.6.0) (2026-12-28)
 
 
