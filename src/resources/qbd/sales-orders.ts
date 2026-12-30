@@ -319,6 +319,24 @@ export interface SalesOrder {
   lineGroups: Array<SalesOrder.LineGroup>;
 
   /**
+   * This array shows the order in which QuickBooks Desktop stores the sales order's
+   * line items and groups. `lineOrder` lists one value for each row, from top to
+   * bottom. `line` means the next row in `lines`. `line_group` means the next row in
+   * `lineGroups`.
+   *
+   * For example, `lineGroups` lists groups A and B. `lines` lists A's service
+   * charge, then B's. If `lineOrder` is
+   * `["line_group", "line", "line_group", "line"]`, the four rows are
+   * `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge
+   * appears directly below its group.
+   *
+   * **NOTE**: Each group counts once. `lineOrder` excludes lines inside groups.
+   * Every response includes `lineOrder`. It is `[]` when `lines` and `lineGroups`
+   * are empty, including when `includeLineItems=false`.
+   */
+  lineOrder: Array<'line' | 'line_group'>;
+
+  /**
    * The sales order's line items, each representing a single product or service
    * ordered.
    */
@@ -1910,6 +1928,28 @@ export interface SalesOrderCreateParams {
   lineGroups?: Array<SalesOrderCreateParams.LineGroup>;
 
   /**
+   * Body param: Use this array to choose where line items and groups appear on the
+   * sales order. `lineOrder` lists one value for each row, from top to bottom.
+   * `line` means the next row in `lines`. `line_group` means the next row in
+   * `lineGroups`.
+   *
+   * For example, `lineGroups` lists groups A and B. `lines` lists A's service
+   * charge, then B's. To put each charge directly below its group, set `lineOrder`
+   * to `["line_group", "line", "line_group", "line"]`. The four rows are
+   * `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+   *
+   * **IMPORTANT**: Include one `line` per row in `lines` and one `line_group` per
+   * group in `lineGroups`. Do not count lines inside groups. Conductor rejects other
+   * values or incorrect counts with HTTP `400` (`INVALID_PARAMETERS`) before
+   * contacting QuickBooks Desktop.
+   *
+   * **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+   * `lines` before those from `lineGroups`. Check `lineOrder` in the response to
+   * verify the stored order.
+   */
+  lineOrder?: Array<'line' | 'line_group'>;
+
+  /**
    * Body param: The sales order's line items, each representing a single product or
    * service ordered.
    *
@@ -2560,6 +2600,31 @@ export interface SalesOrderUpdateParams {
    * 3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
    */
   lineGroups?: Array<SalesOrderUpdateParams.LineGroup>;
+
+  /**
+   * Body param: Use this array to choose where new line items and groups appear on
+   * the sales order. `lineOrder` lists one value per row you keep or add, from top
+   * to bottom. `line` means the next row in `lines`. `line_group` means the next row
+   * in `lineGroups`.
+   *
+   * For example, `lineGroups` lists groups A and B. `lines` lists A's service
+   * charge, then B's. Set each charge's `id` to `-1`. To put each charge directly
+   * below its group, set `lineOrder` to
+   * `["line_group", "line", "line_group", "line"]`. The four rows are
+   * `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+   *
+   * **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+   * relative order last returned in `lineOrder`. Otherwise, QuickBooks Desktop
+   * rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+   * group counts once. Do not count its lines. Invalid values or counts return HTTP
+   * `400` (`INVALID_PARAMETERS`).
+   *
+   * **NOTE**: Without `lineOrder`, a new line immediately follows the line you list
+   * before it in `lines`. If listed first in `lines`, it goes first. A new group
+   * goes directly before the next existing group you list in `lineGroups`. If there
+   * is none, it goes last.
+   */
+  lineOrder?: Array<'line' | 'line_group'>;
 
   /**
    * Body param: The sales order's line items, each representing a single product or

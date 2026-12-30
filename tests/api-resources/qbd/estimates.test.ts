@@ -64,6 +64,7 @@ describe('resource estimates', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      lineOrder: ['line_group', 'line', 'line_group', 'line'],
       lines: [
         {
           amount: '1000.00',
@@ -208,6 +209,7 @@ describe('resource estimates', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      lineOrder: ['line_group', 'line', 'line_group', 'line'],
       lines: [
         {
           id: '456DEF-1234567890',

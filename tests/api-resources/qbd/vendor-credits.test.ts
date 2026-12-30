@@ -65,6 +65,7 @@ describe('resource vendorCredits', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      itemLineOrder: ['item_group_line', 'item_line', 'item_group_line', 'item_line'],
       itemLines: [
         {
           amount: '1000.00',
@@ -190,6 +191,7 @@ describe('resource vendorCredits', () => {
           unitOfMeasure: 'Each',
         },
       ],
+      itemLineOrder: ['item_group_line', 'item_line', 'item_group_line', 'item_line'],
       itemLines: [
         {
           id: '456DEF-1234567890',

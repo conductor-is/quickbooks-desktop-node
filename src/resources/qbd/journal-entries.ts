@@ -310,6 +310,22 @@ export interface JournalEntry {
   isHomeCurrencyAdjustment: boolean | null;
 
   /**
+   * This array shows the order in which QuickBooks Desktop stores the journal
+   * entry's debit and credit lines. `lineOrder` lists one value for each row, from
+   * top to bottom. `debit` means the next row in `debitLines`. `credit` means the
+   * next row in `creditLines`.
+   *
+   * For example, suppose `creditLines` and `debitLines` each contain two rows. If
+   * `lineOrder` is `["credit", "debit", "credit", "debit"]`, the four rows are
+   * `creditLines[0]`, `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`. The
+   * form shows a credit directly above each debit.
+   *
+   * **NOTE**: Every response includes `lineOrder`. It is `[]` when `debitLines` and
+   * `creditLines` are empty, including when `includeLineItems=false`.
+   */
+  lineOrder: Array<'debit' | 'credit'>;
+
+  /**
    * The type of object. This value is always `"qbd_journal_entry"`.
    */
   objectType: 'qbd_journal_entry';
@@ -835,6 +851,27 @@ export interface JournalEntryCreateParams {
    * foreign currency.
    */
   isHomeCurrencyAdjustment?: boolean;
+
+  /**
+   * Body param: Use this array to choose where debit and credit lines appear on the
+   * journal entry. `lineOrder` lists one value for each row, from top to bottom.
+   * `debit` means the next row in `debitLines`. `credit` means the next row in
+   * `creditLines`.
+   *
+   * For example, suppose `creditLines` and `debitLines` each contain two rows. To
+   * put a credit directly above each debit, set `lineOrder` to
+   * `["credit", "debit", "credit", "debit"]`. The four rows are `creditLines[0]`,
+   * `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`.
+   *
+   * **IMPORTANT**: Include one `debit` per row in `debitLines` and one `credit` per
+   * row in `creditLines`. Conductor rejects other values or incorrect counts with
+   * HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+   *
+   * **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+   * `debitLines` before those from `creditLines`. Check `lineOrder` in the response
+   * to verify the stored order.
+   */
+  lineOrder?: Array<'debit' | 'credit'>;
 
   /**
    * Body param: The case-sensitive user-defined reference number for this journal
